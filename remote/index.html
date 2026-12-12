@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RetroRig phone remote (demo)</title>
+<meta name="theme-color" content="#c8231b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="RetroRig">
+<link rel="icon" href="../assets/rr-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/rr-icon.svg">
+<link rel="stylesheet" href="../assets/rr.css">
+<script src="../assets/demo-data.js"></script><script src="../assets/demo.js"></script><script src="../assets/rr.js"></script>
+<style>
+/* Phone remote: four tabs (Play, Queue, TV, More), thumb-reachable tab bar. */
+.tabp{animation:none}
+.tabp.rise{animation:rr-rise var(--d3) var(--ease) both}
+/* hero */
+.hero{min-height:212px;padding:18px 18px 16px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;min-height:28px}
+.onair{display:inline-flex;align-items:center;gap:9px;font:750 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffb3aa}
+.onair.idle{color:#b9b3a7}
+.press{font:750 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#f2c14e;animation:rr-blink 1.6s steps(2) infinite}
+.hero-clock{font:700 24px/1 var(--mono);color:#f2c14e;text-shadow:0 0 12px rgba(242,193,78,.35)}
+.hero-main{display:flex;gap:16px;align-items:center}
+.hero .thumb-lg{width:100px;height:136px;box-shadow:0 14px 30px -10px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12)}
+.hero-title{font:800 clamp(24px,7vw,32px)/1.06 var(--font-d);letter-spacing:-.025em;overflow-wrap:anywhere}
+.hero-plat{color:#f0a35e;font-weight:650;margin-top:6px;font-size:15px}
+.hero-sub{margin-top:8px;font-size:15px;max-width:34ch}
+.hero-link{display:inline-flex;align-items:center;gap:2px;margin-top:10px;min-height:32px;color:#f4efe6;font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(244,239,230,.3)}
+.hero-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:16px}
+.hero-acts .btn{font-size:13.5px;padding:0 10px}
+.hero-cta{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.hero-last{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);color:#f4efe6;text-decoration:none}
+.hero-last .thumb{width:34px;height:46px;border-radius:5px}
+.hero-last b{display:block;font-weight:650;line-height:1.25}
+.hero-last .muted{font-size:13px}
+/* controllers */
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:6px 2px;border-radius:16px;border:1.5px dashed var(--line-strong);color:var(--mute);text-align:center;transition:background-color var(--d3),color var(--d3)}
+.pad-n{font:850 19px/1 var(--font-d);letter-spacing:-.02em}
+.pad-s{display:inline-flex;align-items:center;gap:3px;font:650 12px/1 var(--font)}
+.pad.off .pad-s{font:750 9.5px/1.15 var(--mono);letter-spacing:.12em;text-transform:uppercase;animation:rr-blink 1.6s steps(2) infinite}
+.pad.on{border:1.5px solid transparent;background:var(--c);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25),0 10px 20px -10px var(--c)}
+.pad.on .ic{width:17px;height:17px}
+.pad.low .pad-s{background:rgba(0,0,0,.28);padding:2px 6px 2px 3px;border-radius:99px}
+.pad.join{animation:padjoin .7s var(--spring)}
+.pad.join::after{content:"";position:absolute;inset:-2px;border-radius:18px;box-shadow:0 0 0 0 var(--c);animation:padring .9s ease-out}
+@keyframes padjoin{0%{transform:scale(.82)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes padring{0%{box-shadow:0 0 0 0 var(--c);opacity:.8}100%{box-shadow:0 0 0 14px var(--c);opacity:0}}
+/* up next teaser */
+.upnext{display:flex;align-items:center;gap:12px;margin-top:12px}
+.upnext .li-main{line-height:1.25}
+.kick{font:750 12px/1 var(--font);color:var(--org-ink);margin-bottom:4px}
+/* game rows */
+.li mark{background:rgba(242,193,78,.45);color:inherit;border-radius:3px;padding:0 1px}
+.li .btn.done{--bb:var(--ok-soft);--bf:var(--ok-ink);--bd:transparent;--be:transparent;opacity:1}
+.rate{color:var(--org-ink)}
+@media (max-width:479px){.li-act .lbl{display:none}.li-act .btn-primary{width:44px;padding:0}}
+/* mystery cartridge */
+.cart{display:flex;align-items:center;gap:16px;width:100%;margin-top:14px;padding:14px 16px;border-radius:var(--r-lg);border:1.5px solid var(--line);background:linear-gradient(135deg,var(--panel) 0%,var(--panel-2) 100%);box-shadow:var(--e1);color:var(--ink);text-align:left;transition:transform var(--d1),box-shadow var(--d2)}
+.cart:active{transform:scale(.985)}
+.cart svg.art{width:58px;height:70px;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));transition:transform var(--d3) var(--spring)}
+.cart:hover svg.art{transform:rotate(-6deg) translateY(-2px)}
+.cart b{display:block;font:800 18px/1.2 var(--font-d);letter-spacing:-.01em}
+.cart span{color:var(--mute);font-size:14px;line-height:1.35;display:block;margin-top:2px}
+.cart .ic{color:var(--red-ink);margin-left:auto}
+/* reel */
+.reel{position:relative;height:168px;overflow:hidden;border-radius:var(--r-lg);background:#141418;color:#f4efe6;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.reel::after{content:"";position:absolute;left:10px;right:10px;top:56px;height:56px;border-radius:12px;border:2px solid #f2c14e;box-shadow:0 0 20px rgba(242,193,78,.3),inset 0 0 20px rgba(242,193,78,.12);pointer-events:none}
+.reel ul{list-style:none;margin:0;padding:0;will-change:transform}
+.reel li{height:56px;display:flex;align-items:center;justify-content:center;padding:0 24px;font:800 19px/1.1 var(--font-d);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reel ul.spin{animation:reel var(--rt,1s) linear infinite}
+@keyframes reel{to{transform:translateY(var(--rh,-560px))}}
+.reel-out{display:flex;align-items:center;gap:14px;margin-top:16px;min-height:90px}
+.reel-out .thumb{width:66px;height:88px}
+.reel-cap{color:var(--mute);font-size:15px;margin-top:4px}
+.reel-plat{font-weight:650;color:var(--org-ink)}
+/* coin */
+.coin{position:fixed;z-index:96;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#e0a417 55%,#9a6a07);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),0 2px 4px rgba(0,0,0,.25);pointer-events:none;animation:coin .75s cubic-bezier(.3,0,.6,1) forwards}
+@keyframes coin{0%{transform:translateY(0) scaleX(1)}30%{transform:translateY(-44px) scaleX(.15)}60%{transform:translateY(-22px) scaleX(1)}100%{transform:translateY(8px) scaleX(.2);opacity:0}}
+/* stats + health */
+.bignums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.bignums div{background:var(--panel-2);border-radius:var(--r);padding:10px 12px}
+.bignums b{display:block;font:800 24px/1.1 var(--font-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bignums span{font-size:12.5px;color:var(--mute)}
+.rank{width:22px;flex:none;font:800 16px/1 var(--font-d);color:var(--mute);text-align:center}
+.li:first-child .rank{color:var(--gold)}
+.hrs{flex:none;font:750 15px/1 var(--font-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.li .meter{margin-top:7px;height:5px}
+.hl-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--panel-2);color:var(--ink-2);flex:none}
+.hl-v{font-weight:650;text-align:right;white-space:nowrap;font-size:14.5px}
+.doc{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.doc .grow{min-width:150px}
+.docl{margin-top:8px}
+.docl .li{align-items:flex-start}
+.docl details summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 0;min-height:40px}
+.prefs .li{min-height:56px}
+.foot{text-align:center;margin-top:28px}
+/* idle hero on wide screens */
+@media (min-width:600px){.hero{padding:22px}.hero .thumb-lg{width:120px;height:162px}}
+</style></head><body>
+<header class="app-bar">
+ <a class="brand" href="/" aria-label="RetroRig home"><img src="../assets/rr-icon.svg" alt=""><span class="wordmark">Retro<b>Rig</b></span></a>
+ <span class="pill" data-conn></span>
+ <button class="icon-btn" type="button" data-nav aria-label="All pages"><i data-i="menu"></i></button>
+</header>
+<main class="wrap" id="main">
+
+<section class="tabp" id="p-play" aria-label="Play" hidden>
+ <div class="screen hero" id="hero" aria-live="polite"><div class="hero-top"><span class="skel" style="width:120px;height:14px;opacity:.15"></span></div><div class="hero-main"><span class="skel" style="width:100px;height:136px;border-radius:10px;opacity:.12"></span><div class="grow"><span class="skel" style="height:26px;width:80%;opacity:.15"></span><span class="skel" style="height:14px;width:50%;margin-top:10px;opacity:.12"></span></div></div></div>
+ <div class="sec"><h2>Controllers</h2><span class="tag" id="padsum">Checking</span></div>
+ <div class="pads" id="pads" aria-label="Controllers"></div>
+ <div id="upnext"></div>
+ <div class="sec"><h2>Tonight's picks</h2><button class="btn btn-ghost btn-sm" type="button" id="repick"><i data-i="refresh"></i>New picks</button></div>
+ <div class="card"><div class="list" role="list" id="picks"></div><p class="xs muted" id="picksfor" style="margin-top:6px"></p></div>
+ <button class="cart" type="button" data-surprise>
+  <svg class="art" viewBox="0 0 58 70" aria-hidden="true"><path d="M5 6a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v9l-3 3v46a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V18l-3-3z" fill="#fffdf8" stroke="#c9bfae" stroke-width="1.5"/><rect x="13" y="22" width="32" height="34" rx="3" fill="#1b1b1f"/><text x="29" y="47" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="22" fill="#f2c14e">?</text><rect x="19" y="6" width="20" height="6" rx="2" fill="#d9d1c3"/></svg>
+  <div><b>Mystery cartridge</b><span>One tap. A random, well-rated game for everyone holding a controller.</span></div>
+  <i data-i="dice"></i>
+ </button>
+ <div class="sec"><h2>Hot potato</h2><span class="tag" id="potnow">Off</span></div>
+ <div class="card"><p class="small muted" style="margin-bottom:12px">Pass the controller every few minutes. The TV calls the swap.</p>
+  <div class="seg" id="pot" role="group" aria-label="Hot potato timer"><button type="button" data-v="0">Off</button><button type="button" data-v="3">3 min</button><button type="button" data-v="5">5 min</button><button type="button" data-v="10">10 min</button></div></div>
+</section>
+
+<section class="tabp" id="p-queue" aria-label="Queue" hidden>
+ <div class="sec"><h2>Up next</h2><span class="sec-s" id="qcount"></span></div>
+ <div class="card"><div class="list" role="list" id="queue"></div></div>
+ <div class="sec" id="addsec"><h2>Add a game</h2></div>
+ <div class="stack">
+  <div><label class="label" for="who">Your name</label><div class="field"><i data-i="user"></i><input class="input" id="who" maxlength="20" autocomplete="nickname" placeholder="So everyone knows who picked"></div></div>
+  <div class="field"><i data-i="search"></i><input class="input" id="q" type="search" placeholder="Search games" autocomplete="off" enterkeyhint="search" aria-label="Search games"><button class="icon-btn field-x" type="button" id="qx" aria-label="Clear search" hidden><i data-i="x"></i></button></div>
+  <div class="seg" id="pl" role="group" aria-label="Players"><button type="button" data-v="0">Any</button><button type="button" data-v="2">2+ players</button><button type="button" data-v="3">3+</button><button type="button" data-v="4">4+</button></div>
+  <div class="chips scroll" id="recent" aria-label="Recent searches"></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="list" role="list" id="results" aria-live="polite"></div><div id="moreres"></div></div>
+</section>
+
+<section class="tabp" id="p-tv" aria-label="TV" hidden>
+ <div id="slot-tv"></div>
+ <div class="sec"><h2>Spotify on the rig</h2><span class="tag" id="muson"></span></div>
+ <div class="card mus" id="mus">
+  <div class="mus-now"><div class="mus-art" aria-hidden="true"><i data-i="music"></i></div><div class="grow"><div class="li-t" id="mussong">Checking...</div><div class="li-s" id="musart"></div></div></div>
+  <div class="mus-ctl" id="musctl">
+   <button class="btn btn-icon btn-lg" type="button" data-mus="prev" aria-label="Previous song"><i data-i="skipp"></i></button>
+   <button class="btn btn-primary btn-icon btn-lg mus-pp" type="button" data-mus="play" aria-label="Play or pause" id="muspp"><i data-i="play"></i></button>
+   <button class="btn btn-icon btn-lg" type="button" data-mus="next" aria-label="Next song"><i data-i="skipn"></i></button>
+  </div>
+  <div class="mus-vol" id="musvolrow"><button class="btn btn-icon" type="button" data-musvol="-10" aria-label="Spotify quieter"><i data-i="voldown"></i></button><input class="range" type="range" id="musvol" min="0" max="100" step="5" aria-label="Spotify volume"><button class="btn btn-icon" type="button" data-musvol="10" aria-label="Spotify louder"><i data-i="volup"></i></button></div>
+  <button class="btn wide" type="button" id="musopen" hidden><i data-i="music"></i>Open Spotify on the rig</button>
+  <p class="xs muted" style="margin-top:10px">To pick songs, open Spotify on your own phone, tap the speaker icon and choose this PC. Volume here is Spotify only.</p>
+ </div>
+ <div class="sec"><h2>Snap the TV</h2><span class="sec-s">Menus, Steam, games</span></div>
+ <div class="card"><div class="doc"><div class="grow"><b>Screenshot whatever is on</b><div class="small muted">It pops up here to save or share, and lands in Moments.</div></div><button class="btn btn-primary" type="button" data-snap><i data-i="camera"></i>Snap</button></div></div>
+ <div class="sec"><h2>Screen rest</h2><span class="tag" id="restnow"></span></div>
+ <div class="card"><p class="small muted" id="restinfo">Checking...</p>
+  <div class="card-f"><button class="btn" type="button" id="restgo"><i data-i="moon"></i>Rest the screen</button><button class="btn" type="button" id="restwake"><i data-i="power"></i>Wake it</button></div></div>
+</section>
+
+<section class="tabp" id="p-pads" aria-label="Controls" hidden>
+ <div class="sec"><h2>Controller cheat sheet</h2><span class="sec-s">Hold Select first</span></div>
+ <div class="seg" id="padctx" role="group" aria-label="Where you are"><button type="button" data-v="game">In a game</button><button type="button" data-v="menu">Big Box</button><button type="button" data-v="steam">Steam</button><button type="button" data-v="tv">TV apps</button></div>
+ <p class="small muted" id="padhint" style="margin:12px 2px 0"></p>
+ <div class="card" style="margin-top:10px"><div class="list cmbs" role="list" id="cmbs"></div></div>
+ <button class="btn wide" type="button" data-snap style="margin-top:14px"><i data-i="camera"></i>Snap the TV</button>
+ <p class="xs muted" style="margin:12px 2px 0">Full booklet with pictures: <a href="/guide#combos">the guide</a>.</p>
+</section>
+
+<section class="tabp" id="p-more" aria-label="More" hidden>
+ <div class="sec"><h2>Explore</h2></div>
+ <nav class="navgrid" id="explore" aria-label="RetroRig pages"></nav>
+ <div class="sec"><h2>Hall of fame</h2><span class="sec-s">All time</span></div>
+ <div class="card" id="stats"><div class="list"></div></div>
+ <div class="sec"><h2>Rig health</h2><span class="tag" id="hsum"></span></div>
+ <div class="card">
+  <div class="list" role="list" id="health"></div>
+  <hr class="divider">
+  <div class="doc"><div class="grow"><b>Rig doctor</b><div class="small muted" id="docmsg">Checks Wi-Fi, the plugin, emulators and more.</div></div><button class="btn" type="button" id="docbtn"><i data-i="pulse"></i>Run checkup</button></div>
+  <div class="docl" id="doclist"></div>
+ </div>
+ <div class="sec"><h2>This phone</h2></div>
+ <div class="card prefs"><div class="list">
+  <div class="li"><div class="li-main"><div class="li-t">Theme</div><div class="li-s">Only changes this phone.</div></div></div>
+  <div class="seg" id="theme" role="group" aria-label="Theme" style="margin-bottom:8px"><button type="button" data-v="system">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>
+  <div class="li"><div class="li-main"><div class="li-t">Vibration</div><div class="li-s">A little buzz when you tap, queue or score.</div></div><label class="switch"><input type="checkbox" id="hap" aria-label="Vibration"><span></span></label></div>
+ </div></div>
+ <div class="sec"><h2>Rig settings</h2><span class="sec-s">Shared by everyone</span></div>
+ <div id="slot-set"></div>
+ <p class="foot xs muted" id="foot">RetroRig</p>
+</section>
+
+<!-- TV card: pasted into phone.html <main>. Moves itself into #slot-tv (TV tab) when present. Uses rr.css + rr.js. Ids and classes start with tv-. -->
+<style>
+.tv-card .tv-head{display:flex;align-items:center;gap:14px}
+.tv-card .tv-glyph{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--panel-2);color:var(--mute);flex:none;transition:background-color var(--d3),color var(--d3)}
+.tv-card .tv-glyph .ic{width:26px;height:26px}
+.tv-card.is-on .tv-glyph{background:#141418;color:#f2c14e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 22px -4px rgba(242,193,78,.45)}
+.tv-card .tv-st{font:750 var(--t-lg)/1.2 var(--font-d)}
+.tv-card .tv-sub{color:var(--mute);font-size:var(--t-sm);margin-top:2px}
+.tv-card .tv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.tv-card .tv-grid .wide{grid-column:1/-1}
+.tv-card .tv-vol{display:flex;align-items:center;gap:8px;margin-top:16px;padding:6px;border-radius:var(--r-lg);background:var(--panel-2)}
+.tv-card .tv-vol .range{flex:1}
+.tv-card .tv-num{min-width:2.6ch;text-align:center;font:800 20px/1 var(--font-d);font-variant-numeric:tabular-nums}
+.tv-card button[aria-pressed=true]{--bb:var(--ink);--bf:var(--bg);--bd:var(--ink)}
+.tv-card .tv-msg:empty{display:none}
+.tv-card .tv-msg{margin-top:10px;font-size:var(--t-sm);color:var(--mute)}
+.tv-card .tv-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.tv-card .tv-steps li{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:var(--t-sm);transition:color var(--d3)}
+.tv-card .tv-steps li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none;transition:background-color var(--d3)}
+.tv-card .tv-steps li.is-now{color:var(--ink);font-weight:650}
+.tv-card .tv-steps li.is-now::before{animation:tvpulse 1.1s ease-in-out infinite}
+.tv-card .tv-steps li.is-done{color:var(--ok,#2a8a3e)}
+.tv-card .tv-steps li.is-done::before{background:currentColor}
+@keyframes tvpulse{50%{transform:scale(1.35);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.tv-card .tv-steps li.is-now::before{animation:none}}
+.tv-card .tv-fix{margin-top:14px;padding:12px 14px;border-radius:var(--r-lg);background:var(--panel-2);font-size:var(--t-sm);line-height:1.45}
+.tv-card .tv-fix b{display:block;margin-bottom:4px}
+.tv-card .tv-man{margin-top:12px;font-size:var(--t-sm)}
+.tv-card .tv-man summary{cursor:pointer;color:var(--mute)}
+.tv-card .tv-man .row{display:flex;gap:8px;margin-top:10px}
+.tv-card .tv-man input{flex:1;min-width:0;padding:10px 12px;border-radius:var(--r-md,10px);border:1px solid var(--line,rgba(127,127,127,.3));background:var(--bg);color:var(--ink);font:inherit}
+.wt-card .wt-apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+.wt-card .wt-app{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px 12px;border-radius:var(--r-lg);background:var(--panel-2);text-align:center;font-size:var(--t-sm);font-weight:650;line-height:1.2;transition:transform var(--d2),box-shadow var(--d2);-webkit-tap-highlight-color:transparent;animation:wtin .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*35ms)}
+.wt-card .wt-app:active{transform:scale(.95)}
+.wt-card .wt-app:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wt-card .wt-app.is-now{box-shadow:inset 0 0 0 2px #f2c14e}
+.wt-card .wt-ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:#1d1d24;color:#fff;font:800 22px/1 var(--font-d)}
+.wt-card .wt-ico img{width:100%;height:100%;object-fit:cover}
+.wt-card .wt-app.is-busy{opacity:.6;pointer-events:none}
+@keyframes wtin{from{opacity:0;transform:translateY(8px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.wt-card .wt-app{animation:none}}
+.wt-card .wt-more{margin-top:12px}
+.wt-card .wt-more summary{cursor:pointer;color:var(--mute);font-size:var(--t-sm)}
+.wt-card .wt-remote{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:18px}
+.wt-card .wt-dpad{position:relative;width:184px;height:184px;border-radius:50%;background:var(--panel-2);display:grid;grid-template:1fr 1.15fr 1fr/1fr 1.15fr 1fr}
+.wt-card .wt-dpad button{all:unset;cursor:pointer;display:grid;place-items:center;color:var(--ink);-webkit-tap-highlight-color:transparent;border-radius:14px}
+.wt-card .wt-dpad button:active{background:rgba(127,127,127,.18)}
+.wt-card .wt-dpad .ic{width:26px;height:26px}
+.wt-card .wt-dpad .ok{grid-area:2/2;border-radius:50%;background:var(--ink);color:var(--bg);font:800 17px/1 var(--font-d);margin:4px}
+.wt-card .wt-dpad .ok:active{transform:scale(.94);background:var(--ink)}
+.wt-card .wt-side{display:grid;gap:10px;justify-items:center}
+.wt-card .wt-media{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.wt-card .wt-type{margin-top:16px;padding:12px;border-radius:var(--r-lg);background:var(--panel-2)}
+.wt-card .wt-type label{display:flex;align-items:center;gap:8px;font-size:var(--t-sm);font-weight:650;margin-bottom:8px}
+.wt-card .wt-type .row{display:flex;gap:8px}
+.wt-card .wt-type input{flex:1;min-width:0;padding:12px 14px;border-radius:var(--r-md,10px);border:1px solid var(--line,rgba(127,127,127,.3));background:var(--bg);color:var(--ink);font:inherit;font-size:17px}
+.wt-card .wt-type .st{font-size:12px;color:var(--mute);margin-top:6px;min-height:1em;transition:color var(--d2)}
+.wt-card .wt-type .st.is-ok{color:var(--ok,#2a8a3e)}
+.wt-card .wt-type .st.is-bad{color:#c8231b}
+.wt-card .wt-live{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:var(--t-sm);color:var(--mute)}
+.wt-card .wt-live .dot{width:8px;height:8px;border-radius:50%;background:#f2c14e;box-shadow:0 0 10px #f2c14e}
+</style>
+<section class="tv-card" id="tv-card">
+<div class="sec"><h2>TV</h2><span class="tag" id="tv-tag">Checking</span></div>
+<div class="card">
+ <div class="tv-head"><span class="tv-glyph"><i data-i="tv"></i></span><div class="grow"><div class="tv-st" id="tv-st">Checking the TV...</div><div class="tv-sub" id="tv-sub"></div></div></div>
+ <div id="tv-empty" hidden></div>
+ <ol class="tv-steps" id="tv-steps" hidden><li data-s="searching">Finding the TV on Wi-Fi</li><li data-s="waking">Waking the TV</li><li data-s="waiting">Press <b>OK</b> on the TV remote now</li></ol>
+ <div class="tv-fix" id="tv-fix" hidden></div>
+ <div class="tv-grid" id="tv-pairrow" hidden><button class="btn btn-primary btn-lg wide" type="button" id="tv-pair"><i data-i="tv"></i><span id="tv-pairtxt">Pair the TV</span></button></div>
+ <p class="small muted" id="tv-pairnote" hidden style="margin-top:10px">The rig finds the TV and wakes it if it is asleep. A box pops up on the TV: press OK on the remote. You only do this once.</p>
+ <details class="tv-man" id="tv-man" hidden><summary>Trouble? Type the TV's address</summary><p class="muted" style="margin:8px 0 0">On the TV: Settings → General → Network → Wi-Fi connection → Advanced settings. Look for the IP address.</p><div class="row"><input id="tv-ip" inputmode="decimal" autocomplete="off" placeholder="192.168.1.20" aria-label="TV IP address"><button class="btn" type="button" id="tv-ipgo">Pair</button></div></details>
+ <div id="tv-ctl" hidden>
+  <div class="tv-grid">
+   <button class="btn btn-primary btn-lg wide" type="button" id="tv-games"><i data-i="pad"></i>Back to the games</button>
+   <button class="btn btn-lg wide" type="button" id="tv-on"><i data-i="power"></i>Turn on</button>
+   <button class="btn btn-lg wide" type="button" id="tv-off"><i data-i="power"></i>Turn off</button>
+  </div>
+  <div class="tv-vol" id="tv-volrow">
+   <button class="btn btn-ghost btn-icon" type="button" id="tv-down" aria-label="Volume down"><i data-i="voldown"></i></button>
+   <input type="range" class="range" id="tv-vol" min="0" max="100" step="1" aria-label="TV volume">
+   <span class="tv-num" id="tv-volnum"></span>
+   <button class="btn btn-ghost btn-icon" type="button" id="tv-up" aria-label="Volume up"><i data-i="volup"></i></button>
+   <button class="btn btn-icon" type="button" id="tv-mute" aria-pressed="false" aria-label="Mute"><i data-i="mute"></i></button>
+  </div>
+  <div class="tv-grid" id="tv-rigrow" hidden><button class="btn wide" type="button" id="tv-rig"><i data-i="input"></i><span id="tv-rigtxt">This input is the rig</span></button></div>
+ </div>
+ <div class="tv-msg" id="tv-msg" role="status"></div>
+</div>
+</section>
+<section class="wt-card" id="wt-card" hidden>
+<div class="sec"><h2>Watch</h2><button class="btn btn-ghost btn-sm" type="button" id="wt-ref" aria-label="Refresh the app list"><i data-i="refresh"></i></button></div>
+<div class="card">
+ <p class="small muted" id="wt-hint" style="margin:0">Opens on the TV. The controllers then work as the TV remote. Select+Start brings the games back.</p>
+ <div class="wt-live" id="wt-live" hidden><span class="dot"></span><span id="wt-livetxt">Controllers are working the TV now</span></div>
+ <div class="wt-apps" id="wt-apps"></div>
+ <details class="wt-more" id="wt-morebox" hidden><summary>All TV apps</summary><div class="wt-apps" id="wt-more"></div></details>
+ <div class="wt-remote">
+  <div class="wt-side"><button class="btn btn-icon" type="button" data-k="BACK" aria-label="Back"><i data-i="back"></i></button><button class="btn btn-icon" type="button" data-k="HOME" aria-label="TV home"><i data-i="home"></i></button></div>
+  <div class="wt-dpad" role="group" aria-label="Arrows">
+   <span></span><button type="button" data-k="UP" aria-label="Up"><i data-i="up"></i></button><span></span>
+   <button type="button" data-k="LEFT" aria-label="Left"><i data-i="left"></i></button><button type="button" class="ok" data-k="ENTER" aria-label="OK">OK</button><button type="button" data-k="RIGHT" aria-label="Right"><i data-i="right"></i></button>
+   <span></span><button type="button" data-k="DOWN" aria-label="Down"><i data-i="down"></i></button><span></span>
+  </div>
+  <div class="wt-side"><button class="btn btn-icon" type="button" data-k="VOLUMEUP" aria-label="Volume up"><i data-i="volup"></i></button><button class="btn btn-icon" type="button" data-k="VOLUMEDOWN" aria-label="Volume down"><i data-i="voldown"></i></button></div>
+ </div>
+ <div class="wt-media"><button class="btn btn-icon" type="button" data-k="REWIND" aria-label="Rewind"><i data-i="rew"></i></button><button class="btn btn-icon" type="button" data-k="PLAYPAUSE" aria-label="Play or pause"><i data-i="play"></i></button><button class="btn btn-icon" type="button" data-k="FASTFORWARD" aria-label="Fast forward"><i data-i="ff"></i></button><button class="btn" type="button" id="wt-games"><i data-i="pad"></i>Back to the games</button></div>
+ <div class="wt-type">
+  <label for="wt-text"><i data-i="search"></i>Type on the TV</label>
+  <div class="row"><input id="wt-text" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Open a search box on the TV, then type here"><button class="btn" type="button" id="wt-clear" aria-label="Clear the TV text box"><i data-i="x"></i></button></div>
+  <div class="st" id="wt-tst" aria-live="polite"></div>
+ </div>
+</div>
+</section>
+<script>
+(function(){
+ var q=function(id){return document.getElementById(id)};
+ var card=q('tv-card'),slot=q('slot-tv');if(slot)slot.appendChild(card);
+ if(window.RR)RR.icons(card);
+ var tv=null,dragging=false,busy=false,wasPairing=false;
+ var STEPS=['searching','waking','waiting'];
+ var FIX={
+  notfound:['No LG TV found on Wi-Fi.','Check the TV is plugged in and on the same Wi-Fi as the rig, then tap Try again. Or type its address below.'],
+  asleep:['The TV did not wake up.','Turn the TV on with its remote and tap Try again. To let the rig wake it next time: Settings → General → Devices → turn on <i>Turn on via Wi-Fi</i>.'],
+  timeout:['Nobody pressed OK in time.','Tap Try again, then press OK on the TV remote when the box appears. You have about a minute.'],
+  noprompt:['The TV never showed the box.','On the TV, look under Settings → General → Devices (External devices) for <i>LG Connect Apps</i> or <i>Mobile TV on</i> and turn it on. Then tap Try again.'],
+  rejected:['The TV blocked the connection.','Newer LG updates block some remote apps. The rig works around this, so tap Try again. If it still fails, tell whoever set up RetroRig.'],
+  declined:['The TV said no.','Tap Try again and choose <i>Accept</i> or OK on the TV this time.'],
+  blocked:['The TV refused the connection.','On the TV, turn on <i>LG Connect Apps</i> (Settings → General → Devices). Then tap Try again.'],
+  error:['Something went wrong on the rig.','Tap Try again. If it keeps happening, run Rig doctor from Big Box.']
+ };
+ function post(p,b){return RR.post('/api/tv/'+p,b||{}).catch(function(e){throw new Error(e.network?'The rig did not answer':e.message||'TV did not answer')})}
+ function msg(t){q('tv-msg').textContent=t||''}
+ function fill(v){q('tv-vol').style.setProperty('--v',(v||0)+'%')}
+ function tag(t,c){q('tv-tag').textContent=t;q('tv-tag').className='tag'+(c?' '+c:'')}
+ function render(s){
+  tv=s;q('tv-empty').hidden=!!s.configured;
+  q('tv-empty').hidden=true;
+  var pairing=STEPS.indexOf(s.pairing)>=0,failed=s.pairing==='failed'&&!s.paired,label=s.inputLabel||(s.input||'').replace('_',' ');
+  if(pairing&&!wasPairing)RR.haptic('tap');
+  if(wasPairing&&s.paired&&!pairing){RR.haptic('win');RR.toast('TV paired. The phone now controls it.',{kind:'ok'})}
+  wasPairing=pairing;
+  q('tv-st').textContent=!s.paired?(pairing?'Pairing...':failed?'Pairing did not finish':s.configured?'TV not paired yet':'No TV paired yet'):s.on?'TV is on':s.connected?'TV is in standby':'TV is off';
+  q('tv-sub').textContent=s.paired&&s.on?(s.rigInput&&s.input===s.rigInput?'Showing the games':label?'Showing '+label:''):(!s.paired?(s.ip?'LG TV at '+s.ip:'The rig looks for an LG TV on Wi-Fi'):(!s.reachable&&s.reachable!==undefined?'Not answering on the network':''));
+  if(!s.paired)tag(pairing?'Pairing':failed?'Needs a fix':'Not paired','tag-warn');else if(s.on)tag('On','tag-ok');else tag('Off');
+  card.classList.toggle('is-on',!!(s.paired&&s.on));
+  var st=q('tv-steps');st.hidden=!pairing;
+  if(pairing){var at=STEPS.indexOf(s.pairing);[].forEach.call(st.children,function(li){var i=STEPS.indexOf(li.getAttribute('data-s'));li.className=i<at?'is-done':i===at?'is-now':''})}
+  var fx=FIX[s.pairError]||FIX.blocked;q('tv-fix').hidden=!failed;
+  if(failed)q('tv-fix').innerHTML='<b>'+fx[0]+'</b>'+fx[1];
+  q('tv-pairtxt').textContent=failed?'Try again':'Pair the TV';
+  q('tv-pairrow').hidden=s.paired||pairing;q('tv-pairnote').hidden=s.paired||pairing||failed;
+  q('tv-man').hidden=s.paired||pairing;if(failed&&(s.pairError==='notfound'||s.pairError==='asleep'))q('tv-man').open=true;
+  q('tv-ctl').hidden=!s.paired;
+  q('tv-games').hidden=!s.rigInput||!s.on;
+  q('tv-on').hidden=s.on;q('tv-off').hidden=!s.on;
+  var vol=s.on&&s.volume!==null;
+  q('tv-volrow').hidden=!s.on;
+  q('tv-vol').disabled=!vol;
+  if(vol&&!dragging){q('tv-vol').value=s.volume;q('tv-volnum').textContent=s.volume;fill(s.volume)}
+  if(s.volume===null)q('tv-volnum').textContent='';
+  q('tv-mute').setAttribute('aria-pressed',s.muted?'true':'false');q('tv-mute').setAttribute('aria-label',s.muted?'Unmute':'Mute');
+  var hdmi=/^HDMI_/.test(s.input||'');
+  q('tv-rigrow').hidden=!(s.on&&!s.rigInput&&hdmi);
+  q('tv-rigtxt').textContent='This input ('+label+') is the rig';
+ }
+ var first=true;
+ function poll(){
+  var t=document.body.getAttribute('data-tab');if(!first&&t&&t!=='tv')return;first=false;
+  return RR.api('/api/tv').then(render,function(e){if(!tv){q('tv-st').textContent='TV control is not answering';q('tv-sub').textContent=e.message;tag('Offline','tag-bad')}});
+ }
+ function act(btn,fn,ok){if(busy)return;busy=true;btn.disabled=true;btn.classList.add('is-busy');msg('');RR.haptic('tap');
+  fn().then(function(j){if(ok){var m=typeof ok==='function'?ok(j):ok;msg(m)}},function(e){msg(e.message);RR.toast(e.message,{kind:'err'})})
+  .then(function(){busy=false;btn.disabled=false;btn.classList.remove('is-busy');setTimeout(p.now,800)})}
+ q('tv-pair').onclick=function(){act(this,function(){return post('pair')})};
+ function goIp(){var v=q('tv-ip').value.trim();if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v)){msg('Type it like 192.168.1.20');return}act(q('tv-ipgo'),function(){return post('pair',{ip:v})})}
+ q('tv-ipgo').onclick=goIp;q('tv-ip').onkeydown=function(e){if(e.key==='Enter')goIp()};
+ q('tv-on').onclick=function(){act(this,function(){return post('power',{on:true})},function(j){return j.note||'Waking the TV. Give it a few seconds.'})};
+ q('tv-off').onclick=function(){var b=this;RR.confirm({title:'Turn the TV off?',text:'Anyone watching loses the picture. The rig keeps running.',ok:'Turn off'}).then(function(y){if(y)act(b,function(){return post('power',{on:false})},'Turning the TV off.')})};
+ q('tv-games').onclick=function(){act(this,function(){return post('input',{rig:true})},'Switching to the games.')};
+ q('tv-rig').onclick=function(){act(this,function(){return post('rigInput',{current:true})},'Saved. Back to the games now uses this input.')};
+ q('tv-mute').onclick=function(){act(this,function(){return post('volume',{mute:!(tv&&tv.muted)})})};
+ function step(d){return function(){act(this,function(){return post('volume',{delta:d}).then(function(j){if(j.volume!==null&&j.volume!==undefined){q('tv-volnum').textContent=j.volume;q('tv-vol').value=j.volume;fill(j.volume)}})})}}
+ q('tv-up').onclick=step(2);q('tv-down').onclick=step(-2);
+ var v=q('tv-vol');
+ v.oninput=function(){dragging=true;q('tv-volnum').textContent=v.value;fill(v.value)};
+ v.onchange=function(){RR.haptic('tap');post('volume',{volume:+v.value}).then(function(){msg('')},function(e){msg(e.message)}).then(function(){dragging=false;setTimeout(p.now,800)})};
+ var p=RR.poll(poll,5000);
+ setInterval(function(){if(wasPairing)p.now()},1200);
+ document.addEventListener('rr:tab',function(e){if(e.detail==='tv')p.now()});
+})();
+</script>
+<script>/* ---------- Watch ---------- */
+(function(){
+ var q=function(id){return document.getElementById(id)};
+ var card=q('wt-card'),slot=q('slot-tv');if(slot)slot.appendChild(card);
+ if(window.RR)RR.icons(card);
+ var data=null,sig='';
+ function tile(a,i){
+  var b=document.createElement('button');b.type='button';b.className='wt-app';b.style.setProperty('--i',i);b.setAttribute('data-id',a.id);
+  var ic=document.createElement('span');ic.className='wt-ico';if(a.bg)ic.style.background=a.bg;
+  if(a.icon){var im=new Image();im.alt='';im.loading='lazy';im.src=a.icon;im.onerror=function(){im.remove();ic.textContent=(a.title||'?').charAt(0)};ic.appendChild(im)}else ic.textContent=(a.title||'?').charAt(0);
+  var t=document.createElement('span');t.textContent=a.title||a.id;
+  b.appendChild(ic);b.appendChild(t);
+  b.onclick=function(){RR.haptic('tap');b.classList.add('is-busy');RR.post('/api/watch/launch',{id:a.id}).then(function(j){RR.toast(j.note||('Opening '+(a.title||'the app')+' on the TV'))},function(e){RR.toast(e.message||'The TV did not answer',{kind:'err'})}).then(function(){b.classList.remove('is-busy');setTimeout(p.now,1500)})};
+  return b;
+ }
+ function render(d){
+  data=d;card.hidden=!d.paired;if(!d.paired)return;
+  q('wt-live').hidden=!d.remote;
+  var apps=d.apps||[],f=apps.filter(function(a){return a.featured}),o=apps.filter(function(a){return !a.featured});
+  var k=apps.map(function(a){return a.id}).join(',')+'|'+d.on;
+  if(k!==sig){sig=k;
+   var A=q('wt-apps'),M=q('wt-more');A.innerHTML='';M.innerHTML='';
+   if(!d.on){A.innerHTML='<p class="small muted" style="grid-column:1/-1;margin:0">Turn the TV on to see its apps.</p>'}
+   else if(!apps.length){A.innerHTML='<p class="small muted" style="grid-column:1/-1;margin:0">No apps found yet. Tap refresh.</p>'}
+   (f.length?f:o.slice(0,8)).forEach(function(a,i){A.appendChild(tile(a,i))});
+   var rest=f.length?o:o.slice(8);rest.forEach(function(a,i){M.appendChild(tile(a,i))});q('wt-morebox').hidden=!rest.length;
+  }
+  [].forEach.call(card.querySelectorAll('.wt-app'),function(b){b.classList.toggle('is-now',b.getAttribute('data-id')===d.app)});
+ }
+ function poll(){var t=document.body.getAttribute('data-tab');if(t&&t!=='tv'&&data)return;return RR.api('/api/watch').then(render,function(){})}
+ var p=RR.poll(poll,6000,{lazy:true});
+ document.addEventListener('rr:tab',function(e){if(e.detail==='tv')p.now()});
+ setTimeout(p.now,400);
+ q('wt-ref').onclick=function(){RR.haptic('tap');sig='';RR.api('/api/watch?refresh=1').then(render,function(e){RR.toast(e.message,{kind:'err'})})};
+ q('wt-games').onclick=function(){RR.haptic('tap');RR.post('/api/tv/input',{rig:true}).then(function(){RR.toast('Back to the games')},function(e){RR.toast(e.message,{kind:'err'})})};
+ [].forEach.call(card.querySelectorAll('[data-k]'),function(b){
+  var k=b.getAttribute('data-k'),rep=null,send=function(){return RR.post('/api/watch/key',{key:k}).catch(function(e){clearInterval(rep);rep=null;RR.toast(e.message||'The TV did not answer',{kind:'err'})})};
+  var repeat=/^(UP|DOWN|LEFT|RIGHT|VOLUMEUP|VOLUMEDOWN)$/.test(k);
+  b.addEventListener('click',function(e){if(!repeat){RR.haptic('tap');send()}});
+  if(repeat){
+   var stop=function(){clearTimeout(b._t);clearInterval(rep);rep=null};
+   b.addEventListener('pointerdown',function(e){e.preventDefault();RR.haptic('tap');send();b._t=setTimeout(function(){rep=setInterval(send,160)},450)});
+   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,stop)});
+  }
+ });
+
+ // Type on the TV: mirror the phone box into the TV's focused text box (send only the change).
+ var tx=q('wt-text'),tst=q('wt-tst'),sent='',tmr=null,chain=Promise.resolve();
+ function st(t,c){tst.textContent=t||'';tst.className='st'+(c?' '+c:'')}
+ function push(extra){
+  var v=tx.value,i=0;while(i<sent.length&&i<v.length&&sent[i]===v[i])i++;
+  var del=sent.length-i,add=v.slice(i),body={};
+  if(del)body.del=del;if(add)body.text=add;if(extra)body.enter=true;
+  if(!del&&!add&&!extra)return;
+  sent=v;
+  chain=chain.then(function(){return RR.post('/api/watch/text',body).then(function(){st(extra?'Sent':'On the TV','is-ok')},function(e){sent='';st(e.message||'The TV did not take it','is-bad');RR.haptic('err')})});
+ }
+ tx.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(function(){push(false)},180)});
+ tx.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(tmr);push(true);RR.haptic('tap')}});
+ q('wt-clear').onclick=function(){RR.haptic('tap');clearTimeout(tmr);var n=Math.max(sent.length,1);sent='';tx.value='';chain=chain.then(function(){return RR.post('/api/watch/text',{del:Math.min(n+20,200)}).then(function(){st('Cleared','is-ok')},function(e){st(e.message,'is-bad')})});tx.focus()};
+ tx.addEventListener('focus',function(){if(!tx.value){sent='';st('')}});
+})();
+</script>
+
+<!-- RetroRig phone: Settings section. Pasted inside <main> of phone.html; moves itself into #slot-set (More tab) when present. Uses rr.css + rr.js. Self-contained, no globals. -->
+<section class="set" id="set">
+<style>
+.set details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--e1);overflow:hidden}
+.set summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;cursor:pointer;list-style:none}
+.set summary::-webkit-details-marker{display:none}
+.set summary .hl-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--panel-2);flex:none}
+.set summary b{display:block;font:700 var(--t-lg)/1.2 var(--font-d)}
+.set summary small{color:var(--mute);font-size:13.5px}
+.set summary .chev{margin-left:auto;color:var(--mute);transition:transform var(--d3) var(--ease)}
+.set details[open] summary .chev{transform:rotate(180deg)}
+.set details[open] summary{border-bottom:1px solid var(--line-2)}
+.set-body{padding:4px 16px 12px}
+.set-group{font:750 13px/1 var(--font);color:var(--red-ink);margin:18px 0 2px}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.set-row:last-child{border-bottom:0}
+.set-txt{flex:1;min-width:0}
+.set-lbl{font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.set-help{color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.set-ok{display:inline-flex;align-items:center;gap:3px;color:var(--ok-ink);font-size:12.5px;font-weight:700;opacity:0;transform:translateY(3px);transition:opacity var(--d2),transform var(--d2)}
+.set-ok .ic{width:14px;height:14px}
+.set-ok.on{opacity:1;transform:none}.set-ok.err{color:var(--red-ink)}
+.set-step{display:flex;align-items:center;gap:2px;flex:none;background:var(--panel-2);border-radius:var(--r);padding:2px}
+.set-step .btn{width:40px;min-height:40px}
+.set-step input{width:52px;min-height:40px;text-align:center;border:0;background:transparent;font:750 16px/1 var(--font-d);font-variant-numeric:tabular-nums;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+.set-step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.set-unit{color:var(--mute);font-size:12.5px;padding-right:6px}
+.set .select{width:auto;max-width:150px;min-height:44px;flex:none}
+.set .input.set-text{width:150px;flex:none;min-height:44px}
+</style>
+<details id="set-box"><summary><span class="hl-ic"><i data-i="sliders"></i></span><span><b>Settings</b><small>TV messages, screen rest, replays and more</small></span><i data-i="down" class="chev"></i></summary><div class="set-body" id="set-list"><div class="list">loading</div></div></details>
+<script>
+(function(){
+ var sec=document.getElementById('set'),slot=document.getElementById('slot-set');if(slot)slot.appendChild(sec);
+ if(window.RR)RR.icons(sec);
+ var box=document.getElementById('set-box'),list=document.getElementById('set-list'),schema=[],vals={},loaded=false;
+ list.innerHTML='<div class="list">'+RR.skel(3,false)+'</div>';
+ var e=RR.esc;
+ function ctl(d,v){var k=e(d.key);
+  if(d.type==='bool')return '<label class="switch"><input type="checkbox" class="set-in" data-k="'+k+'"'+(v?' checked':'')+' aria-label="'+e(d.label)+'"><span></span></label>';
+  if(d.type==='choice')return '<select class="select set-in" data-k="'+k+'" aria-label="'+e(d.label)+'">'+d.options.map(function(o,i){return '<option value="'+e(o)+'"'+(o===v?' selected':'')+'>'+e((d.optionLabels||[])[i]||o)+'</option>'}).join('')+'</select>';
+  if(d.type==='int'||d.type==='number')return '<span class="set-step"><button type="button" class="btn btn-ghost btn-icon" data-dn="'+k+'" aria-label="Less">'+RR.icon('minus')+'</button><input class="set-in" type="number" inputmode="decimal" data-k="'+k+'" value="'+e(v)+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" aria-label="'+e(d.label)+'"><button type="button" class="btn btn-ghost btn-icon" data-up="'+k+'" aria-label="More">'+RR.icon('plus')+'</button>'+(d.unit?'<span class="set-unit">'+e(d.unit)+'</span>':'')+'</span>';
+  return '<input class="input set-in set-text" type="text" data-k="'+k+'" value="'+e(v)+'" maxlength="'+(d.maxLength||40)+'" aria-label="'+e(d.label)+'">';
+ }
+ function render(){var g=null,h='';
+  schema.forEach(function(d){if(d.group!==g){g=d.group;h+='<div class="set-group">'+e(g)+'</div>'}
+   h+='<div class="set-row"><div class="set-txt"><div class="set-lbl">'+e(d.label)+' <span class="set-ok" data-ok="'+e(d.key)+'"></span></div><div class="set-help">'+e(d.help)+'</div></div>'+ctl(d,vals[d.key])+'</div>'});
+  list.innerHTML=h}
+ function load(){RR.api('/api/settings').then(function(j){schema=j.schema;vals=j.values;loaded=true;render()},function(er){loaded=false;RR.fail(list,er.message,load)})}
+ function flash(k,msg,bad){var o=list.querySelector('[data-ok="'+k+'"]');if(!o)return;o.innerHTML=(bad?'':RR.icon('check'))+e(msg);o.className='set-ok on'+(bad?' err':'');clearTimeout(o._t);o._t=setTimeout(function(){o.className='set-ok'+(bad?' err':'')},bad?4000:1500)}
+ function def(k){for(var i=0;i<schema.length;i++)if(schema[i].key===k)return schema[i]}
+ function save(k,v){var b={};b[k]=v;
+  RR.post('/api/settings',b).then(function(j){vals=j.values;flash(k,'Saved');RR.haptic('tap')},function(er){
+   flash(k,er.network?'Rig not reachable':er.message||'Not saved',true);RR.toast(er.message||'Not saved',{kind:'err'});
+   var el=list.querySelector('.set-in[data-k="'+k+'"]');if(el){if(el.type==='checkbox')el.checked=!!vals[k];else el.value=vals[k]}})}
+ function num(el){var d=def(el.dataset.k),n=parseFloat(el.value);if(isNaN(n))n=vals[d.key];n=Math.min(d.max,Math.max(d.min,n));n=d.type==='int'?Math.round(n):Math.round(n*1000)/1000;el.value=n;return n}
+ var tm={};
+ list.addEventListener('change',function(ev){var el=ev.target;if(!el.classList.contains('set-in'))return;var k=el.dataset.k,d=def(k);if(!d)return;
+  if(d.type==='bool')save(k,el.checked);else if(d.type==='int'||d.type==='number')save(k,num(el));else save(k,el.value.trim())});
+ list.addEventListener('click',function(ev){var b=ev.target.closest('[data-up],[data-dn]');if(!b)return;var k=b.dataset.up||b.dataset.dn,d=def(k),el=list.querySelector('.set-in[data-k="'+k+'"]');
+  var n=parseFloat(el.value);if(isNaN(n))n=vals[k];n+=(b.dataset.up?1:-1)*(d.step||1);el.value=n;var v=num(el);RR.haptic('tap');
+  clearTimeout(tm[k]);tm[k]=setTimeout(function(){if(v!==vals[k])save(k,v)},500)});
+ box.addEventListener('toggle',function(){if(box.open&&!loaded)load()});
+})();
+</script>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Sections"><div class="tabbar-in t5">
+ <a class="tab" href="#play" id="t-play" data-tab="play"><span class="ti"><i data-i="pad"></i></span>Play</a>
+ <a class="tab" href="#queue" id="t-queue" data-tab="queue"><span class="ti"><i data-i="queue"></i></span>Queue<span class="badge" id="qbadge" hidden></span></a>
+ <a class="tab" href="#tv" id="t-tv" data-tab="tv"><span class="ti"><i data-i="tv"></i></span>TV</a>
+ <a class="tab" href="#pads" id="t-pads" data-tab="pads"><span class="ti"><i data-i="btns"></i></span>Controls</a>
+ <a class="tab" href="#more" id="t-more" data-tab="more"><span class="ti"><i data-i="more"></i></span>More</a>
+</div></nav>
+<script>
+(function () {
+ 'use strict';
+ var $ = RR.$, $$ = RR.$$, esc = RR.esc, I = RR.icon;
+ var S = null, cur = null, scrollPos = {}, firstSeen = {};
+ $('#stats .list').innerHTML = RR.skel(3);
+
+ /* ---------- tabs ---------- */
+ var TABS = ['play', 'queue', 'tv', 'pads', 'more'];
+ function go(name, focus) {
+  if (TABS.indexOf(name) < 0) name = 'play';
+  if (name !== cur) {
+   if (cur) scrollPos[cur] = window.scrollY;
+   cur = name; document.body.setAttribute('data-tab', name);
+   TABS.forEach(function (t) {
+    var p = $('#p-' + t), b = $('#t-' + t), on = t === name;
+    p.hidden = !on; if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    if (on) { p.classList.remove('rise'); void p.offsetWidth; p.classList.add('rise'); }
+   });
+   window.scrollTo(0, scrollPos[name] || 0);
+   try { sessionStorage.setItem('rr-tab', name); history.replaceState(null, '', '#' + name); } catch (e) {}
+   if (!firstSeen[name]) { firstSeen[name] = 1; first(name); }
+   try { document.dispatchEvent(new CustomEvent('rr:tab', { detail: name })); } catch (e) {}
+   if (name === 'tv') rest.start(); else rest.stop();
+   if (typeof mus !== 'undefined' && mus) { if (name === 'tv') mus.start(); else mus.stop(); }
+  }
+  if (focus) setTimeout(function () { var f = $(focus); if (f) { f.scrollIntoView({ block: 'center', behavior: RR.reduced ? 'auto' : 'smooth' }); f.focus({ preventScroll: true }); } }, 80);
+ }
+ $$('.tab').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); RR.haptic('tap'); if (cur === a.dataset.tab) window.scrollTo({ top: 0, behavior: RR.reduced ? 'auto' : 'smooth' }); go(a.dataset.tab); }); });
+ window.addEventListener('hashchange', function () { go(location.hash.slice(1)); });
+ function first(name) {
+  if (name === 'more') { stats(); health(); doctorLast(); RR.poll(health, 60000, { lazy: true }); }
+  if (name === 'queue') search();
+  if (name === 'pads') padSheet();
+ }
+
+ /* ---------- controller cheat sheet ---------- */
+ var PADS = {
+  game: { hint: 'Hold Select, then press the second button. These work in every emulator game; Steam games use their own controls.', rows: [
+   ['Select+X', 'Pause menu', 'Resume, save, load, reset, screenshot or quit.', 'Every game', 1],
+   ['Select+Start', 'Quit the game', 'Straight back to Big Box.', 'RetroArch, arcade, GameCube, Wii'],
+   ['Select+Down', 'Save a replay', 'Keeps the last 30 seconds as a clip.', 'Every game', 1],
+   ['Select+RB', 'Save state', 'A snapshot of this exact moment.', 'RetroArch, GameCube, Wii'],
+   ['Select+LB', 'Load state', 'Jump back to that snapshot.', 'RetroArch, GameCube, Wii'],
+   ['Select+RT', 'Fast forward', 'Skip the slow parts.', 'RetroArch'],
+   ['Select+LT', 'Slow motion', 'For the tricky jumps.', 'RetroArch'],
+   ['Select+R3', 'CRT look', 'Old-TV scanlines on or off.', 'RetroArch'],
+   ['Select+Y', 'RetroArch menu', 'Cheats, shaders, core options.', 'RetroArch'],
+   ['Select', 'Insert coin', 'Each player on their own controller.', 'Arcade'],
+   ['Start', 'Start', 'Turn every controller on before the game starts.', 'Arcade']] },
+  menu: { hint: 'Moving around Big Box and Movies & Music.', rows: [
+   ['D-pad', 'Move', 'Left stick works too.', 'Big Box, Kodi'],
+   ['A', 'Open / play', 'Launch the game or open the item.', 'Big Box, Kodi'],
+   ['B', 'Back', 'Up one level.', 'Big Box, Kodi'],
+   ['Select+Y', 'Switch rooms', 'Hop between games and Movies & Music.', 'Big Box, Kodi'],
+   ['Select+Start', 'Close Movies & Music', 'Back to Big Box from Kodi.', 'Kodi'],
+   ['Any', 'Wake the screen', 'Any button wakes a rested screen.', 'Everywhere']] },
+  steam: { hint: 'Steam games and Big Picture use the big center button.', rows: [
+   ['Guide', 'Steam menu', 'Opens the Steam side menu, in a game or in Big Picture.', 'Steam'],
+   ['Guide', 'Quit a Steam game', 'Steam menu, then Exit game.', 'Steam games'],
+   ['Guide', 'Back to Big Box', 'Steam menu, Power, Exit Big Picture.', 'Big Picture'],
+   ['Select+Down', 'Save a replay', 'Replays work in Steam games too.', 'Steam games', 1]] },
+  tv: { hint: 'When the TV shows Netflix, YouTube or another TV app, the controllers become the TV remote.', rows: [
+   ['D-pad', 'Move', 'Left stick works too.', 'TV apps'],
+   ['A', 'OK', '', 'TV apps'], ['B', 'Back', '', 'TV apps'],
+   ['Y', 'TV home', 'All the TV apps.', 'TV apps'],
+   ['X', 'Play / pause', '', 'TV apps'],
+   ['LB', 'Rewind', '', 'TV apps'], ['RB', 'Fast forward', '', 'TV apps'],
+   ['LT', 'Volume down', 'Hold to keep going.', 'TV apps'], ['RT', 'Volume up', 'Hold to keep going.', 'TV apps'],
+   ['R3', 'Mute', 'Press the right stick down.', 'TV apps'],
+   ['Select+Start', 'Back to the games', 'TV switches to the rig.', 'TV apps']] }
+ };
+ var KCLS = { Select: 'kbd sel', Start: 'kbd st', A: 'kbd fc fa', B: 'kbd fc fb', X: 'kbd fc fx', Y: 'kbd fc fy', Guide: 'kbd gd' };
+ var KTXT = { Down: '▼ Down', Guide: 'Ⓧ Guide', Any: 'Any button', R3: 'R3 (stick)' };
+ function keys(c) { return c.split('+').map(function (k) { return '<span class="' + (KCLS[k] || 'kbd') + '">' + esc(KTXT[k] || k) + '</span>'; }).join('<span class="plus">+</span>'); }
+ function padSheet(v) {
+  try { v = v || sessionStorage.getItem('rr-pads') || 'game'; sessionStorage.setItem('rr-pads', v); } catch (e) { v = v || 'game'; }
+  var d = PADS[v] || PADS.game;
+  RR.seg($('#padctx'), v);
+  $('#padhint').textContent = d.hint;
+  $('#cmbs').innerHTML = d.rows.map(function (r) {
+   return '<div class="li cmb" role="listitem"><div class="cmb-k">' + keys(r[0]) + (r[4] ? '<span class="hold">HOLD</span>' : '') + '</div><div class="li-main"><div class="li-t">' + esc(r[1]) + '</div>' + (r[2] ? '<div class="li-s">' + esc(r[2]) + '</div>' : '') + '<div class="xs muted">' + esc(r[3]) + '</div></div></div>';
+  }).join('');
+ }
+ $$('[data-snap]').forEach(function (b) { b.addEventListener('click', function () { RR.snap(b); }); });
+ $$('#padctx button').forEach(function (b) { b.addEventListener('click', function () { RR.haptic('tap'); padSheet(b.dataset.v); }); });
+
+ /* ---------- state ---------- */
+ function render(s) {
+  if (!s || !s.pads) return; S = s;
+  pads(s.pads); hero(s); queue(s.queue || []); potUI(s.potato);
+  if (s.games) { $('#q').placeholder = 'Search ' + s.games.toLocaleString('en-US') + ' games'; $('#foot').textContent = 'RetroRig brain · ' + s.games.toLocaleString('en-US') + ' games on the shelf'; }
+ }
+ function refresh() {
+  return RR.api('/api/state').then(render, function (er) {
+   if (!S) RR.fail($('#hero'), 'Cannot reach the rig. Is this phone on the home Wi-Fi?', function () { poll.now(); });
+   throw er;
+  });
+ }
+
+ /* ---------- controllers ---------- */
+ var padSig = '', padPrev = null;
+ var BAT = { full: 'Full', medium: 'Half', low: 'Low', empty: 'Empty', wired: 'Wired' };
+ function pads(list) {
+  var sig = list.map(function (p) { return p.on + p.battery; }).join();
+  var n = list.filter(function (p) { return p.on; }).length;
+  $('#padsum').textContent = n ? n + ' ready' : 'None on'; $('#padsum').className = 'tag' + (n ? ' tag-ok' : '');
+  if (sig === padSig) return; padSig = sig;
+  var el = $('#pads');
+  el.innerHTML = list.map(function (p, i) {
+   var b = p.battery, lab = p.on ? (BAT[b] || 'Ready') : 'Press start', low = p.on && (b === 'low' || b === 'empty');
+   return '<div class="pad ' + (p.on ? 'on' : 'off') + (low ? ' low' : '') + '" style="--c:var(--p' + (i + 1) + ')" role="img" aria-label="Player ' + p.player + (p.on ? ' connected, battery ' + lab : ' not connected') + '">' +
+    '<span class="pad-n">P' + p.player + '</span><span class="pad-s">' + (p.on && BAT[b] ? RR.battery(b) : '') + lab + '</span></div>';
+  }).join('');
+  if (padPrev) list.forEach(function (p, i) { if (p.on && !padPrev[i]) { el.children[i].classList.add('join'); RR.haptic('pop'); } });
+  padPrev = list.map(function (p) { return p.on; });
+ }
+
+ /* ---------- hero: now playing ---------- */
+ var heroKey = null, t0 = 0, clockT = null, pzKey = '';
+ function hero(s) {
+  var playing = !!s.nowPlaying, key = playing ? 'p|' + s.nowPlaying : 'idle', now = Date.now();
+  if (playing) {
+   var m = s.playingMinutes || 0;
+   if (typeof s.playingSeconds === 'number') { t0 = now - s.playingSeconds * 1000; m = -1; }
+   else if (key !== heroKey) t0 = now - m * 60000 - (m ? 30000 : 0);
+   var loc = (now - t0) / 60000;
+   if (m < 0) {} else if (loc < m) t0 = now - m * 60000; else if (loc >= m + 1) t0 = now - (m + 1) * 60000 + 1000;
+  }
+  if (key === heroKey) return; heroKey = key;
+  var h = $('#hero');
+  clearInterval(clockT);
+  if (playing) {
+   h.innerHTML = '<div class="hero-top"><span class="onair"><span class="dot live"></span>Now playing</span><span class="hero-clock num" id="clock" role="timer" aria-label="Time played"></span></div>' +
+    '<div class="hero-main"><span id="hart">' + RR.thumb('', s.nowPlaying, '', 'thumb-lg') + '</span><div class="grow"><h1 class="hero-title"></h1><div class="hero-plat" id="hplat"></div>' +
+    '<a class="hero-link" href="/now">Guide, combos and manual' + I('next', 'ic-sm') + '</a></div></div><div class="hero-acts" id="pz" hidden></div>';
+   h.querySelector('.hero-title').textContent = s.nowPlaying;
+   var tick = function () { var c = $('#clock'); if (c) c.textContent = RR.clock((Date.now() - t0) / 1000); };
+   tick(); clockT = setInterval(tick, 1000);
+   pzKey = ''; pz();
+  } else {
+   h.innerHTML = '<div class="hero-top"><span class="onair idle">Ready</span><span class="press">Press start</span></div>' +
+    '<h1 class="hero-title">What are we playing?</h1><p class="muted hero-sub">Pick on the TV, queue something from here, or let a mystery cartridge decide.</p>' +
+    '<div class="hero-cta"><button class="btn btn-primary btn-lg" type="button" data-surprise>' + I('dice') + 'Surprise me</button><button class="btn btn-lg" type="button" data-go="queue">' + I('search') + 'Find a game</button></div>' +
+    '<a class="hero-last" id="hlast" href="/now" hidden></a>';
+  }
+  RR.api('/api/now').then(function (n) {
+   if (heroKey !== key) return;
+   var g = playing ? n.game : n.last;
+   if (!g) return;
+   if (playing) { $('#hart').innerHTML = RR.thumb(g.id, g.title, g.platform, 'thumb-lg'); $('#hplat').textContent = g.platform + (g.year ? ', ' + g.year : ''); }
+   else { var a = $('#hlast'); a.innerHTML = RR.thumb(g.id, g.title, g.platform) + '<div class="grow"><span class="muted">Last played' + (g.lastPlayed ? ', ' + esc(g.lastPlayed) : '') + '</span><b></b></div>' + I('next', 'ic-sm'); a.querySelector('b').textContent = g.title; a.hidden = false; }
+  }).catch(function () {});
+ }
+
+ /* pause actions for the running game */
+ var PZI = { save: 'save', load: 'load', reset: 'reset', screenshot: 'camera', quit: 'quit' };
+ function pz() {
+  var box = $('#pz'); if (!box) return Promise.resolve();
+  return RR.api('/api/pause').then(function (p) {
+   var acts = (p.actions || []).filter(function (a) { return a.id !== 'resume'; }), key = p.emulator + acts.map(function (a) { return a.id; }).join();
+   if (!p.emulator || !acts.length) { box.hidden = true; pzKey = ''; return; }
+   box.hidden = false; if (key === pzKey) return; pzKey = key;
+   box.innerHTML = acts.map(function (a) { return '<button class="btn btn-sm' + (a.id === 'quit' ? ' btn-primary' : '') + '" type="button" data-pz="' + esc(a.id) + '">' + I(PZI[a.id] || 'pad') + esc(a.label.replace(' to Big Box', '')) + '</button>'; }).join('');
+  });
+ }
+ function pause(id, b) {
+  var label = b ? b.textContent : id;
+  var ask = id === 'quit' ? RR.confirm({ title: 'Quit the game?', text: 'Unsaved progress is lost. Save a state first if you want to come back to this exact spot.', ok: 'Quit game', danger: true }) : Promise.resolve(true);
+  return ask.then(function (ok) {
+   if (!ok) return; if (b) b.classList.add('is-busy'); RR.haptic('tap');
+   return RR.post('/api/pause', { action: id }).then(function () { RR.toast(id === 'quit' ? 'Quitting to Big Box' : label + ' sent'); setTimeout(poll.now, 1500); },
+    function (er) { RR.toast(er.status === 409 ? 'Could not do that right now. ' + er.message : er.message, { kind: 'err' }); })
+    .then(function () { if (b) b.classList.remove('is-busy'); });
+  });
+ }
+
+ /* ---------- queue ---------- */
+ var pending = {}, qSig = null;
+ function qkey(g) { return g.id + '|' + g.added + '|' + g.who; }
+ function byKey(k) { return S ? S.queue.filter(function (x) { return qkey(x) === k; })[0] : null; }
+ function badge(n) { var b = $('#qbadge'), was = b.textContent; b.hidden = !n; b.textContent = n; if (n && String(n) !== was) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }
+ function queue(q) {
+  var vis = q.filter(function (g) { return !pending[qkey(g)]; });
+  badge(vis.length);
+  $('#qcount').textContent = vis.length ? RR.plural(vis.length, 'game') + ' waiting' : '';
+  var keys = vis.map(qkey), sig = keys.join('\n');
+  if (sig === qSig) return; var old = qSig == null ? null : qSig.split('\n'); qSig = sig;
+  $('#queue').innerHTML = vis.length ? vis.map(function (g, i) {
+   var k = qkey(g);
+   return '<div class="li' + (old && old.indexOf(k) < 0 ? ' enter' : '') + '" role="listitem" data-k="' + esc(k) + '">' + RR.thumb(g.id, g.title, g.platform) +
+    '<div class="li-main"><div class="li-t">' + esc(g.title) + '</div><div class="li-s">' + (i === 0 ? '<b style="color:var(--org-ink)">Next</b> · ' : '') + (g.who ? esc(g.who) + (g.added ? ' at ' + esc(g.added) : '') + ' · ' : '') + esc(RR.plat(g.platform)) + '</div></div>' +
+    '<div class="li-act"><button class="btn btn-sm btn-icon" type="button" data-playq="' + esc(k) + '" data-title="' + esc(g.title) + '" aria-label="Play ' + esc(g.title) + ' now">' + I('play') + '</button>' +
+    '<button class="btn btn-sm btn-icon btn-ghost" type="button" data-del="' + esc(k) + '" aria-label="Remove ' + esc(g.title) + '">' + I('x') + '</button></div></div>';
+  }).join('') : RR.empty({ icon: 'queue', title: 'Nobody has called next', text: 'Queue a game and the TV announces it when the current one ends.', action: '<button class="btn btn-primary" type="button" data-go="queue" data-focus="#q">' + I('search') + 'Find a game</button>' });
+  var n = vis[0], up = $('#upnext');
+  up.innerHTML = n ? '<div class="card upnext">' + RR.thumb(n.id, n.title, n.platform) + '<div class="li-main"><div class="kick">Up next' + (vis.length > 1 ? ', then ' + (vis.length - 1) + ' more' : '') + '</div><div class="li-t">' + esc(n.title) + '</div><div class="li-s">' + esc(n.who ? 'Picked by ' + n.who : RR.plat(n.platform)) + '</div></div>' +
+   '<button class="btn btn-primary btn-sm" type="button" data-playq="' + esc(qkey(n)) + '" data-title="' + esc(n.title) + '">' + I('play') + 'Play</button></div>' : '';
+ }
+ function del(k) {
+  var g = byKey(k); if (!g) return;
+  var li = $$('#queue [data-k]').filter(function (x) { return x.getAttribute('data-k') === k; })[0];
+  pending[k] = setTimeout(function () { commit(k); }, 5000);
+  RR.haptic('tap');
+  if (li) { li.classList.add('leave'); setTimeout(function () { queue(S.queue); }, 200); } else queue(S.queue);
+  RR.toast('Removed ' + g.title, { action: 'Undo', icon: 'trash', kind: 'info', onAction: function () { clearTimeout(pending[k]); delete pending[k]; queue(S.queue); } });
+ }
+ function commit(k, keep) {
+  return RR.api('/api/state').then(function (s) {
+   S = s; var i = -1; s.queue.forEach(function (x, j) { if (i < 0 && qkey(x) === k) i = j; });
+   if (i < 0) { delete pending[k]; render(s); return; }
+   return RR.api('/api/queue/' + i, { method: 'DELETE', keepalive: keep }).then(function (r) { delete pending[k]; render(r); });
+  }).catch(function (er) { delete pending[k]; if (S) queue(S.queue); RR.toast('Could not remove it: ' + er.message, { kind: 'err' }); });
+ }
+ window.addEventListener('pagehide', function () { Object.keys(pending).forEach(function (k) { clearTimeout(pending[k]); commit(k, true); }); });
+
+ /* ---------- play, queue, surprise ---------- */
+ function coin(b) {
+  if (RR.reduced || !b) return; var r = b.getBoundingClientRect(), c = document.createElement('i');
+  c.className = 'coin'; c.style.left = (r.left + r.width / 2) + 'px'; c.style.top = (r.top + r.height / 2) + 'px';
+  document.body.appendChild(c); setTimeout(function () { c.remove(); }, 800);
+ }
+ function play(body, b, title) {
+  coin(b); RR.haptic('ok'); if (b) b.classList.add('is-busy'); remember();
+  return RR.post('/api/play', body).then(function (s) { render(s); RR.toast('Starting ' + (title || 'the game') + ' on the TV', { icon: 'play' }); if (cur !== 'play') go('play'); },
+   function (er) { RR.toast(er.message, er.status === 409 && /running/i.test(er.message) ? { kind: 'err', action: 'Quit it', onAction: function () { pause('quit'); } } : { kind: 'err' }); })
+   .then(function () { if (b) b.classList.remove('is-busy'); });
+ }
+ function add(id, b) {
+  var title = b.getAttribute('data-title') || 'that game', old = b.innerHTML;
+  b.disabled = true; b.classList.add('done'); b.innerHTML = I('check') + '<span class="lbl">Queued</span>'; RR.haptic('ok'); remember();
+  RR.post('/api/queue', { id: id, who: $('#who').value }).then(function (s) {
+   render(s); RR.toast('Queued ' + title, cur !== 'queue' ? { action: 'See queue', onAction: function () { go('queue'); } } : {});
+  }, function (er) {
+   b.disabled = false; b.classList.remove('done'); b.innerHTML = old;
+   RR.toast(er.message === 'queue full' ? 'The queue is full. Play a few first!' : er.message, { kind: 'err' });
+  });
+ }
+ function pool() {
+  var t = {}; $$('[data-title]').forEach(function (b) { t[b.getAttribute('data-title')] = 1; });
+  (stCache || []).forEach(function (g) { t[g.title] = 1; });
+  var a = Object.keys(t); if (a.length < 8) a = a.concat(['Street Fighter II', 'Super Mario World', 'Sonic the Hedgehog', 'Tetris', 'Pac-Man', 'Mega Man 2', 'Galaga', 'Contra', 'GoldenEye 007', 'Crash Bandicoot']);
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+  return a;
+ }
+ var spinning = false;
+ function surprise() {
+  if (spinning) return; spinning = true; RR.haptic('tap');
+  var names = pool().slice(0, 14), H = 56;
+  var sh = RR.sheet({ title: 'Mystery cartridge', html: '<div class="reel"><ul id="strip"></ul></div><div class="reel-out" id="rout"><div class="grow"><div class="reel-cap" id="rcap">Blowing the dust off a cartridge...</div></div></div>', onClose: function () { spinning = false; } });
+  var strip = sh.body.querySelector('#strip'), li = function (t) { return '<li>' + esc(t) + '</li>'; };
+  strip.innerHTML = li('') + names.concat(names).map(li).join('');
+  strip.style.setProperty('--rh', -(names.length * H) + 'px'); strip.style.setProperty('--rt', (names.length * .07) + 's');
+  if (!RR.reduced) strip.classList.add('spin');
+  var buzz = RR.reduced ? 0 : setInterval(function () { RR.haptic('spin'); }, 140);
+  var wait = new Promise(function (r) { setTimeout(r, RR.reduced ? 0 : 1500); });
+  var call = RR.post('/api/surprise').then(function (j) { return { j: j }; }, function (e) { return { e: e }; });
+  Promise.all([call, wait]).then(function (r) {
+   var x = r[0], out = sh.body.querySelector('#rout'), cap = sh.body.querySelector('#rcap');
+   clearInterval(buzz);
+   if (x.e) {
+    strip.classList.remove('spin'); strip.style.transform = 'translateY(0)'; strip.innerHTML = li('') + li('No luck this time');
+    cap.textContent = x.e.message; RR.haptic('err');
+    out.insertAdjacentHTML('beforeend', x.e.status === 409 ? '<button class="btn" type="button" id="rq">' + I('quit') + 'Quit it</button>' : '');
+    var rq = out.querySelector('#rq'); if (rq) rq.onclick = function () { sh.close(); pause('quit'); };
+    return;
+   }
+   var j = x.j, k = 10, land = names.slice(0, k).concat([j.title, '']);
+   strip.classList.remove('spin'); strip.style.transition = 'none'; strip.style.transform = 'translateY(0)';
+   strip.innerHTML = li('') + land.map(li).join('');
+   void strip.offsetWidth;
+   strip.style.transition = RR.reduced ? 'none' : 'transform 1.6s cubic-bezier(.12,.8,.2,1)';
+   strip.style.transform = 'translateY(' + (-k * H) + 'px)';
+   setTimeout(function () {
+    RR.haptic('win'); var rr = sh.el.getBoundingClientRect(); RR.confetti({ y: rr.top + 120 });
+    out.innerHTML = '<span id="rart">' + RR.thumb('', j.title, j.platform) + '</span><div class="grow"><div class="li-t" style="font-size:18px"></div><div class="reel-plat"></div><div class="reel-cap">Loading on the TV now. Good luck!</div></div>';
+    out.querySelector('.li-t').textContent = j.title; out.querySelector('.reel-plat').textContent = j.platform;
+    RR.api('/api/games?q=' + encodeURIComponent(j.title) + '&limit=30').then(function (gs) {
+     var g = (gs || []).filter(function (x) { return x.title === j.title && x.platform === j.platform; })[0]; if (g) { var a = out.querySelector('#rart'); if (a) a.innerHTML = RR.thumb(g.id, g.title, g.platform); }
+    }).catch(function () {});
+    setTimeout(poll.now, 1200);
+   }, RR.reduced ? 0 : 1650);
+  });
+ }
+
+ /* ---------- picks ---------- */
+ function row(g, sub, titleHtml) {
+  return '<div class="li" role="listitem">' + RR.thumb(g.id, g.title, g.platform) + '<div class="li-main"><div class="li-t">' + (titleHtml || esc(g.title)) + '</div><div class="li-s">' + sub + '</div></div>' +
+   '<div class="li-act"><button class="btn btn-sm btn-icon" type="button" data-play="' + esc(g.id) + '" data-title="' + esc(g.title) + '" aria-label="Play ' + esc(g.title) + ' now">' + I('play') + '</button>' +
+   '<button class="btn btn-sm btn-primary" type="button" data-add="' + esc(g.id) + '" data-title="' + esc(g.title) + '" aria-label="Queue ' + esc(g.title) + '">' + I('plus') + '<span class="lbl">Queue</span></button></div></div>';
+ }
+ function picks() {
+  var el = $('#picks'); el.innerHTML = RR.skel(3);
+  return RR.api('/api/picks').then(function (p) {
+   el.innerHTML = p.picks.length ? p.picks.map(function (x) { return row(x, esc(x.why) + ' · ' + esc(RR.plat(x.platform))); }).join('') : RR.empty({ icon: 'dice', title: 'No picks right now', text: 'Try again in a moment.' });
+   $('#picksfor').textContent = 'Picked for ' + RR.plural(p.players, 'player') + ', counting the controllers that are on.';
+  }, function (er) { RR.fail(el, er.message, picks); });
+ }
+ $('#repick').onclick = function () { RR.haptic('tap'); picks(); };
+
+ /* ---------- hot potato ---------- */
+ var potBusy = false;
+ function potUI(m) {
+  if (potBusy) return; m = m || 0;
+  RR.seg($('#pot'), String(m)); $('#potnow').textContent = m ? 'Every ' + m + ' min' : 'Off'; $('#potnow').className = 'tag' + (m ? ' tag-warn' : '');
+ }
+ $('#pot').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return; var m = +b.dataset.v; potBusy = true; RR.seg($('#pot'), String(m)); RR.haptic('tap');
+  RR.post('/api/potato', { minutes: m }).then(function (r) { potBusy = false; potUI(r.minutes); RR.toast(r.minutes ? 'Hot potato on. Swap every ' + r.minutes + ' min.' : 'Hot potato off', { icon: 'flame' }); },
+   function (er) { potBusy = false; potUI(S && S.potato); RR.toast(er.message, { kind: 'err' }); });
+ });
+
+ /* ---------- search ---------- */
+ var who = $('#who'), plv = '0', lim = 40, seq = 0, tm = 0;
+ who.value = RR.store.get('rr-who', '');
+ who.addEventListener('input', function () { RR.store.set('rr-who', who.value); });
+ function recents() { try { return JSON.parse(RR.store.get('rr-recent', '[]')) || []; } catch (e) { return []; } }
+ function remember() { var q = $('#q').value.trim(); if (q.length < 2) return; var r = recents().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); }); r.unshift(q); RR.store.set('rr-recent', JSON.stringify(r.slice(0, 6))); }
+ function showRecent(on) {
+  var r = recents(), el = $('#recent');
+  el.innerHTML = on && r.length ? r.map(function (x) { return '<button class="chip" type="button" data-recent="' + esc(x) + '">' + I('clock') + esc(x) + '</button>'; }).join('') + '<button class="chip" type="button" data-recent="">Clear</button>' : '';
+ }
+ function mark(t, q) { var i = q ? t.toLowerCase().indexOf(q.toLowerCase()) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); }
+ function search() {
+  var q = $('#q').value.trim(), mine = ++seq, el = $('#results');
+  $('#qx').hidden = !q; showRecent(!q);
+  if (!q && plv === '0') { el.innerHTML = RR.empty({ icon: 'search', title: 'The whole shelf, one search away', text: 'Type part of a name. Try mario, street or zelda.' }); $('#moreres').innerHTML = ''; return Promise.resolve(); }
+  if (!el.querySelector('.thumb')) el.innerHTML = RR.skel(4);
+  return RR.api('/api/games?q=' + encodeURIComponent(q) + '&players=' + plv + '&limit=' + lim).then(function (g) {
+   if (mine !== seq) return;
+   el.innerHTML = g.length ? g.map(function (x) {
+    var sub = esc(RR.plat(x.platform)) + (x.players > 1 ? ' · ' + x.players + 'P' : '') + (x.stars ? ' · <span class="rate">' + (Math.round(x.stars * 10) / 10) + '★</span>' : '') + (x.plays ? ' · played ' + RR.plural(x.plays, 'time') : '');
+    return row(x, sub, mark(x.title, q));
+   }).join('') : RR.empty({ icon: 'search', title: 'Nothing on the shelf by that name', text: 'Check the spelling, or try fewer letters.' });
+   $('#moreres').innerHTML = g.length >= lim ? '<button class="btn btn-ghost btn-block" type="button" id="more">Show more</button>' : (g.length > 8 ? '<p class="xs muted" style="text-align:center;padding:8px">' + RR.plural(g.length, 'game') + '</p>' : '');
+  }, function (er) { if (mine === seq) RR.fail(el, er.message, search); });
+ }
+ $('#q').addEventListener('input', function () { lim = 40; clearTimeout(tm); tm = setTimeout(search, 220); });
+ $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { clearTimeout(tm); remember(); search(); this.blur(); } });
+ $('#qx').onclick = function () { $('#q').value = ''; lim = 40; search(); $('#q').focus(); };
+ RR.seg($('#pl'), plv);
+ $('#pl').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; plv = b.dataset.v; lim = 40; RR.seg($('#pl'), plv); RR.haptic('tap'); search(); });
+
+ /* ---------- one click handler for the page ---------- */
+ document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('button,a'); if (!t) return;
+  var d = t.dataset;
+  if (d.add) add(d.add, t);
+  else if (d.play) play({ id: d.play }, t, d.title);
+  else if (d.playq) { var g = byKey(d.playq), i = S ? S.queue.indexOf(g) : -1; if (i >= 0) play({ index: i }, t, d.title); }
+  else if (d.del) del(d.del);
+  else if (d.pz) pause(d.pz, t);
+  else if (t.hasAttribute('data-surprise')) surprise();
+  else if (d.go) { e.preventDefault(); go(d.go, d.focus || (d.go === 'queue' ? '#q' : null)); }
+  else if (d.recent != null) { if (!d.recent) { RR.store.set('rr-recent', '[]'); showRecent(false); } else { $('#q').value = d.recent; search(); } }
+  else if (t.id === 'more') { lim += 40; t.classList.add('is-busy'); search(); }
+ });
+
+ /* ---------- TV tab: screen rest ---------- */
+ var MODES = { dim: 'Dim', black: 'Black', tvscreen: 'TV screen off' };
+ var rest = RR.poll(function () {
+  return RR.api('/api/idle').then(function (r) {
+   $('#restnow').textContent = r.active ? 'Resting' : 'Awake'; $('#restnow').className = 'tag' + (r.active ? ' tag-warn' : ' tag-ok');
+   $('#restinfo').textContent = (r.active ? 'The screen is resting (' + (MODES[r.mode] || r.mode) + '). Any button wakes it.' : r.minutes ? 'Rests after ' + r.minutes + ' min with no input in the menus. Style: ' + (MODES[r.mode] || r.mode) + '.' : 'Screen rest is off in settings.') + (r.blockedBy ? ' Waiting: ' + r.blockedBy + '.' : '');
+   $('#restgo').hidden = r.active; $('#restwake').hidden = !r.active;
+  }, function () { $('#restinfo').textContent = 'Screen rest is not available.'; });
+ }, 8000, { lazy: true });
+ rest.stop();
+ function restAct(body, b, msg) { b.classList.add('is-busy'); RR.post('/api/idle', body).then(function () { RR.toast(msg, { icon: 'moon' }); setTimeout(rest.now, 900); }, function (er) { RR.toast(er.message, { kind: 'err' }); }).then(function () { b.classList.remove('is-busy'); }); }
+ $('#restgo').onclick = function () { restAct({ now: true }, this, 'Resting the screen'); };
+ $('#restwake').onclick = function () { restAct({ wake: true }, this, 'Waking the screen'); };
+
+ /* ---------- TV tab: Spotify on the rig ---------- */
+ var musBusy = false, musVolAt = 0;
+ function musShow(r) {
+  var on = r.running && r.window;
+  $('#muson').textContent = !r.installed ? 'Not installed' : !r.running ? 'Closed' : r.playing ? 'Playing' : 'Paused';
+  $('#muson').className = 'tag' + (r.playing ? ' tag-ok' : '');
+  $('#mussong').textContent = !r.installed ? 'Spotify is not on the rig' : !r.running ? 'Spotify is closed' : r.song || (r.playing ? 'Playing' : 'Paused');
+  $('#musart').textContent = r.artist || (on && !r.playing ? 'Tap play to carry on' : '');
+  $('#musctl').hidden = !on; $('#musopen').hidden = on || !r.installed;
+  $('#muspp').innerHTML = I(r.playing ? 'pause' : 'play');
+  var hasVol = on && r.volume != null; $('#musvolrow').hidden = !hasVol;
+  if (hasVol && Date.now() - musVolAt > 2500) { $('#musvol').value = r.volume; $('#musvol').style.setProperty('--v', r.volume + '%'); }
+  $('#mus').classList.toggle('is-on', !!r.playing);
+ }
+ var mus = RR.poll(function () { return RR.api('/api/music').then(musShow, function () { $('#mussong').textContent = 'Spotify controls are not available.'; }); }, 4000, { lazy: true });
+ mus.stop();
+ if (document.querySelector('#p-tv:not([hidden])')) mus.start();
+ function musPost(body, b) {
+  if (musBusy) return; musBusy = true; if (b) b.classList.add('is-busy');
+  return RR.post('/api/music', body).then(musShow, function (er) { RR.toast(er.message, { kind: 'err' }); }).then(function () { musBusy = false; if (b) b.classList.remove('is-busy'); });
+ }
+ $$('[data-mus]').forEach(function (b) { b.addEventListener('click', function () { musPost({ cmd: b.getAttribute('data-mus') }, b); }); });
+ $$('[data-musvol]').forEach(function (b) { b.addEventListener('click', function () { musPost({ delta: +b.getAttribute('data-musvol') }, b); }); });
+ $('#musvol').addEventListener('input', function () { musVolAt = Date.now(); this.style.setProperty('--v', this.value + '%'); });
+ $('#musvol').addEventListener('change', function () { musVolAt = Date.now(); RR.post('/api/music', { volume: +this.value }).catch(function (er) { RR.toast(er.message, { kind: 'err' }); }); });
+ $('#musopen').onclick = function () { var b = this; b.classList.add('is-busy'); RR.post('/api/music', { cmd: 'open' }).then(function () { RR.toast('Opening Spotify on the rig', { icon: 'music' }); setTimeout(mus.now, 4000); }, function (er) { RR.toast(er.message, { kind: 'err' }); }).then(function () { b.classList.remove('is-busy'); }); };
+
+ /* ---------- More tab ---------- */
+ $('#explore').innerHTML = RR.pages.filter(function (p) { return p[0] !== '/'; }).map(function (p) { return '<a class="navtile" href="' + p[0] + '" style="--c:' + p[3] + '">' + I(p[2]) + esc(p[1]) + '</a>'; }).join('');
+ var stCache = null, stAll = false;
+ function stats() {
+  return RR.api('/api/stats').then(function (s) {
+   stCache = s.mostPlayed || [];
+   var el = $('#stats');
+   if (!s.gamesPlayed) { el.innerHTML = RR.empty({ icon: 'trophy', title: 'The hall is empty', text: 'Play anything and the first plaque goes up.' }); return; }
+   var max = Math.max.apply(null, stCache.map(function (g) { return g.hours; }).concat([0.1]));
+   var list = stAll ? stCache : stCache.slice(0, 5);
+   el.innerHTML = '<div class="bignums"><div><b data-n="' + s.totalHours + '">0</b><span>hours played</span></div><div><b data-n="' + s.gamesPlayed + '">0</b><span>games tried</span></div><div><b data-n="' + s.totalGames + '">0</b><span>on the shelf</span></div></div>' +
+    '<div class="list" role="list">' + list.map(function (g, i) {
+     return '<div class="li" role="listitem"><span class="rank">' + (i + 1) + '</span>' + RR.thumb(g.id, g.title, g.platform) + '<div class="li-main"><div class="li-t">' + esc(g.title) + '</div><div class="li-s">' + esc(RR.plat(g.platform)) + ' · ' + RR.plural(g.plays, 'launch', 'launches') + '</div><div class="meter"><i style="width:' + Math.max(3, Math.round(g.hours * 100 / max)) + '%;--c:var(--p' + (i % 4 + 1) + ')"></i></div></div><span class="hrs">' + g.hours + ' h</span></div>';
+    }).join('') + '</div>' + (stCache.length > 5 ? '<button class="btn btn-ghost btn-block" type="button" id="stall">' + (stAll ? 'Show top 5' : 'Show top ' + stCache.length) + '</button>' : '');
+   $$('[data-n]', el).forEach(function (b) { RR.count(b, b.getAttribute('data-n')); });
+   var t = $('#stall'); if (t) t.onclick = function () { stAll = !stAll; stats(); };
+  }, function (er) { RR.fail($('#stats'), er.message, stats); });
+ }
+ function health() {
+  return RR.api('/api/health').then(function (h) {
+   var rows = [], warn = 0;
+   var li = function (ic, t, s, v) { return '<div class="li" role="listitem"><span class="hl-ic">' + I(ic) + '</span><div class="li-main"><div class="li-t">' + t + '</div>' + (s ? '<div class="li-s">' + s + '</div>' : '') + '</div>' + (v || '') + '</div>'; };
+   if (!h.internet) warn++;
+   rows.push(li('wifi', 'Internet', h.internet ? 'Connected' : 'Down. Local games still work.', '<span class="dot ' + (h.internet ? 'ok' : 'bad') + '"></span>'));
+   rows.push(li('clock', 'Up for ' + h.uptimeHours + ' hours', 'Since the last restart'));
+   var bk = RR.date(h.lastBackup), old = !bk || (Date.now() - bk) > 8 * 864e5; if (old) warn++;
+   rows.push(li('save', 'Last backup', h.lastBackup ? RR.ago(h.lastBackup) : 'Not found', '<span class="dot ' + (old ? 'warn' : 'ok') + '"></span>'));
+   (h.drives || []).forEach(function (d) {
+    var used = d.totalGB ? 1 - d.freeGB / d.totalGB : 0, low = d.freeGB < 20; if (low) warn++;
+    rows.push('<div class="li" role="listitem"><span class="hl-ic">' + I('drive') + '</span><div class="li-main"><div class="spread"><span class="li-t">Drive ' + esc(d.name) + '</span><span class="hl-v">' + d.freeGB + ' GB free</span></div><div class="meter"><i style="width:' + Math.round(used * 100) + '%;--c:' + (low ? 'var(--red)' : used > .85 ? 'var(--org)' : 'var(--p2)') + '"></i></div><div class="li-s">' + d.totalGB + ' GB total</div></div></div>');
+   });
+   $('#health').innerHTML = rows.join('');
+   $('#hsum').textContent = warn ? RR.plural(warn, 'thing') + ' to check' : 'All good'; $('#hsum').className = 'tag ' + (warn ? 'tag-warn' : 'tag-ok');
+  }, function (er) { RR.fail($('#health'), er.message, health); });
+ }
+ var ST = { OK: 'tag-ok', FIXED: 'tag-ok', WARN: 'tag-warn', WARNING: 'tag-warn' };
+ function showDoc(r, fresh) {
+  if (!r) { $('#docmsg').textContent = 'No checkup yet. It takes about 15 seconds.'; return; }
+  var res = r.results || r.checks || [], bad = res.filter(function (x) { return x.status !== 'OK'; });
+  $('#docmsg').textContent = (bad.length ? RR.plural(bad.length, 'thing') + ' need a look' : 'All ' + res.length + ' checks passed') + (r.time ? ', ' + RR.ago(r.time) : '');
+  var item = function (x) { return '<div class="li" role="listitem"><span class="tag ' + (ST[String(x.status).toUpperCase()] || 'tag-bad') + '">' + esc(x.status) + '</span><div class="li-main"><div class="li-t">' + esc(x.check) + '</div><div class="small muted">' + esc(x.message || x.msg || '') + '</div></div></div>'; };
+  var ok = res.filter(function (x) { return x.status === 'OK'; });
+  $('#doclist').innerHTML = (bad.length ? '<div class="list" role="list">' + bad.map(item).join('') + '</div>' : '') + (ok.length ? '<details><summary>Show ' + RR.plural(ok.length, 'passed check') + '</summary><div class="list" role="list">' + ok.map(item).join('') + '</div></details>' : '');
+  if (fresh) { if (bad.length) RR.toast(RR.plural(bad.length, 'thing') + ' need a look', { kind: 'info', icon: 'alert' }); else { RR.toast('Clean bill of health'); RR.haptic('ok'); } }
+ }
+ function doctorLast() { RR.api('/api/doctor').then(function (d) { if (d.running) doctor(true); else showDoc(d.report); }).catch(function () {}); }
+ function doctor(already) {
+  var b = $('#docbtn'); if (b.disabled) return; b.disabled = true; b.classList.add('is-busy'); $('#docmsg').textContent = 'Checking everything. About 15 seconds.';
+  var start = already ? Promise.resolve() : RR.post('/api/doctor').catch(function () {});
+  var i = 0;
+  function loop() { return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return RR.api('/api/doctor'); }).then(function (d) { if (!d.running || ++i > 40) return showDoc(d.report, true); return loop(); }); }
+  start.then(loop).catch(function (er) { $('#docmsg').textContent = er.message; }).then(function () { b.disabled = false; b.classList.remove('is-busy'); });
+ }
+ $('#docbtn').onclick = function () { doctor(false); };
+ RR.seg($('#theme'), RR.theme.get());
+ $('#theme').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; RR.theme.set(b.dataset.v); RR.seg($('#theme'), b.dataset.v); RR.haptic('tap'); });
+ $('#hap').checked = RR.store.get('rr-haptics', 'on') !== 'off';
+ $('#hap').onchange = function () { RR.store.set('rr-haptics', this.checked ? 'on' : 'off'); RR.haptic('ok'); };
+
+ /* ---------- boot ---------- */
+ var poll = RR.poll(refresh, 3000);
+ RR.poll(pz, 5000, { lazy: true });
+ picks();
+ var start = location.hash.slice(1); try { start = start || sessionStorage.getItem('rr-tab'); } catch (e) {}
+ go(start || 'play');
+ RR.api('/api/stats').then(function (s) { stCache = s.mostPlayed || []; }).catch(function () {});
+})();
+</script>
+</body></html>

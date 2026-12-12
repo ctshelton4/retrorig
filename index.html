@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},2500)</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RetroRig: a living-room arcade</title>
+<meta name="description" content="An old home-theater PC turned into a living-room arcade: 12,646 games across 23 systems plus Steam, a phone remote, one set of buttons for everything, and a rig that looks after itself.">
+<meta property="og:title" content="RetroRig: a living-room arcade">
+<meta property="og:description" content="12,646 games, 23 systems plus Steam, a phone remote from a QR code on the TV, and a rig that fixes itself.">
+<meta name="theme-color" content="#c8231b">
+<link rel="icon" href="assets/rr-icon.svg" type="image/svg+xml">
+<style>
+:root{
+ --bg:#f4efe6;--bg-2:#ebe3d5;--panel:#fffdf8;--ink:#1b1b1f;--ink-2:#3b3a36;--mute:#5c5a55;--line:#ddd5c7;
+ --red:#c8231b;--red-deep:#8f1913;--p1:#c8231b;--p2:#2e5e8c;--p3:#2a8a3e;--p4:#e07b17;--gold:#e0a417;
+ --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --font-d:"Segoe UI Variable Display","SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+ --e2:0 1px 2px rgba(70,48,16,.06),0 8px 24px -8px rgba(70,48,16,.18);
+ --e3:0 30px 70px -20px rgba(20,12,4,.45),0 6px 16px rgba(20,12,4,.12);
+ --ease:cubic-bezier(.2,.8,.2,1);color-scheme:light
+}
+@media (prefers-color-scheme:dark){:root{--bg:#131317;--bg-2:#1a1a1f;--panel:#1d1d23;--ink:#f1ede4;--ink-2:#d9d4c9;--mute:#a8a49b;--line:#2f2f37;
+ --e2:0 1px 2px rgba(0,0,0,.3),0 10px 28px -10px rgba(0,0,0,.6);--e3:0 30px 80px -20px rgba(0,0,0,.8);color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.stripe{height:6px;background:linear-gradient(90deg,var(--p4) 0 25%,var(--gold) 25% 50%,var(--p3) 50% 75%,var(--p2) 75%)}
+
+/* top bar */
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 800 22px var(--font-d);letter-spacing:-.01em}
+.brand img{width:32px;height:32px;border-radius:8px;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{text-decoration:none;font-weight:650;font-size:15px;padding:8px 12px;border-radius:999px}
+.top nav a:hover{background:rgba(255,255,255,.16)}
+@media (max-width:640px){.top nav a.hide-s{display:none}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,84px) 0 clamp(30px,5vw,60px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+@media (prefers-color-scheme:dark){.kick{color:#ff7b70}}
+.kick i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 22%,transparent)}
+h1{font:800 clamp(40px,6.4vw,74px)/1.02 var(--font-d);letter-spacing:-.035em;margin:16px 0 20px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+@media (prefers-color-scheme:dark){h1 em{color:#ff7b70}}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:36em;margin:0 0 28px;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid:hover{box-shadow:0 6px 0 var(--red-deep)}
+
+/* phone */
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{position:relative;width:min(340px,86vw);aspect-ratio:9/18.6;border-radius:46px;background:#0d0d10;padding:12px;box-shadow:var(--e3),inset 0 0 0 2px #2a2a30;transform:rotate(2deg);transition:transform .5s var(--ease)}
+.phone:hover{transform:rotate(0)}
+.phone::before{content:"";position:absolute;top:20px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:20px;background:#0d0d10;z-index:2}
+.phone iframe{width:100%;height:100%;border:0;border-radius:35px;background:var(--bg);display:block}
+.phone-cap{font-size:14px;color:var(--mute);text-align:center}
+.phone-cap a{font-weight:650}
+
+/* stats */
+.stats{border-block:2px solid var(--ink);background:var(--panel)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:22px 10px;text-align:center;border-left:2px dashed var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:800 clamp(28px,4vw,44px)/1 var(--font-d);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mute)}
+.stat:nth-child(1) b{color:var(--p1)}.stat:nth-child(2) b{color:var(--p2)}.stat:nth-child(3) b{color:var(--p3)}.stat:nth-child(4) b{color:var(--p4)}
+@media (prefers-color-scheme:dark){.stat:nth-child(1) b{color:#ff7b70}.stat:nth-child(2) b{color:#7fb0e0}.stat:nth-child(3) b{color:#6fd685}.stat:nth-child(4) b{color:#ffb366}}
+@media (max-width:640px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:2px dashed var(--line)}}
+
+/* sections */
+section.band{padding:clamp(56px,8vw,96px) 0}
+.eyebrow{font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+h2{font:800 clamp(30px,4vw,46px)/1.08 var(--font-d);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+.sub{color:var(--ink-2);max-width:42em;margin:0 0 36px;font-size:18px}
+
+/* night: four steps, one per player color */
+.night{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:760px){.night{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;background:var(--panel);border:2px solid var(--ink);border-radius:20px;padding:26px 26px 24px;box-shadow:6px 6px 0 var(--c)}
+.step .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;font:800 18px var(--font-d);margin-bottom:14px}
+.step h3{font:750 22px/1.2 var(--font-d);margin:0 0 10px;letter-spacing:-.01em}
+.step ul{margin:0;padding:0;list-style:none}
+.step li{padding:7px 0 7px 26px;position:relative;color:var(--ink-2);border-top:1px dashed var(--line)}
+.step li:first-child{border-top:0}
+.step li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:3px;background:var(--c);transform:rotate(45deg)}
+.step li b{color:var(--ink)}
+kbd{font:700 12.5px var(--mono);padding:2px 7px;border-radius:6px;border:1.5px solid var(--line);border-bottom-width:3px;background:var(--bg);color:var(--ink);white-space:nowrap}
+
+/* combos strip */
+.combos{margin-top:40px;background:var(--ink);color:var(--bg);border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media (max-width:760px){.combos{grid-template-columns:minmax(0,1fr)}}
+.combos h3{font:800 26px/1.15 var(--font-d);margin:0 0 8px}
+.combos p{margin:0;color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.combos table{width:100%;border-collapse:collapse;font-size:15px}
+.combos td{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
+.combos tr:first-child td{border-top:0}
+.combos td:first-child{width:46%}
+.combos kbd{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+
+/* care */
+.care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.care{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.care{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;box-shadow:var(--e2)}
+.card .t{display:flex;align-items:center;gap:10px;font:750 17px var(--font-d);margin-bottom:6px}
+.card .t svg{width:22px;height:22px;flex:none;color:var(--red)}
+@media (prefers-color-scheme:dark){.card .t svg{color:#ff7b70}}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+
+/* build */
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.build{grid-template-columns:minmax(0,1fr)}}
+.spec{background:var(--panel);border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.spec h3{margin:0;padding:14px 22px;background:var(--red);color:#fff;font:800 16px var(--font-d);letter-spacing:.04em;text-transform:uppercase}
+.spec.alt h3{background:var(--p2)}
+.spec dl{margin:0;padding:8px 22px 14px;display:grid;grid-template-columns:auto 1fr;gap:0 18px}
+.spec dt,.spec dd{padding:10px 0;border-top:1px dashed var(--line);margin:0}
+.spec dt:first-of-type,.spec dd:first-of-type{border-top:0}
+.spec dt{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding-top:12px}
+.spec dd{color:var(--ink)}
+.spec dd small{display:block;color:var(--mute);font-size:13.5px}
+
+/* explore */
+.explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.explore{grid-template-columns:minmax(0,1fr)}}
+.door{display:flex;flex-direction:column;text-decoration:none;background:var(--panel);border:2px solid var(--ink);border-radius:22px;overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.door:hover{transform:translateY(-4px);box-shadow:0 10px 0 var(--ink)}
+.door .art{height:150px;display:grid;place-items:center;background:var(--c);color:#fff;position:relative;overflow:hidden}
+.door .art svg{width:64px;height:64px;position:relative}
+.door .art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 14px,transparent 14px 28px)}
+.door .body{padding:20px 22px 22px}
+.door h3{font:800 22px var(--font-d);margin:0 0 6px}
+.door p{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.door .go{font-weight:750;color:var(--c)}
+@media (prefers-color-scheme:dark){.door .go{color:var(--ink)}}
+
+footer{border-top:2px solid var(--ink);padding:30px 0 50px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer p{margin:0;max-width:44em}
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="./"><img src="assets/rr-icon.svg" alt=""><span>RetroRig</span></a>
+ <nav aria-label="Site"><a href="remote/">Phone remote</a><a href="catalog/" class="hide-s">Catalog</a><a href="booklet/" class="hide-s">Booklet</a></nav>
+</div></header>
+<div class="stripe"></div>
+
+<main>
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="kick"><i></i>Living-room arcade</span>
+  <h1>An old HTPC, turned into the <em>best seat</em> in the house.</h1>
+  <p class="lede">RetroRig sits under an 83-inch OLED and plays everything from Atari to GameCube, plus a shelf of Steam party games. Friends scan a QR code on the TV and their phone becomes the remote: pick a game, queue up, or let the mystery cartridge decide.</p>
+  <div class="cta"><a class="btn solid" href="remote/">Try the phone remote</a><a class="btn" href="catalog/">Browse the shelf</a></div>
+ </div>
+ <div class="phone-col">
+  <div class="phone"><iframe src="remote/" title="Phone remote demo" loading="lazy"></iframe></div>
+  <div class="phone-cap">Live demo with sample data. <a href="remote/">Open it full screen</a></div>
+ </div>
+</div></section>
+
+<section class="stats" aria-label="By the numbers"><div class="wrap">
+ <div class="stat"><b data-count="12646">12,646</b><span>games on the shelf</span></div>
+ <div class="stat"><b data-count="23">23</b><span>systems, plus Steam</span></div>
+ <div class="stat"><b data-count="4">4</b><span>controllers, one button map</span></div>
+ <div class="stat"><b>120&nbsp;Hz</b><span>on an 83" OLED</span></div>
+</div></section>
+
+<section class="band" id="night"><div class="wrap">
+ <p class="eyebrow rv">How a game night goes</p>
+ <h2 class="rv">Four players, one remote each.</h2>
+ <p class="sub rv">Every phone on the Wi-Fi gets the same remote. Nobody needs an app, an account or a password.</p>
+ <div class="night">
+  <div class="step rv" style="--c:var(--p1)"><span class="n">1</span><h3>Pick something</h3><ul>
+   <li><b>Search 12,646 games</b> from any phone, or start one straight on the TV.</li>
+   <li><b>The queue</b>: everyone adds what they want to play next, with their name on it.</li>
+   <li><b>Mystery cartridge</b>: a slot-machine reel picks a well-rated game for however many controllers are on.</li>
+   <li><b>Tonight's picks</b> and a <b>Couch &amp; Party</b> shelf of Jackbox and 4-player co-op.</li>
+  </ul></div>
+  <div class="step rv" style="--c:var(--p2)"><span class="n">2</span><h3>Play</h3><ul>
+   <li><b>One set of buttons</b> on every system: same pause, save, load and quit everywhere.</li>
+   <li><b>Pause menu</b> on the TV: <kbd>Select</kbd>+<kbd>X</kbd>. Save, load, reset or quit without a keyboard.</li>
+   <li><b>Instant replay</b>: <kbd>Select</kbd>+<kbd>Down</kbd> keeps the last 30 seconds.</li>
+   <li><b>Snap the TV</b> from a phone. The shot pops up there to save or share.</li>
+  </ul></div>
+  <div class="step rv" style="--c:var(--p3)"><span class="n">3</span><h3>Hang out</h3><ul>
+   <li><b>Hot potato</b>: the TV calls out when to pass the controller.</li>
+   <li><b>Watch</b>: open Netflix, YouTube and friends on the TV, and the game controllers work as the TV remote.</li>
+   <li><b>Spotify</b> on the rig, with play, skip and volume from any phone.</li>
+   <li><b>High scores</b>, a <b>monthly zine</b> and a <b>Wrapped</b> recap of what got played.</li>
+  </ul></div>
+  <div class="step rv" style="--c:var(--p4)"><span class="n">4</span><h3>Wind down</h3><ul>
+   <li><b>Turn the TV off and walk away.</b> Nothing to close.</li>
+   <li><b>Screen rest</b> dims the menus after a few idle minutes, sooner at night, to protect the OLED.</li>
+   <li><b>Game nights stay awake</b> from 4 pm to 1 am, then the rig is allowed to sleep.</li>
+   <li><b>A controller turns the TV back on</b> and switches it to the rig.</li>
+  </ul></div>
+ </div>
+ <div class="combos rv">
+  <div><h3>One button map for everything.</h3><p>NES, Genesis, PlayStation, GameCube or arcade: the same combos do the same thing, and the phone has a cheat sheet in its Controls tab.</p></div>
+  <table><tbody>
+   <tr><td><kbd>Select</kbd> + <kbd>X</kbd></td><td>Pause menu</td></tr>
+   <tr><td><kbd>Select</kbd> + <kbd>Down</kbd></td><td>Save the last 30 seconds</td></tr>
+   <tr><td><kbd>Select</kbd> + <kbd>Start</kbd></td><td>Back to the games from a TV app</td></tr>
+   <tr><td><kbd>Select</kbd> + <kbd>Y</kbd></td><td>Swap between movies and games</td></tr>
+  </tbody></table>
+ </div>
+</div></section>
+
+<section class="band" id="care" style="background:var(--bg-2)"><div class="wrap">
+ <p class="eyebrow rv">Under the hood</p>
+ <h2 class="rv">It looks after itself.</h2>
+ <p class="sub rv">A small background service (the "brain") runs the phone remote and keeps an eye on everything else, so the TV keeps working without anyone fixing things.</p>
+ <div class="care">
+  <div class="card rv"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Rig doctor</div><p>One tap on the phone checks the brain, Wi-Fi, drives, emulators, backups, sound and the TV picture. It fixes what it can.</p></div>
+  <div class="card rv"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 21h8"/></svg>Picture guard</div><p>If the TV handshake drops it to 60 Hz or the wrong scaling, it is put back to 1080p at 120 Hz within two minutes. It never changes anything mid-game.</p></div>
+  <div class="card rv"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>Watchdog</div><p>If the brain ever stops, it is restarted within two minutes, so the QR code on the TV always leads somewhere.</p></div>
+  <div class="card rv"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v5h7V3M7 21v-7h10v7"/></svg>Save time machine</div><p>Game saves are snapshotted to the big drive, so a bad save state can be rolled back.</p></div>
+  <div class="card rv"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg>Smooth motion</div><p>2D systems run at 120 Hz with black frame insertion, which removes the ghosting an OLED shows on fast scrolling.</p></div>
+  <div class="card rv"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Console soundtracks</div><p>While you browse a system's games, Big Box shuffles that console's music instead of restarting a new tune on every game.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+ <p class="eyebrow rv">The build</p>
+ <h2 class="rv">Nothing new, just set up with care.</h2>
+ <p class="sub rv">A slim home-theater PC from the mid-2010s, a spare SSD and the living-room TV. Most of the work is in the software.</p>
+ <div class="build">
+  <div class="spec rv"><h3>Hardware</h3><dl>
+   <dt>CPU</dt><dd>Intel Core i3-4360<small>2 cores, 3.7 GHz</small></dd>
+   <dt>Graphics</dt><dd>NVIDIA GeForce GTX 750 Ti</dd>
+   <dt>Board</dt><dd>Gigabyte Z97N-Gaming 5<small>Mini-ITX in a slim case</small></dd>
+   <dt>Memory</dt><dd>8 GB DDR3</dd>
+   <dt>Storage</dt><dd>2 TB Samsung 870 QVO for games<small>plus a 224 GB SSD for Windows</small></dd>
+   <dt>Screen</dt><dd>LG 83" B4 OLED<small>1080p at 120 Hz, Game Optimizer</small></dd>
+   <dt>Pads</dt><dd>8BitDo and Xbox 360 controllers</dd>
+  </dl></div>
+  <div class="spec alt rv"><h3>Software</h3><dl>
+   <dt>Front end</dt><dd>LaunchBox Big Box<small>controller-first menus on the TV</small></dd>
+   <dt>Emulation</dt><dd>RetroArch, MAME, Dolphin and friends</dd>
+   <dt>PC games</dt><dd>Steam, launched from the same menus</dd>
+   <dt>Movies</dt><dd>Kodi, one button away</dd>
+   <dt>Replays</dt><dd>OBS replay buffer, held in memory only</dd>
+   <dt>Brain</dt><dd>A custom C# service and Big Box plugin<small>phone remote, TV control, pause menu, rig doctor</small></dd>
+   <dt>Built with</dt><dd>Claude Code<small>planned, written and debugged over a week in December 2026</small></dd>
+  </dl></div>
+ </div>
+</div></section>
+
+<section class="band" id="explore" style="background:var(--bg-2)"><div class="wrap">
+ <p class="eyebrow rv">Look around</p>
+ <h2 class="rv">Three ways in.</h2>
+ <p class="sub rv">These are the real pages from the rig. The remote runs on sample data here, since the real one only works on the home Wi-Fi.</p>
+ <div class="explore">
+  <a class="door rv" href="remote/" style="--c:var(--p1)"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg></div><div class="body"><h3>Phone remote</h3><p>The page a QR code on the TV opens: play, queue, TV, controls and the rig doctor.</p><span class="go">Try the demo &rarr;</span></div></a>
+  <a class="door rv" href="catalog/" style="--c:var(--p2)"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z"/></svg></div><div class="body"><h3>Catalog &amp; plan</h3><p>Browse the shelf by system and player count, plus the master plan, future features and the changelog.</p><span class="go">Browse the shelf &rarr;</span></div></a>
+  <a class="door rv" href="booklet/" style="--c:var(--p4)"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H20v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H20v-3"/></svg></div><div class="body"><h3>Instruction booklet</h3><p>A cartridge-style manual: quick start, every button combo, the pause menu, TV tricks and fixes.</p><span class="go">Read the booklet &rarr;</span></div></a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p><b>RetroRig</b> is a personal living-room setup. This site shows how it works. No games, ROMs or BIOS files are shared here: the catalog is a list, not downloads.</p>
+ <p><a href="remote/">Phone remote</a> &middot; <a href="catalog/">Catalog</a> &middot; <a href="booklet/">Booklet</a></p>
+</div></footer>
+
+<script>
+(function(){
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+ document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+ var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!red&&'IntersectionObserver' in window){
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.count,t0=null;
+   function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+ }
+})();
+</script>
+</body>
+</html>

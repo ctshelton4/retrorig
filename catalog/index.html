@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroRig Game Shelf</title>
+<meta name="claude:search" content="The showcase for a living-room retro gaming PC: every game across arcade, Nintendo, Sega, Sony, Atari and computer systems plus Steam, the controller setup, a shopping list and a twelve-phase master plan with live progress. Search and filter the shelf, roll a random game, compare a friend's list, and see which upgrades have shipped. Looks like a glowing CRT and a wall of colourful cartridge spines above a cream product site.">
+<style>
+/* VOICE flagship product site for a hobby machine: proud, warm, a little playful
+   IDEA a game shop: a CRT running attract mode above a wall of cartridge spines, every game a cartridge you pull from its slot
+   PICTURE the CRT plus the full-width spine shelf, sized by how many games each system holds
+   COLOUR night-black hero, RetroRig cream ground, power-LED red accent; each system wears its own colour
+   TYPE condensed DIN display (Bahnschrift / DIN Alternate) + the system sans for text
+   LAYOUT laptop: headline, actions and counters left, CRT right, shelf across the foot; phone: headline, CRT, counters, shelf */
+:root{color-scheme:light dark;--bg:light-dark(#f5efe3,#121113);--bg2:light-dark(#ede5d5,#18161a);--panel:light-dark(#fffbf3,#1e1c20);--ink:light-dark(#1b1714,#f3ede2);--mute:light-dark(#625950,#a9a095);--line:light-dark(#ddd2bf,#322e34);--red:light-dark(#c8231b,#ff5d50);--onred:light-dark(#fff,#1d0907);--hl:light-dark(#fff1c2,#3a3016);--night:#111013;--cream:#f5efe3;--disp:"Bahnschrift","DIN Alternate","D-DIN","Barlow Semi Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.75,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:var(--disp);letter-spacing:-.01em;line-height:1.05;margin:0;font-weight:700}
+h1{font-size:clamp(38px,5.4vw,66px);text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);text-wrap:balance;margin-bottom:10px}
+h3{font-size:20px;margin-bottom:6px}
+p{text-wrap:pretty}
+a{color:inherit}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:64ch;margin:0 0 22px}
+.sec{margin-top:clamp(48px,6vw,80px)}
+.shead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.shead .lead{margin:0}
+
+/* hero */
+.hero{background:var(--night);color:var(--cream);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--disp);margin-bottom:clamp(22px,3vw,40px)}
+.led{width:10px;height:10px;border-radius:50%;background:#ff4b3e;box-shadow:0 0 0 3px rgba(255,75,62,.18),0 0 12px #ff4b3e}
+.hero .lead{color:#c9c0b3;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2c2a2e;border:1px solid #2c2a2e;border-radius:14px;overflow:hidden}
+.stat{background:#17161a;padding:14px 16px}
+.stat b{display:block;font:700 clamp(26px,2.8vw,36px)/1 var(--disp);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#b3aa9e}
+.tv{background:linear-gradient(#2d2a29,#1c1a1a);border-radius:26px;padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) 14px;border:1px solid #3a3634;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.scr{position:relative;aspect-ratio:4/3;border-radius:22px/18px;background:radial-gradient(120% 90% at 50% 40%,#231d1b,#0a0908 75%);overflow:hidden;color:#f9eedd;isolation:isolate}
+.scr::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+.scr .glass{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.07),transparent 40%)}
+.flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.on{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,2.4vw,28px)}
+.osd{display:flex;justify-content:space-between;font:700 15px var(--disp);color:#ffb3a8;text-shadow:0 0 8px rgba(255,90,70,.6)}
+.now{align-self:center}
+.now .sys{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#d9cdbb}
+.now .sys i{width:12px;height:12px;border-radius:3px;background:var(--c,#777)}
+.now .nt{font:700 clamp(24px,3.2vw,42px)/1.05 var(--disp);margin:10px 0 8px;text-shadow:0 0 14px rgba(255,236,210,.35);text-wrap:balance}
+.now p{margin:0;color:#cdbfad;font-size:15px}
+.tvfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 6px 0}
+.tvfoot .disp{font-size:15px;color:#a39a8e}
+.tvbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tvbtn{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid #4a4542;background:#262322;color:#efe6d8;font:600 14px var(--body);cursor:pointer}
+.tvbtn:hover{background:#322e2c}
+.shelfwrap{margin-top:clamp(28px,4vw,48px)}
+.shelf{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-top:14px}
+.spine{flex:1 0 34px;border:0;border-radius:4px 4px 0 0;cursor:pointer;color:#fff;font:700 14px/1.1 var(--disp);writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 0;display:flex;align-items:center;justify-content:space-between;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:inset -5px 0 0 rgba(0,0,0,.2),inset 3px 0 0 rgba(255,255,255,.16);transition:transform .2s var(--ease)}
+.spine small{font:600 12px var(--body);opacity:.85}
+.spine:hover,.spine:focus-visible{transform:rotate(180deg) translateY(12px)}
+.spine[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff;transform:rotate(180deg) translateY(12px)}
+.plank{height:16px;background:linear-gradient(#5e4f3d,#3b3127);border-radius:0 0 4px 4px}
+.shelfnote{color:#a9a094;font-size:13px;padding:10px 0 clamp(20px,3vw,32px)}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:8px;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.mini{display:flex;align-items:center;gap:8px;font:700 18px var(--disp);margin-right:12px;white-space:nowrap}
+.mini .led{width:8px;height:8px}
+.tl{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tl a{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:56px;color:var(--mute);text-decoration:none;font:700 17px var(--disp);white-space:nowrap;border-radius:8px}
+.tl a:hover{color:var(--ink)}
+.tl a[aria-current=page]{color:var(--ink)}
+.tl a .pill{font:600 12px var(--body);padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.ind{position:absolute;left:0;bottom:0;height:3px;width:100px;background:var(--red);border-radius:3px 3px 0 0;transform-origin:0 0;transition:transform .35s var(--ease)}
+.sbtn{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 8px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--mute);cursor:pointer;font:500 15px var(--body);white-space:nowrap}
+kbd{font:700 13px var(--disp);background:var(--ink);color:var(--bg);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.sbtn kbd{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+
+/* controls */
+.view{display:none}.view.on2{display:block}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;margin-bottom:18px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.qbox{position:relative;flex:1 1 260px}
+.qbox kbd{position:absolute;right:10px;bottom:12px;background:var(--bg2);color:var(--mute);border:1px solid var(--line)}
+input[type=search],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:46px;width:100%}
+select{width:auto;max-width:100%}
+.trow>label.f:not(.qbox){flex:0 1 auto}
+input[type=search]:focus,select:focus,textarea:focus{border-color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:10px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:650;text-decoration:none;transition:transform .15s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn.go{background:var(--red);border-color:var(--red);color:var(--onred)}
+.btn.go:hover{filter:brightness(1.07)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.hero .btn{border-color:#5a5450;color:var(--cream)}
+.hero .btn.go{background:#d8281e;border-color:#d8281e;color:#fff}
+.hero .btn:hover{background:#252226}.hero .btn.go:hover{background:#e6352a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:600 15px var(--body);color:var(--ink);transition:background .15s,color .15s}
+.chip em{font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] em{color:inherit;opacity:.75}
+.chip:disabled{opacity:.45;cursor:default}
+.glab{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.count{font-size:15px;color:var(--mute);margin:0}
+.count b{color:var(--ink)}
+
+/* game cartridges */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:16px 14px;padding-top:8px}
+.gc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 6px 6px;display:flex;flex-direction:column;transition:transform .28s var(--ease);will-change:transform}
+.gc::after{content:"";position:absolute;left:18px;right:18px;bottom:-9px;height:8px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(90deg,#c9a24a 0 6px,#8a6a25 6px 8px);opacity:0;transition:opacity .28s var(--ease);z-index:-1}
+.gc:hover{transform:translateY(-7px)}
+.gc:hover::after{opacity:1}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--c);color:#fff;border-radius:11px 11px 0 0;padding:8px 12px;font:700 14px var(--disp);text-shadow:0 1px 1px rgba(0,0,0,.35);background-image:repeating-linear-gradient(90deg,transparent 0 calc(100% - 46px),rgba(0,0,0,.18) calc(100% - 46px) calc(100% - 44px),transparent calc(100% - 44px) calc(100% - 40px))}
+.gtop span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gtop b{white-space:nowrap;font-weight:700}
+.gbody{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gbody h3{font-size:18px;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.gm{font-size:13px;color:var(--mute);margin:0}
+.gt{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
+.tag.co{border-color:var(--red);color:var(--red)}
+.skel{height:150px;border-radius:12px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 6%,transparent),transparent);transform:translateX(-100%);animation:shim 1.3s infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.empty{grid-column:1/-1;display:grid;justify-items:center;text-align:center;gap:10px;padding:40px 16px;border:2px dashed var(--line);border-radius:16px;color:var(--mute)}
+.empty .slot{width:120px;height:26px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);box-shadow:inset 0 6px 0 rgba(0,0,0,.12)}
+.empty .disp{font-size:24px;color:var(--ink)}
+.empty p{margin:0}
+.morebar{display:flex;justify-content:center;padding:24px 0 0}
+
+/* pick */
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.pick[hidden]{display:none}
+.cart{width:84px;height:104px;border-radius:8px 8px 3px 3px;position:relative;background:var(--c,#777);box-shadow:inset -7px 0 0 rgba(0,0,0,.22)}
+.cart::after{content:attr(data-s);position:absolute;left:10px;right:14px;top:14px;height:50px;background:#fbf6ea;border-radius:3px;color:#1b1714;font:700 11px/1.1 var(--disp);padding:6px;overflow:hidden}
+.pick .disp{font-size:clamp(24px,3vw,34px)}
+.pick p{margin:4px 0 0;color:var(--mute)}
+.pick .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.spinning .disp{opacity:.55}
+
+/* together */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.grid2 .games{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.seg button{min-width:64px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 22px var(--disp)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card p{margin:6px 0;color:var(--mute)}
+.card h3{font-size:20px}
+.card .need{font-size:14px;color:var(--ink);font-weight:600;margin-top:12px}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mute);font-weight:650;background:var(--bg2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.idx{font:700 18px var(--disp);color:var(--red);width:3em}
+.sdot{display:inline-block;width:12px;height:18px;border-radius:3px;vertical-align:-4px;margin-right:10px}
+
+/* plan */
+.planhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.big{position:relative;width:clamp(130px,16vw,180px);aspect-ratio:1}
+.big svg,.pring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.big .tr,.pring .tr{fill:none;stroke:var(--line);stroke-width:3.2}
+.big .fg{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s var(--ease)}
+.big .pg{fill:none;stroke:color-mix(in srgb,var(--red) 35%,transparent);stroke-width:3.2;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s var(--ease)}
+.big .lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.big .lbl b{font:700 clamp(34px,4vw,46px)/1 var(--disp)}
+.big .lbl span{font-size:13px;color:var(--mute)}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:18px 24px}
+.pstats div b{display:block;font:700 clamp(26px,2.6vw,32px)/1 var(--disp);white-space:nowrap}
+.pstats div span{font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.striphead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:clamp(36px,5vw,56px) 0 14px}
+.striphead h3{font-size:24px;margin:0}
+.navbtns{display:flex;gap:8px}
+.navbtns button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 18px var(--disp)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.ship{flex:0 0 min(290px,80vw);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .25s var(--ease)}
+.ship:hover{transform:translateY(-4px)}
+.ship .when{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);font-weight:600}
+.ship .when i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ship strong{font:700 19px/1.15 var(--disp)}
+.ship p{margin:0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcarts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:end;margin-top:clamp(36px,5vw,56px)}
+.pcart{border:0;border-radius:12px 12px 5px 5px;color:#fff;text-align:left;padding:12px 12px 14px;cursor:pointer;position:relative;background:var(--c);box-shadow:inset -8px 0 0 rgba(0,0,0,.18),inset 4px 0 0 rgba(255,255,255,.14);display:flex;flex-direction:column;gap:10px;font:inherit;min-height:var(--h);transition:transform .25s var(--ease)}
+.pcart:hover{transform:translateY(-5px)}
+.pcart .ph{background:#fbf6ea;color:#1b1714;border-radius:5px;padding:9px 10px;font:700 16px/1.1 var(--disp)}
+.pcart .ph small{display:block;font:500 13px/1.3 var(--body);color:#5a5048;margin-top:3px}
+.pcart .ph em{display:block;font:700 13px var(--disp);font-style:normal;color:#8a7f73;margin-bottom:2px}
+.pfoot{margin-top:auto;display:flex;align-items:center;gap:10px}
+.pring{position:relative;display:inline-block;width:48px;height:48px;min-width:48px;flex:none}.pring svg{position:absolute;inset:0;display:block}
+.pring .tr{stroke:rgba(255,255,255,.28)}
+.pring .fg{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s var(--ease) var(--d,0s)}
+.pring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 12px var(--disp);margin:0;line-height:1}
+.pt{font-size:13px;line-height:1.3;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.pt b{display:block;font:700 17px var(--disp)}
+.pcart[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px;transform:translateY(-5px)}
+.in .fg,.in .pg{stroke-dashoffset:var(--o)}
+.pbar{display:grid;gap:12px;margin:24px 0 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pbar .trow{gap:10px 18px;align-items:center}
+.plist{border-top:1px solid var(--line)}
+.idea{display:grid;grid-template-columns:48px minmax(0,1fr) 190px;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line);align-items:start;transition:background .6s}
+.idea.flashme{background:var(--hl)}
+.pnum{font:700 18px/1 var(--disp);color:#fff;border-radius:8px;height:44px;display:grid;place-items:center;background:var(--c)}
+.ih{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
+.ih h3{margin:0}
+.idea p{margin:3px 0;font-size:15px;max-width:72ch}
+.idea .how{color:var(--mute)}
+.idea .how a{overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--body);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.b-ship{background:var(--ink);color:var(--bg)}
+.b-prog{border:1px solid var(--red);color:var(--red)}
+.b-prog::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.pmeta{display:grid;gap:6px;font-size:14px;justify-items:end;text-align:right}
+.pmeta .cost{font:700 18px var(--disp);white-space:nowrap}
+.tag.me{border-color:var(--red);color:var(--red)}
+.src{font-size:13px}.src a{color:var(--mute)}
+.lnk{border:0;background:none;color:var(--mute);font-size:13px;font-weight:600;cursor:pointer;min-height:32px;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--ink)}
+.idea.st-shipped h3{text-decoration:none}
+footer.site{background:var(--night);color:#b9b0a4;font-size:14px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer.site a{color:var(--cream)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;transform:translate(-50%,30px);opacity:0;transition:transform .3s var(--ease),opacity .3s;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* motion */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .boot .scr .on{animation:crt 1.1s var(--ease) both}
+.js .boot .flash{animation:flash 1.1s ease-out both}
+@keyframes crt{0%{transform:scale(1,.004);opacity:0}25%{transform:scale(1,.004);opacity:1}55%{transform:scale(1,1.04)}75%{transform:scale(1,.98)}100%{transform:none}}
+@keyframes flash{0%,20%{opacity:0}35%{opacity:.85}100%{opacity:0}}
+.flick{animation:flick .35s steps(4) both}
+@keyframes flick{0%{opacity:.1}40%{opacity:.8}60%{opacity:.3}100%{opacity:1}}
+.js .boot .hcopy>*{animation:up .8s var(--ease) both}
+.js .boot .hcopy>*:nth-child(2){animation-delay:.08s}.js .boot .hcopy>*:nth-child(3){animation-delay:.16s}.js .boot .hcopy>*:nth-child(4){animation-delay:.24s}.js .boot .hcopy>*:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.rise .spine{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i)*28ms)}
+@keyframes rise{from{transform:rotate(180deg) translateY(-110%)}}
+
+@media(max-width:1100px){.pcarts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.tv{max-width:560px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.mini{display:none}}
+@media(max-width:720px){.pcarts{grid-template-columns:repeat(3,minmax(0,1fr))}.idea{grid-template-columns:40px minmax(0,1fr)}.pmeta{grid-column:2;justify-items:start;text-align:left;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.pnum{height:38px;font-size:16px}.planhead{grid-template-columns:minmax(0,1fr);justify-items:start}.sbtn span{display:none}}
+@media(max-width:600px){.trow>label.f:not(.qbox){flex:1 1 140px}.trow select{width:100%}.hgrid{gap:24px}.hero .lead{font-size:16px}.spine{flex-basis:28px;font-size:13px}.spine small{display:none}.pcarts{grid-template-columns:repeat(2,minmax(0,1fr))}.pcart{min-height:150px!important}.games{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 10px}.gtop{font-size:13px;padding:7px 10px}.gbody{padding:10px}.gbody h3{font-size:16px}.pick{grid-template-columns:minmax(0,1fr)}.pick .cart{display:none}table{font-size:14px}th,td{padding:8px 10px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.stack td.idx{width:auto}.tl a{padding:0 11px;font-size:16px}.tvfoot .disp{display:none}}
+/* changelog */
+.clog{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.clog::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line);border-radius:2px}
+.cle{position:relative;padding:0 0 26px 44px}
+.cle::before{content:"";position:absolute;left:4px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:3px solid var(--c,var(--red));box-shadow:0 0 0 4px var(--bg)}
+.cle.latest::before{background:var(--c,var(--red))}
+.cle.latest::after{content:"";position:absolute;left:4px;top:22px;width:18px;height:18px;border-radius:50%;border:2px solid var(--c,var(--red));animation:clping 2.4s var(--ease) infinite}
+@keyframes clping{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(2);opacity:0}}
+.cle .card{transition:transform .2s var(--ease),border-color .2s}
+.cle .card:hover{border-color:color-mix(in srgb,var(--c,var(--red)) 55%,var(--line))}
+.clh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.clh h3{margin:0}
+.cld{font:700 14px var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--c,var(--red))}
+.cle ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.cle li{margin:6px 0}
+.cle li b{color:var(--ink);font-weight:650}
+.cle .ils{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px;vertical-align:baseline}
+.cle .il{font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;white-space:nowrap}
+.cle .il:hover{border-color:var(--ink)}
+.js .cle.rv{transition-delay:calc(var(--i,0)*70ms)}
+@media(max-width:600px){.cle{padding-left:28px}.clog::before{left:5px}.cle::before,.cle.latest::after{left:-2px}.cle .card{padding:16px}.cle ul{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media print{.hero,nav.tabs,.tools,.pbar,.strip,.striphead,.navbtns,.morebar,.lnk,.toast,footer.site,.pcarts,button.btn{display:none!important}body{background:#fff;color:#000}.view{display:none!important}.view.on2{display:block!important}.band{padding:0}.idea,.card,tr{break-inside:avoid}.planhead,.card,table{border-color:#999;background:#fff}.js .rv{opacity:1;transform:none}.idea{grid-template-columns:40px minmax(0,1fr) 150px}a{text-decoration:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero" id="top"><div class="band" style="padding-bottom:0;padding-top:clamp(18px,2.4vw,28px)"><div class="wrap">
+  <div class="hgrid">
+    <div class="hcopy">
+      <div class="brand"><span class="led"></span>RetroRig</div>
+      <h1>The whole retro library, one controller away.</h1>
+      <p class="lead">A living-room PC that plays arcade cabinets, every Nintendo from the NES to the GameCube, Sega, PlayStation, classic computers and Steam. Browse the shelf, roll a game for tonight, and follow the plan as it ships.</p>
+      <div class="cta"><a class="btn go" href="#games">Browse the shelf</a><button class="btn" id="hroll" type="button">Surprise me</button><a class="btn" href="#plan">See the plan</a></div>
+      <div class="stats" id="stats">
+        <div class="stat"><b id="s-games">0</b><span>games</span></div>
+        <div class="stat"><b id="s-sys">0</b><span>systems</span></div>
+        <div class="stat"><b id="s-multi">0</b><span>play together</span></div>
+        <div class="stat"><b id="s-ship">0</b><span>upgrades shipped</span></div>
+      </div>
+    </div>
+    <div class="tv" id="tv" aria-live="polite">
+      <div class="scr"><div class="on" id="screen">
+        <div class="osd"><span id="osd-l">CH 03</span><span id="osd-r">Attract</span></div>
+        <div class="now" id="now"><span class="sys"><i></i><span id="nowsys">Warming up</span></span><div class="nt" id="nowt">Loading the shelf</div><p id="nowm">Reading the game list from the rig.</p></div>
+        <div class="osd"><span id="osd-b"></span><span></span></div>
+      </div><div class="glass"></div><div class="flash"></div></div>
+      <div class="tvfoot"><span class="disp">RetroRig</span><div class="tvbtns"><button class="tvbtn" id="tvnext" type="button">Next channel</button><button class="tvbtn" id="tvfind" type="button">Find it on the shelf</button></div></div>
+    </div>
+  </div>
+  <div class="shelfwrap"><div class="shelf" id="shelf"></div><div class="plank"></div><div class="shelfnote" id="shelfnote">Each spine is a system; its height shows how many games it holds. Pick one to browse it.</div></div>
+</div></div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="navin">
+  <a class="mini" href="#top" style="text-decoration:none;color:inherit"><span class="led"></span>RetroRig</a>
+  <div class="tl" id="tl">
+    <a href="#games" data-v="games">Games</a>
+    <a href="#together" data-v="together">Play together</a>
+    <a href="#setup" data-v="setup">The setup</a>
+    <a href="#next" data-v="next">Master plan <span class="pill" id="navpill"></span></a>
+    <a href="#changelog" data-v="changelog">Changelog</a>
+    <span class="ind" id="ind"></span>
+  </div>
+  <button class="sbtn" id="sbtn" type="button" aria-label="Search games"><span>Search</span><kbd>/</kbd></button>
+</div></nav>
+
+<main>
+<section class="view band" id="v-games"><div class="wrap">
+  <div class="shead rv"><div><h2>Browse the shelf</h2><p class="lead">Search by title, series or developer, narrow by system, players and genre, or let the shelf pick.</p></div></div>
+  <div class="pick" id="pick" hidden></div>
+  <div class="tools rv">
+    <div class="trow">
+      <label class="f qbox">Search<input type="search" id="q" placeholder="Title, series or developer" autocomplete="off"><kbd>/</kbd></label>
+      <label class="f">System<select id="sys"><option value="">All systems</option></select></label>
+      <label class="f">Players<select id="pl"><option value="0">Any</option><option value="2">2 or more (incl. taking turns)</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label>
+      <label class="f">Genre<select id="gen"><option value="">All genres</option></select></label>
+      <label class="f">Sort<select id="sort"><option value="r">Best rated</option><option value="t">Title</option><option value="y">Newest</option><option value="o">Oldest</option><option value="pc">Most played here</option></select></label>
+    </div>
+    <div class="trow" style="justify-content:space-between;align-items:center">
+      <div class="chips" id="gchips" role="group" aria-label="Quick filters"></div>
+      <div class="chips"><button class="btn go sm" id="roll" type="button">Surprise me</button><button class="btn sm" id="reset" type="button">Reset</button></div>
+    </div>
+  </div>
+  <div class="bar"><p class="count" id="count" aria-live="polite">Loading the shelf</p><button class="lnk" id="glink" type="button">Copy link to this view</button></div>
+  <div class="games" id="list"></div>
+  <div class="morebar"><button class="btn" id="more" type="button" hidden>Show more</button></div>
+</div></section>
+
+<section class="view band" id="v-together"><div class="wrap">
+  <div class="grid2">
+    <div class="rv">
+      <h2>How many are playing?</h2>
+      <div class="seg" id="seg"><button data-n="2" aria-pressed="true" type="button">2</button><button data-n="3" type="button">3</button><button data-n="4" type="button">4</button></div>
+      <p class="count" id="tcount"></p>
+      <div style="margin:14px 0"><button class="btn go" id="troll" type="button">Pick a game for us</button></div>
+      <div class="pick" id="tpick" hidden></div>
+      <h3 style="margin:22px 0 4px">Best rated for this many players</h3>
+      <div class="games" id="tlist"></div>
+    </div>
+    <div class="rv">
+      <h2>What do we both have?</h2>
+      <p class="lead">Paste a friend's game list, one title per line (a Steam library, a list of cartridges, anything). The shelf finds the matches and puts multiplayer games first.</p>
+      <label class="f" for="paste">Their games</label>
+      <textarea id="paste" placeholder="Terraria&#10;Super Bomberman&#10;Hades"></textarea>
+      <div class="chips" style="margin-top:10px"><button class="btn go" id="cmp" type="button">Compare</button><button class="btn" id="clr" type="button">Clear</button></div>
+      <p class="count" id="ccount" style="margin-top:12px"></p>
+      <div class="games" id="clist"></div>
+    </div>
+  </div>
+  <div class="sec rv"><h2>Four ways to play together</h2>
+  <div class="cards">
+    <div class="card"><h3>On the couch</h3><p>Up to four controllers. Four-player adapters for SNES, Genesis and PS1 switch on by themselves for the games that use them.</p><p class="need">Needs: a controller each.</p></div>
+    <div class="card"><h3>From your place: Parsec</h3><p>Connect to the rig over the internet and your controller works as if you were in the room. Every system works.</p><p class="need">Needs: free Parsec app. You don't need the games.</p></div>
+    <div class="card"><h3>Steam Remote Play Together</h3><p>Join the rig's Steam couch games (Magicka, Enter the Gungeon, Roof Rage) from your own Steam.</p><p class="need">Needs: Steam on a PC, phone or TV. Only the host owns the game.</p></div>
+    <div class="card"><h3>RetroArch netplay</h3><p>Each player runs the game on their own machine, so there's less delay. Best for fighting games.</p><p class="need">Needs: RetroArch and the same game on both ends; use the compare box above.</p></div>
+  </div></div>
+</div></section>
+
+<section class="view band" id="v-setup"><div class="wrap">
+  <div class="grid2">
+    <div class="rv">
+      <h2>One set of buttons for every system</h2>
+      <p class="lead">The same controller shortcuts work in every emulator, so nobody has to remember which system they're in.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Press</th><th>What it does</th></tr></thead><tbody>
+        <tr><td><kbd>Select</kbd> + <kbd>Start</kbd></td><td>Quit the game, back to Big Box (also leaves Steam Big Picture)</td></tr>
+        <tr><td><kbd>Select</kbd> + <kbd>Y</kbd></td><td>Emulator menu: achievements, settings, disc swap</td></tr>
+        <tr><td><kbd>Select</kbd> + <kbd>RB</kbd></td><td>Save state</td></tr>
+        <tr><td><kbd>Select</kbd> + <kbd>LB</kbd></td><td>Load state</td></tr>
+        <tr><td><kbd>Select</kbd> (arcade)</td><td>Insert coin; each player's own pad</td></tr>
+        <tr><td><kbd>Start</kbd> (arcade)</td><td>Start a game; turn all pads on before launching</td></tr>
+        <tr><td><kbd>Select</kbd> + <kbd>R3</kbd></td><td>CRT look on or off (classic consoles)</td></tr>
+        <tr><td><kbd>Select</kbd> + <kbd>X</kbd></td><td>Next bezel overlay</td></tr>
+        <tr><td>Six-button fighters</td><td>Punches on <kbd>X</kbd> <kbd>Y</kbd> <kbd>RB</kbd>, kicks on <kbd>A</kbd> <kbd>B</kbd> <kbd>RT</kbd></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="rv">
+      <h2>What's on the shelf</h2>
+      <p class="lead">Every system, the emulator that runs it, and how many of its games support simultaneous play.</p>
+      <div class="scroll"><table class="stack" id="systab"><thead><tr><th>System</th><th>Runs on</th><th class="n">Games</th><th class="n">Play at once</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="sec rv"><h2>Extras</h2>
+  <div class="cards">
+    <div class="card"><h3>Four-player adapters</h3><p>SNES Multitap (38 games), Genesis EA 4-Way Play (33) and Team Player (23), PS1 Multitap (23) are set per game. NES Four Score turns on by itself.</p></div>
+    <div class="card"><h3>Lower input lag</h3><p>Run-ahead on NES, SNES, Genesis and Atari makes controls feel like the original hardware on a modern TV.</p></div>
+    <div class="card"><h3>Achievements</h3><p>RetroAchievements across the classic consoles, with pop-ups as you unlock them. Each game's list is on its Big Box page.</p></div>
+    <div class="card"><h3>Steam Big Picture</h3><p>One tile in Big Box opens the full Steam library, family-shared games included, and comes back with Select + Start.</p></div>
+    <div class="card"><h3>Arcade cabinets</h3><p>2,700+ arcade games with clones, a 254-game Best Of list, and per-player coin and start buttons.</p></div>
+    <div class="card"><h3>Party playlists</h3><p>Ready-made lists in Big Box: four players, three players, co-op and play-together games.</p></div>
+    <div class="card"><h3>Bezels and attract mode</h3><p>Console-style art frames the picture. Leave it idle for two minutes and Big Box shows off games by itself.</p></div>
+    <div class="card"><h3>Online play</h3><p>Friends connect from home with Parsec and play on the rig with their own controller. Guests get the gamepad only, never the desktop.</p></div>
+    <div class="card"><h3>Instant on</h3><p>The rig sleeps after an hour and wakes in seconds right where you left off, game still running.</p></div>
+    <div class="card"><h3>Now playing on Discord</h3><p>The rig's own Discord account shows which classic game is running, so friends can see what's on.</p></div>
+    <div class="card"><h3>Self-checking controllers</h3><p>Wireless pads on fresh firmware, plus a logger that notes any controller dropping after sleep, restart or a power cut.</p></div>
+    <div class="card"><h3>Backed up</h3><p>A weekly backup and a disk health check run on their own, and every setting change keeps a copy.</p></div>
+  </div></div>
+  <p class="count" style="margin-top:28px">Front end: LaunchBox and Big Box. Emulators: RetroArch, MAME 0.209, Dolphin, Project64 and more. Counts come from the rig's own game list.</p>
+</div></section>
+
+<section class="view band" id="v-next"><div class="wrap">
+  <div class="shead rv"><div><h2 id="plan">Master plan: <span id="ptot"></span> upgrades in twelve phases</h2>
+  <p class="lead">Fixes, reliability, Steam Deck and travel, game nights, collecting, and the fun stuff: movie channels, real coin slots, party games. Click a cartridge to see one phase. Prices are approximate (December 2026).</p></div>
+  <button class="lnk" id="plink" type="button">Copy link to this view</button></div>
+  <div class="planhead rv" id="planhead">
+    <div class="big"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" r="15.9155" cx="18" cy="18"/><circle class="pg" id="bigpg" r="15.9155" cx="18" cy="18"/><circle class="fg" id="bigfg" r="15.9155" cx="18" cy="18"/></svg><div class="lbl"><b id="bigpct">0%</b><span>shipped</span></div></div>
+    <div><div class="pstats" id="pstats"></div><div class="legend"><span><i style="background:var(--red)"></i>Shipped (done or built)</span><span><i style="background:color-mix(in srgb,var(--red) 35%,transparent)"></i>In progress</span><span><i style="background:var(--line)"></i>Still to do</span></div></div>
+  </div>
+  <div class="striphead rv"><h3>Recently shipped</h3><div class="navbtns"><button type="button" id="sprev" aria-label="Previous">&lt;</button><button type="button" id="snext" aria-label="Next">&gt;</button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Recently shipped upgrades"></div>
+  <div class="pcarts rv" id="pcarts"></div>
+  <div class="pbar" role="toolbar" aria-label="Plan filters">
+    <div class="trow"><div class="qbox" style="flex:1 1 240px"><input type="search" id="pq" placeholder="Search the plan" aria-label="Search the plan"></div><button class="btn sm" id="preset" type="button">Reset filters</button></div>
+    <div class="trow"><span class="glab">Status</span><span class="chips" id="pst"></span></div>
+    <div class="trow"><span class="glab">Who</span><span class="chips" id="pwho"></span><span class="glab">Cost</span><span class="chips" id="pcost"></span></div>
+  </div>
+  <p class="count" id="pcount" aria-live="polite"></p>
+  <div class="plist" id="plist"></div>
+  <div class="sec rv"><h2>Before you buy or build</h2>
+  <div class="cards">
+    <div class="card"><h3>UPS vs smart-plug power-on</h3><p>A UPS keeps power flowing, so the "smart plug boots the PC" trick stops working. Pick one: the UPS (better protection) or the smart plug (one-tap on).</p></div>
+    <div class="card"><h3>MAME 0.209 is old</h3><p>The arcade set matches MAME 0.209. Most Steam Deck setups ship a much newer MAME, so check which arcade games run before a trip.</p></div>
+    <div class="card"><h3>GTX 750 Ti limits</h3><p>No NVIDIA ShadowPlay (the NVIDIA App needs RTX), no VRR over HDMI 1.4, and Game Ready drivers have ended (security updates continue to Oct 2028). OBS with NVENC still works.</p></div>
+    <div class="card"><h3>Your own games only</h3><p>Dumpers, ports and patches all start from cartridges, discs and files you own. Nothing here downloads games or BIOS files.</p></div>
+  </div></div>
+  <div class="sec rv"><h2>Shopping list, in order</h2>
+  <p class="lead">Picked for the biggest difference per dollar on this exact machine (Gigabyte Z97N mini-ITX, Core i3-4360, 8 GB, GTX 750 Ti). Prices are rough street prices, used where it makes sense; check before buying.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Buy</th><th>Why</th><th class="n">About</th></tr></thead><tbody>
+    <tr><td class="idx">1</td><td>CR2032 coin battery</td><td>Stops the board forgetting its settings after a power cut</td><td class="n">$3</td></tr>
+    <tr><td class="idx">2</td><td>Cat 6 Ethernet cable</td><td>Steadier online play, remote streaming and wake from Moonlight</td><td class="n">$10</td></tr>
+    <tr><td class="idx">3</td><td>Intel Core i7-4790K (used)</td><td>Twice the cores and much faster: smooth GameCube, N64 and PS2. BIOS update already downloaded</td><td class="n">$40–60</td></tr>
+    <tr><td class="idx">4</td><td>16 GB DDR3-1600 kit, 2 × 8 GB</td><td>The board has two slots; doubles memory so Steam, Discord and games run together</td><td class="n">$20–30</td></tr>
+    <tr><td class="idx">5</td><td>USB conference speakerphone</td><td>Voice chat from the couch for the whole room, with its own mute</td><td class="n">$30–60</td></tr>
+    <tr><td class="idx">6</td><td>Logitech K400 Plus keyboard with trackpad</td><td>Type searches for games, movies and music on the couch. Uses its own small USB receiver, so it never touches the controller connections</td><td class="n">$30</td></tr>
+    <tr><td class="idx">7</td><td>Rii i8+ mini keyboard (travel)</td><td>Pocket-sized keyboard and trackpad for trips and the Steam Deck, same own-receiver setup</td><td class="n">$20</td></tr>
+    <tr><td class="idx">8</td><td>8BitDo 64 controller (or their mod kit)</td><td>Proper N64 layout and C-buttons</td><td class="n">$40</td></tr>
+    <tr><td class="idx">9</td><td>Fourth wireless controller</td><td>Full four-player sets without a cable</td><td class="n">$40–50</td></tr>
+    <tr><td class="idx">10</td><td>Arcade stick</td><td>Fighting games and arcade cabinets the way they were played</td><td class="n">$90</td></tr>
+    <tr><td class="idx">11</td><td>Streaming stick for a second TV</td><td>Play the rig from any TV in the house with Moonlight</td><td class="n">$30–50</td></tr>
+    <tr><td class="idx">12</td><td>Low-profile GTX 1650 (used)</td><td>Higher resolution GameCube and PS2 once the i7 is in</td><td class="n">$80–100</td></tr>
+  </tbody></table></div></div>
+  <div class="sec rv"><h2>In an ideal world</h2>
+  <div class="cards">
+    <div class="card"><h3>Party Voice</h3><p>A Big Box tile that joins a group voice call with the controller, plus mute on Select + left stick. Built on Mumble, a free low-delay voice app.</p></div>
+    <div class="card"><h3>Movie night</h3><p>The digitized movie collection in Big Box with posters and summaries, played with the controller. Jellyfin (free) serves it; a Big Box tile opens it.</p></div>
+    <div class="card"><h3>Record shelf</h3><p>The vinyl collection catalogued with covers and pressings, browsable like the game shelf, with digitized albums playable from the couch.</p></div>
+    <div class="card"><h3>Shared library</h3><p>A friend's NAS holds the overflow: archived games, artwork and media, reached over a private encrypted link. Favourites stay on the rig for instant loading.</p></div>
+    <div class="card"><h3>More systems</h3><p>Dreamcast, PSP, DS, Master System, Sega CD, TurboGrafx-16, Atari 2600, Neo Geo and PS2, each with its own spine on the shelf.</p></div>
+    <div class="card"><h3>Saves everywhere</h3><p>Save games sync to a handheld or laptop, so a game started on the couch carries on in bed.</p></div>
+    <div class="card"><h3>Light guns</h3><p>Duck Hunt, Time Crisis and House of the Dead on a modern TV with a lightgun that works on flat screens.</p></div>
+    <div class="card"><h3>Living shelf</h3><p>This page refreshes itself from the rig whenever games are added.</p></div>
+  </div></div>
+</div></section>
+
+<section class="view band" id="v-changelog"><div class="wrap">
+  <div class="shead rv"><div><h2>Changelog</h2>
+  <p class="lead">Every big work session on the rig, newest first. Each entry lists what shipped; the links open the matching idea in the master plan.</p></div>
+  <span class="count" id="clcount"></span></div>
+  <ol class="clog" id="clog"></ol>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">
+  <div class="brand" style="margin:0;color:var(--cream)"><span class="led"></span>RetroRig</div>
+  <div>LaunchBox and Big Box up front; RetroArch, MAME, Dolphin and friends underneath. <a href="#games">Games</a> · <a href="#together">Play together</a> · <a href="#setup">Setup</a> · <a href="#next">Master plan</a> · <a href="#changelog">Changelog</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL={"Arcade":"#d7261e","Atari 5200":"#4a3b2f","Atari 7800":"#7a5230","Atari Jaguar":"#b0121b","Atari Lynx":"#e07b17","Atari ST":"#6b7c8f","ColecoVision":"#3a3a3a","Commodore Amiga":"#3a6fb4","Magnavox Odyssey 2":"#8c6a2c","Microsoft MSX":"#2e5e8c","Microsoft MSX2":"#4579ad","Nintendo 64":"#2a8a3e","Nintendo Entertainment System":"#b31f2e","Nintendo Game Boy Advance":"#4b3fa0","Nintendo Game Boy Color":"#c63b8b","Nintendo Game Boy":"#7d8a2a","Nintendo GameCube":"#5a4ec2","Sega 32X":"#a8141c","Sega Game Gear":"#24272b","Sega Genesis":"#111","SNK Neo Geo Pocket Color":"#0f6e86","Sony Playstation":"#6e7178","Steam":"#1b2838","Super Nintendo Entertainment System":"#6d5fa8"};
+const SHORT={"Nintendo Entertainment System":"NES","Super Nintendo Entertainment System":"Super Nintendo","Nintendo Game Boy Advance":"Game Boy Advance","Nintendo Game Boy Color":"Game Boy Color","Nintendo Game Boy":"Game Boy","SNK Neo Geo Pocket Color":"Neo Geo Pocket","Sony Playstation":"PlayStation","Magnavox Odyssey 2":"Odyssey 2","Commodore Amiga":"Amiga","Nintendo GameCube":"GameCube","Nintendo 64":"Nintendo 64"};
+const RUN={"Arcade":"MAME 0.209","Nintendo 64":"Mupen64Plus-Next","Nintendo GameCube":"Dolphin","Steam":"Steam","Nintendo Entertainment System":"Mesen","Super Nintendo Entertainment System":"Snes9x","Sega Genesis":"Genesis Plus GX","Sega 32X":"PicoDrive","Sony Playstation":"PCSX ReARMed","Atari Jaguar":"Virtual Jaguar","Microsoft MSX":"blueMSX","Microsoft MSX2":"blueMSX","Atari 7800":"ProSystem","Atari 5200":"Atari800","Atari Lynx":"Handy","Atari ST":"Hatari","Commodore Amiga":"PUAE","ColecoVision":"blueMSX","Magnavox Odyssey 2":"O2EM","Nintendo Game Boy":"Gambatte","Nintendo Game Boy Color":"Gambatte","Nintendo Game Boy Advance":"mGBA","Sega Game Gear":"Genesis Plus GX","SNK Neo Geo Pocket Color":"Beetle NeoPop"};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sn=p=>SHORT[p]||p;
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const PAGE=60;
+let G=[],cur=[],shown=0,nPlay=2,PLATS=[],pendingHash=null,tvGame=null;
+const players=g=>{const n=parseInt(g.m,10);return isNaN(n)?(/multi|coop/i.test(g.pm||'')?2:1):n};
+const coop=g=>/coop/i.test(g.pm||'');
+const turns=g=>/alternating/i.test(g.pm||'')&&!/simultaneous|coop/i.test(g.pm||'');
+const together=g=>g._pl>1&&!g._tu;
+const norm=s=>String(s||'').toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/^the\s+|,\s*the\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+
+/* small helpers */
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+function copyLink(h){
+  setHash(h);
+  let url=location.href;
+  try{if(window.top!==window&&/^https:\/\/claude\.ai\//.test(document.referrer))url=document.referrer.split('#')[0]+'#'+h}catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>toast('Link copied'),()=>toast('Link is in the address bar: #'+h))}else toast('Link is in the address bar: #'+h);
+}
+function countUp(el,to,fmt){
+  const f=fmt||(n=>Math.round(n).toLocaleString());
+  if(reduce){el.textContent=f(to);return}
+  const t0=performance.now(),d=1100;
+  const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-(1-k)**3;el.textContent=f(to*e);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+const revealObs=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
+function watch(root){(root||document).querySelectorAll('.rv:not(.in),.ringwatch:not(.in)').forEach(el=>revealObs?revealObs.observe(el):el.classList.add('in'))}
+
+/* game cards */
+function card(g){
+  const pl=g._pl;
+  const tags=(pl>1?`<span class="tag${g._co?' co':''}">${pl}P${g._co?' co-op':g._tu?' turns':''}</span>`:'')+(g.i===1?'<span class="tag">installed</span>':'')+(g.f?'<span class="tag">favourite</span>':'')+(g.pc>0?`<span class="tag">played ${g.pc}×</span>`:'');
+  const meta=[g.y,(g.g||'').split(';')[0].trim()].filter(Boolean).map(esc).join(' · ');
+  return `<article class="gc" style="--c:${COL[g.p]||'#777'}"><div class="gtop"><span>${esc(sn(g.p))}</span>${g.r?`<b>${esc(g.r.toFixed(1))} ★</b>`:''}</div><div class="gbody"><h3>${esc(g.t)}</h3><p class="gm">${meta}</p>${g.d?`<p class="gm">${esc(g.d)}</p>`:''}<div class="gt">${tags}</div></div></article>`;
+}
+function emptyState(title,msg,btn){return `<div class="empty"><div class="slot"></div><div class="disp">${title}</div><p>${msg}</p>${btn||''}</div>`}
+function paintPick(el,g,why){
+  el.innerHTML=`<div class="cart" style="--c:${COL[g.p]||'#777'}" data-s="${esc(sn(g.p))}"></div><div><p>${esc(why)}</p><div class="disp">${esc(g.t)}</div><p>${esc(sn(g.p))}${g.y?', '+esc(g.y):''}${g.g?' · '+esc(g.g):''}${g._pl>1?' · up to '+g._pl+' players':''}${g.r?' · '+esc(g.r.toFixed(1))+' ★':''}</p><div class="acts"><button class="btn sm" type="button" data-find="${esc(g.t)}">Find it on the shelf</button></div></div>`;
+}
+function pickCard(el,g,why,pool){
+  el.hidden=false;
+  if(!g){el.innerHTML='<div></div><div><div class="disp">Nothing matches</div><p>Loosen a filter and roll again.</p></div>';return}
+  if(reduce||!pool||pool.length<2){paintPick(el,g,why);return}
+  let k=0;el.classList.add('spinning');
+  const tick=()=>{if(k++<10){paintPick(el,pool[Math.random()*pool.length|0],why);setTimeout(tick,35+k*k*3)}else{el.classList.remove('spinning');paintPick(el,g,why)}};
+  tick();
+}
+function weighted(arr){if(!arr.length)return null;const top=arr.filter(g=>g.r>=3.5);const pool=top.length>10?top:arr;return pool[Math.floor(Math.random()*pool.length)]}
+
+/* filters */
+const CH=[
+  {k:'co',l:'Co-op',f:g=>g._co},
+  {k:'fav',l:'Favourites',f:g=>g.f},
+  {k:'inst',l:'Installed',f:g=>g.i===1},
+  {k:'played',l:'Played here',f:g=>g.pc>0},
+  {k:'top',l:'Rated 4+',f:g=>g.r>=4}];
+const on={};
+$('#gchips').innerHTML=CH.map(c=>`<button class="chip" type="button" data-k="${c.k}" aria-pressed="false">${c.l} <em>0</em></button>`).join('');
+const BY={r:(a,b)=>b.r-a.r||a.t.localeCompare(b.t),t:(a,b)=>a.t.localeCompare(b.t),y:(a,b)=>(b.y||'0').localeCompare(a.y||'0'),o:(a,b)=>(a.y||'9999').localeCompare(b.y||'9999'),pc:(a,b)=>b.pc-a.pc||b.r-a.r};
+function filter(keepHash){
+  if(!G.length)return;
+  const q=norm($('#q').value),sys=$('#sys').value,pl=+$('#pl').value,gen=$('#gen').value,so=$('#sort').value;
+  const base=[];
+  for(const g of G){if(sys&&g.p!==sys)continue;if(pl&&g._pl<pl)continue;if(gen&&!(g.g||'').includes(gen))continue;if(q&&!g._n.includes(q))continue;base.push(g)}
+  const act=CH.filter(c=>on[c.k]);
+  cur=act.length?base.filter(g=>act.every(c=>c.f(g))):base;
+  CH.forEach(c=>{const b=$(`#gchips [data-k="${c.k}"]`),n=on[c.k]?cur.length:cur.reduce((a,g)=>a+(c.f(g)?1:0),0);b.querySelector('em').textContent=n.toLocaleString();b.setAttribute('aria-pressed',!!on[c.k]);b.disabled=!on[c.k]&&!n});
+  cur.sort(BY[so]);shown=0;$('#list').innerHTML='';
+  if(!cur.length)$('#list').innerHTML=emptyState('No cartridge in the slot','Nothing on the shelf matches all of these filters.','<button class="btn go sm" type="button" data-reset>Reset filters</button>');
+  else more();
+  $('#count').innerHTML=`<b>${cur.length.toLocaleString()}</b> game${cur.length===1?'':'s'}${sys?' on '+esc(sn(sys)):''} of ${G.length.toLocaleString()}`;
+  $$('.spine').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===sys));
+  if(!keepHash&&curView()==='games')setHash(gamesHash());
+}
+function gamesHash(){const q=$('#q').value.trim(),sys=$('#sys').value;if(q)return 'search-'+slug(q);if(sys)return 'system-'+slug(sn(sys));return 'games'}
+function more(){const next=cur.slice(shown,shown+PAGE);$('#list').insertAdjacentHTML('beforeend',next.map(card).join(''));shown+=next.length;$('#more').hidden=shown>=cur.length;$('#more').textContent=`Show ${Math.min(PAGE,cur.length-shown)} more`}
+let qT;
+$('#q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>filter(),110)});
+['#sys','#pl','#gen','#sort'].forEach(s=>$(s).addEventListener('input',()=>filter()));
+$('#gchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;on[b.dataset.k]=!on[b.dataset.k];filter()});
+$('#more').addEventListener('click',more);
+const moreObs=('IntersectionObserver' in window)?new IntersectionObserver(es=>{if(es[0].isIntersecting&&!$('#more').hidden&&shown<PAGE*6)more()},{rootMargin:'400px'}):null;
+if(moreObs)moreObs.observe($('#more'));
+function resetGames(){$('#q').value='';$('#sys').value='';$('#pl').value='0';$('#gen').value='';$('#sort').value='r';CH.forEach(c=>on[c.k]=false);$('#pick').hidden=true;filter()}
+$('#reset').addEventListener('click',resetGames);
+$('#list').addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetGames()});
+$('#roll').addEventListener('click',()=>pickCard($('#pick'),weighted(cur),'From what you filtered, try',cur));
+$('#glink').addEventListener('click',()=>copyLink(gamesHash()));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-find]');if(b)findGame(b.dataset.find)});
+function findGame(t){if(!G.length)return;resetGames();$('#q').value=t;filter(true);go('games');setHash(gamesHash())}
+
+/* together */
+function showTogether(){
+  const pool=G.filter(g=>g._pl>=nPlay&&g._tg);
+  $('#tcount').innerHTML=`<b>${pool.length.toLocaleString()}</b> games let ${nPlay} or more play at the same time.`;
+  $('#tlist').innerHTML=pool.slice().sort((a,b)=>b.r-a.r).slice(0,24).map(card).join('');
+  $$('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===nPlay));
+}
+function compare(){
+  const lines=$('#paste').value.split(/\n+/).map(norm).filter(Boolean),want=new Set(lines);
+  if(!lines.length){$('#ccount').textContent='';$('#clist').innerHTML=emptyState('Paste a list first','One title per line. Spelling, "The" and bracketed regions are forgiven.');return}
+  const hits=G.filter(g=>want.has(g._k));
+  const seen=new Set(hits.map(g=>g._k));
+  hits.sort((a,b)=>b._tg-a._tg||b._pl-a._pl||b.r-a.r);
+  $('#clist').innerHTML=hits.length?hits.slice(0,200).map(card).join(''):emptyState('No matches yet','None of those titles are on the shelf. Try the names as they appear on the box.');
+  $('#ccount').innerHTML=`<b>${seen.size}</b> of ${want.size} titles are on the shelf; ${hits.filter(g=>g._tg).length} of those matches are multiplayer.`;
+  try{localStorage.setItem('rr-paste',$('#paste').value)}catch(e){}
+}
+$('#troll').addEventListener('click',()=>{const pool=G.filter(g=>g._pl>=nPlay&&g._tg);pickCard($('#tpick'),weighted(pool),`For ${nPlay} players, try`,pool)});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nPlay=+b.dataset.n;$('#tpick').hidden=true;showTogether()});
+$('#cmp').addEventListener('click',compare);
+$('#clr').addEventListener('click',()=>{$('#paste').value='';$('#clist').innerHTML='';$('#ccount').textContent='';try{localStorage.removeItem('rr-paste')}catch(e){}});
+
+/* views and hash routing */
+const VIEWS=['games','together','setup','next','changelog'];
+let view='games';
+function curView(){return view}
+function moveInd(){const a=$(`#tl a[data-v="${view}"]`),ind=$('#ind');if(!a)return;ind.style.transform=`translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth/100})`;const tl=$('#tl');if(a.offsetLeft<tl.scrollLeft||a.offsetLeft+a.offsetWidth>tl.scrollLeft+tl.clientWidth)tl.scrollTo({left:a.offsetLeft-16,behavior:reduce?'auto':'smooth'})}
+function go(v,scroll){
+  view=v;
+  $$('.view').forEach(s=>s.classList.toggle('on2',s.id==='v-'+v));
+  $$('#tl a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  moveInd();watch($('#v-'+v));
+  if(scroll!==false){const nav=$('nav.tabs'),y=nav.getBoundingClientRect().top+scrollY;if(scrollY>y+2||scroll==='force')scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+}
+let pendingScroll=null;
+function jump(el,b){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:b||'start'});if(!G.length)pendingScroll=[el,b]}
+function route(e){
+  const F=e?'force':false;
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(VIEWS.includes(h)){go(h,F);return}
+  if(h==='plan'||h==='top'||!h){if(h==='plan'){go('next',false);jump($('#plan'))}else if(!h)go('games',false);return}
+  let m;
+  if((m=/^system-(.+)$/.exec(h))){if(!G.length){pendingHash=h;go('games',false);return}const p=PLATS.find(p=>slug(sn(p))===m[1]);if(p){resetGames();$('#sys').value=p;filter(true)}go('games',F||'force');return}
+  if((m=/^search-(.+)$/.exec(h))){if(!G.length){pendingHash=h;go('games',false);return}resetGames();$('#q').value=m[1].replace(/-/g,' ');filter(true);go('games','force');return}
+  if((m=/^phase-(\d+)$/.exec(h))){pf.ph=+m[1];pf.st='All';prender();go('next',false);jump($('#pcarts'));return}
+  if(h==='shipped'||h==='in-progress'||h==='to-do'){pf.st={shipped:'Shipped','in-progress':'In progress','to-do':'To do'}[h];pf.ph=0;prender();go('next',false);jump($('#pcarts'));return}
+  if((m=/^idea-(.+)$/.exec(h))){go('next',false);showIdea(m[1]);return}
+  go('games',false);
+}
+window.addEventListener('hashchange',route);
+addEventListener('resize',moveInd);
+$('#sbtn').addEventListener('click',()=>{go('games','force');$('#q').focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{
+  const t=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(t.tagName);
+  if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey){e.preventDefault();go('games','force');$('#q').focus({preventScroll:true});$('#q').select()}
+  else if(e.key==='Escape'&&t.id==='q'){if(t.value){t.value='';filter()}else t.blur()}
+});
+
+/* CRT attract mode */
+let tvPool=[],tvTimer,chan=3;
+function tvShow(g,label){
+  if(!g)return;tvGame=g;
+  const s=$('#screen');
+  $('#now').style.setProperty('--c',COL[g.p]||'#777');
+  $('#nowsys').textContent=sn(g.p)+(g.y?' · '+g.y:'');
+  $('#nowt').textContent=g.t;
+  $('#nowm').textContent=[(g.g||'').split(';')[0].trim(),g._pl>1?'up to '+g._pl+' players':'1 player',g.r?g.r.toFixed(1)+' ★':''].filter(Boolean).join(' · ');
+  chan=chan%99+1;$('#osd-l').textContent='CH '+String(chan).padStart(2,'0');$('#osd-r').textContent=label||'Attract';
+  if(!reduce){s.classList.remove('flick');void s.offsetWidth;s.classList.add('flick')}
+}
+function tvAuto(){clearInterval(tvTimer);if(reduce)return;tvTimer=setInterval(()=>{if(document.hidden)return;const r=$('#tv').getBoundingClientRect();if(r.bottom<0)return;tvShow(tvPool[Math.random()*tvPool.length|0])},6000)}
+$('#tvnext').addEventListener('click',()=>{if(tvPool.length){tvShow(tvPool[Math.random()*tvPool.length|0]);tvAuto()}});
+$('#tvfind').addEventListener('click',()=>{if(tvGame)findGame(tvGame.t)});
+$('#hroll').addEventListener('click',()=>{
+  if(!G.length)return;const g=weighted(G);
+  if(reduce){tvShow(g,'Surprise');return}
+  let k=0;clearInterval(tvTimer);
+  const tick=()=>{if(k++<12){tvShow(G[Math.random()*G.length|0],'Rolling');setTimeout(tick,40+k*k*3)}else{tvShow(g,'Your pick');tvAuto()}};tick();
+});
+
+function build(){
+  const by={};G.forEach(g=>{(by[g.p]=by[g.p]||[]).push(g)});
+  PLATS=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
+  const max=Math.log(by[PLATS[0]].length);
+  $('#shelf').innerHTML=PLATS.map((p,i)=>`<button class="spine" type="button" data-p="${esc(p)}" aria-pressed="false" style="--i:${i};background:${COL[p]||'#777'};height:${Math.round(110+150*Math.log(by[p].length)/max)}px" title="${esc(p)}: ${by[p].length} games"><span>${esc(sn(p))}</span><small>${by[p].length.toLocaleString()}</small></button>`).join('');
+  if(!reduce){$('#shelf').classList.add('rise');setTimeout(()=>$('#shelf').classList.remove('rise'),1600)}
+  const multi=G.filter(g=>g._tg).length;
+  countUp($('#s-games'),G.length);countUp($('#s-sys'),PLATS.length);countUp($('#s-multi'),multi);
+  $('#sys').insertAdjacentHTML('beforeend',PLATS.slice().sort((a,b)=>sn(a).localeCompare(sn(b))).map(p=>`<option value="${esc(p)}">${esc(sn(p))} (${by[p].length.toLocaleString()})</option>`).join(''));
+  const gs=new Set();G.forEach(g=>(g.g||'').split(';').forEach(x=>{x=x.trim();if(x)gs.add(x)}));
+  $('#gen').insertAdjacentHTML('beforeend',[...gs].sort().map(x=>`<option>${esc(x)}</option>`).join(''));
+  $('#systab tbody').innerHTML=PLATS.map(p=>`<tr><td><span class="sdot" style="background:${COL[p]||'#777'}"></span>${esc(sn(p))}</td><td>${esc(RUN[p]||'RetroArch')}${p==='Arcade'||p==='Nintendo GameCube'||p==='Steam'?'':' (RetroArch)'}</td><td class="n">${by[p].length.toLocaleString()}</td><td class="n">${by[p].filter(g=>g._tg).length.toLocaleString()}</td></tr>`).join('');
+  $('#shelf').addEventListener('click',e=>{const b=e.target.closest('.spine');if(!b)return;const was=$('#sys').value===b.dataset.p;$('#sys').value=was?'':b.dataset.p;go('games','force');filter()});
+  filter(true);showTogether();
+  tvPool=G.filter(g=>g.r>=4.2);if(tvPool.length<20)tvPool=G;
+  tvShow(tvPool[Math.random()*tvPool.length|0]);tvAuto();
+  try{const s=localStorage.getItem('rr-paste');if(s){$('#paste').value=s;compare()}}catch(e){}
+  if(pendingHash){pendingHash=null;route(true)}
+  if(pendingScroll){const [el,b]=pendingScroll;pendingScroll=null;requestAnimationFrame(()=>el.scrollIntoView({block:b||'start'}))}
+}
+
+const PPH=[
+ {id:1,name:"Quick wins",sub:"this week, free",col:"#c8231b"},
+ {id:2,name:"Bulletproof",sub:"reliability",col:"#2e5e8c"},
+ {id:3,name:"Take it with you",sub:"Steam Deck & travel",col:"#2a8a3e"},
+ {id:4,name:"Game night",sub:"social & competition",col:"#6d5fa8"},
+ {id:5,name:"Collector's shelf",sub:"physical & content",col:"#e07b17"},
+ {id:6,name:"Movie & music magic",sub:"fun: films and vinyl",col:"#b31f2e"},
+ {id:7,name:"Party & arcade",sub:"fun: game nights",col:"#0f6e86"},
+ {id:8,name:"Make it yours",sub:"fun: personality",col:"#4b3fa0"},
+ {id:9,name:"Media hub",sub:"Kodi, movies & vinyl",col:"#5b6b10"},
+ {id:10,name:"Built by us",sub:"custom tools",col:"#8a2f6b"},
+ {id:11,name:"Our own platform",sub:"the big build",col:"#1d6b5a"},
+ {id:12,name:"The big screen",sub:"LG OLED smarts",col:"#9a6a00"}];
+const PI=[
+ [1,"Arcade high-score wall","MAME saves every arcade high score, and Big Box shows the top scores on each game's page.","Done Dec 8-9: MAME saves high scores, hi2txt reads them, and the rig's /scores page shows the top 5 per game plus new records. A NEW HIGH SCORE pop-up shows on the TV. Fills in as games are played.",0,"S","Claude","https://forums.launchbox-app.com/files/file/2173-mame-hi-score-display-a-plugin-for-bigbox/"],
+ [1,"No pop-ups over games","Windows notifications and nags never appear on top of Big Box or a game.","Done Dec 8: notification banners off and the OneDrive sign-in nag removed.",0,"S","Claude","https://www.elevenforum.com/t/manage-focus-assist-automatic-rules-in-windows-11.1363/"],
+ [1,"Tame Windows Update","No surprise restarts during game night. Active hours already block restarts from 10 am to 4 am; the next step is holding back big feature updates.","Done Dec 8: big feature updates are held at 26H2, and restarts are blocked from 10 am to 4 am.",0,"S","Claude","https://pureinfotech.com/windows-11-update-pause-forever-overhaul/"],
+ [1,"Game health check","Finds arcade and console files that are broken, renamed or incomplete before someone picks them at game night.","Done Dec 9: arcade on Dec 8 (52 games with missing files hidden). Consoles on Dec 9: all 9,712 visible console games have their file, none empty, and every zip and 7z opens. Rerun anytime with game-health.ps1.",0,"M","Claude","https://github.com/emmercm/igir"],
+ [1,"Lowest-lag picture settings","Snappier controls and a sharper picture tuned for this exact TV and graphics card.","Frame delay on automatic, display-reported refresh rate, TV game mode at 1080p60, and light CRT looks (zfast-crt, crt-pi, gdv-mini) that the 750 Ti can run.",0,"S","Both","https://docs.libretro.com/guides/optimal-vsync"],
+ [1,"Instant replay button","Save the last 60 seconds of a great moment with a controller combo, for sharing later.","Done Dec 9: OBS keeps the last 30 seconds (NVENC, 1080p60). Hold Select+Down or tap Save on the phone; clips are at the rig's /replays page to watch, download or delete. Select+LB was taken by load state.",0,"S","Claude","https://www.neowin.net/news/obs-studio-31-removes-nvenc-support-for-some-older-nvidia-graphics-cards/"],
+ [1,"RetroRig Wrapped","A yearly recap: most-played games, hours, favourite system. Data so far: 152 games, 80 hours, A Link to the Past on top.","Built Dec 9: the rig's /wrapped page. Counting started Dec 9, 2026, and a new snapshot is taken each Jan 1. All-time mode uses LaunchBox's totals.",0,"M","Claude","https://feedback.launchbox-app.com/p/add-a-year-recap-wrapped-to-bigbox"],
+ [1,"Soundtracks in Big Box","Each game plays its own music while you browse it in Big Box.","Big Box supports per-game music files; add soundtracks you own as MP3 or OGG and turn on music in Big Box.",0,"S","Both","https://feedback.launchbox-app.com/help/articles/4883944-music-in-launchbox-and-big-box"],
+ [2,"Battery backup (UPS)","A power cut no longer crashes the rig, loses saves or resets settings. The rig shuts down safely by itself.","CyberPower CP850PFCLCD (pure sine wave, about 8 minutes for this rig) with its free software connected by USB.",170,"S","You","https://www.newegg.com/cyberpower-cp850pfclcd/p/N82E16842102131"],
+ [2,"Off-site backup","Saves, settings and the LaunchBox library survive a dead drive, theft or surge.","rclone copies them nightly to Backblaze B2 (first 10 GB free, then about $7 per TB a month) or to your friend's NAS. Game files aren't copied.",1,"M","Both","https://www.backblaze.com/docs/en/cloud-storage-integrate-rclone-with-backblaze-b2"],
+ [2,"Save-game time machine","Roll back a corrupted save or a bad settings change to yesterday's or last week's version.","Done Dec 8: hourly snapshots of every emulator save folder to L:\\RetroRig-Backup\\saves, kept 2 days hourly and 60 days daily. Off-site copy still to come.",0,"M","Both","https://docs.syncthing.net/users/versioning"],
+ [2,"One-tap power on","Turn the rig on from your phone or a smart plug without touching it.","Set \"Restore on AC power loss\" to On in the BIOS (the reset turned it off) and add a smart plug. Doesn't combine with a UPS; Wake-on-LAN once Ethernet is in.",15,"S","Both","https://rog.asus.com/support/faq/1049855/"],
+ [3,"EmuDeck on the Steam Deck","Your library on the Deck with emulators set up and the same RetroAchievements account.","Install EmuDeck with its Emulation folder on the microSD or SSD; ES-DE is the front end there.",0,"S","You","https://emudeck.github.io/tools/steamos/es-de"],
+ [3,"Portable library card","Your best games on one card that carries over from the rig.","1 TB microSD (about $80–100): every cartridge system, a PS1 favourites set, and a curated GameCube set. Copied from the rig over the network so the format stays Deck-friendly.",90,"M","Both","https://www.windowscentral.com/gaming/pc-gaming/how-to-format-sd-cards-on-steam-deck"],
+ [3,"Saves follow you","Start a game on the TV, continue it on the Deck, then back again.","Same cores on both machines, in-game saves synced (not save states), Dolphin set to portable so memory cards sync cleanly; per-emulator paths from EmuDeck's guide.",0,"M","Both","https://emudeck.github.io/community-creations/steamos/tools-and-guides"],
+ [3,"Play the rig from anywhere","Stream the whole rig, Big Box and all, to the Deck from a hotel or a friend's place.","Tailscale on both (free, no ports opened), Moonlight on the Deck, MoonDeck plugin to start games straight from the Deck.",0,"M","Both","https://github.com/FrogTheFrog/moondeck"],
+ [3,"Hotel-proof travel router","Hotel Wi-Fi that works with the Deck, streaming and your private network.","GL.iNet Beryl AX handles hotel login pages, runs Tailscale and plugs into the room's Ethernet.",85,"S","You","https://www.rtings.com/router/reviews/gl-inet/beryl-ax-gl-mt3000"],
+ [3,"Travel dock and screen kit","Play on any hotel TV or a portable screen without a pile of cables.","A GaN charger-hub as dock and charger in one (about $50), a USB-C portable monitor with DisplayPort Alt Mode (about $180), and a 65–100 W charger.",230,"S","You","https://www.gamesradar.com/best-steam-deck-dock/"],
+ [3,"Pocket controller","A second player on planes and trains without the bulk.","8BitDo Micro alongside one Pro 2 in the travel bag.",25,"S","You","https://www.8bitdo.com"],
+ [3,"Offline trip prep","Nothing breaks without internet on a flight.","A checklist script: sync saves, test-boot each system, pre-load artwork, and switch achievements to softcore for the flight.",0,"S","Claude","https://chew-ra-docs.pages.dev/general/hardcore-compliance-requirements"],
+ [4,"High-score leaderboard and record alerts","A top-10 table on the showcase page, plus a Discord post when someone beats a record.","Started Dec 9: the leaderboard page and TV record alerts work. The Discord post waits on a webhook.",0,"M","Claude","https://greatstoneex.github.io/hi2txt-doc/doc/index.html"],
+ [4,"Achievement feed on Discord","\"Friend unlocked X in Sonic 2\" posts in your server as it happens.","A small script polls the RetroAchievements API every 5 minutes and posts to a webhook; the API key is kept in 1Password.",0,"S","Both","https://api-docs.retroachievements.org/v1/get-user-recent-achievements.html"],
+ [4,"Achievement of the week night","A ready-made weekly challenge to open game night.","Play RetroAchievements' official weekly game, or pick a house one and track it with the Discord feed.",0,"S","You","https://retroachievements.org/event/1"],
+ [4,"Arcade decathlon","A party game show: short arcade rounds, points per round, one champion.","Five to ten games, three minutes or one credit each, scores checked on the high-score wall, standings on screen, replay of the night.",0,"S","Both",""],
+ [4,"Tournament brackets","Proper brackets for fighting games, Mario Kart or Smash nights.","Challonge's free tier (up to 256 players) or start.gg, with the bracket shown on the TV or stream.",0,"S","You","https://ssbwiki.com/Challonge"],
+ [4,"Speedrun race nights","Head-to-head races with a real timer on screen.","LiveSplit with auto-splitters where they support your core; otherwise split by hand.",0,"M","Both","https://github.com/LiveSplit/LiveSplit.AutoSplitters"],
+ [4,"Stream game night","Friends who can't come watch live, and the nights are saved as videos.","OBS to Twitch or YouTube at 720p with a scoreboard overlay and RetroAchievements pop-ups captured.",0,"M","Both","https://docs.retroachievements.org/How-to-configure-OBS-Studio-to-see-the-popups"],
+ [5,"Tap-to-play NFC cards","Pick a printed mini box-art card, tap it on a reader, and the game starts in Big Box. A physical shelf for a digital library.","Zaparoo Core for Windows (beta) with the official LaunchBox plugin; a generic ACR122U reader (about $30) plus NTAG215 cards (about $10 for 50).",40,"M","Both","https://zaparoo.org/docs/platforms/windows/launchers/"],
+ [5,"Native PC ports and recomps","N64 classics rebuilt as PC games: widescreen, 60 fps, mods.","Ship of Harkinian, Zelda64Recomp (Majora's Mask), Perfect Dark, Banjo-Kazooie and Star Fox 64 recomps from your own ROMs, added to Big Box as a PC Ports platform. Some need the i7 or a newer graphics card.",0,"M","Both","https://heldgames.com/guides/n64-recompiled-games-list"],
+ [5,"Remastered sound and HD packs","CD-quality SNES soundtracks, HD NES graphics and GameCube texture packs.","MSU-1 packs with Snes9x, Mesen HD packs, Dolphin custom textures and widescreen codes per game.",0,"M","Both","https://docs.libretro.com/library/mesen/"],
+ [5,"Hacks and translations shelf","Fan translations of Japan-only games and well-known ROM hacks, in their own Big Box section.","Patch your own ROMs with RomPatcher.js or Floating IPS, then add them as a Hacks & Translations platform.",0,"S","Both","https://github.com/marcrobledo/RomPatcher.js"],
+ [5,"Marquee screen","A small bar display above the TV shows each game's arcade marquee as you browse, like a real cabinet.","Big Box's built-in marquee view on a bar-type HDMI display, set to 60 Hz and 100% scaling.",100,"M","Both","https://forums.launchbox-app.com/topic/46631-marquee-monitor-problem-in-bigbox/"],
+ [6,"RetroRig TV","Your own 24/7 channels from the movie collection: Saturday Morning Cartoons, 80s Action, Holiday, with old commercials and arcade attract clips between shows. Flip channels with the controller.","ErsatzTV or Tunarr builds live channels from a Jellyfin library; a Big Box tile opens the channel guide.",0,"M","Both","https://ersatztv.org"],
+ [6,"Double features","Movies paired with their games: The Goonies then Goonies II, Jurassic Park then the SNES game, the TMNT movie then Turtles in Time with four players.","A script matches movie titles to game titles and builds a Double Features playlist in Big Box plus a list in Jellyfin.",0,"S","Claude",""],
+ [6,"Video store night","Big Box browsing like a 90s video store: Staff Picks shelves from you and your co-owner with handwritten-style notes, a New Releases wall, and a Be Kind Rewind mystery pick.","Custom playlists with notes, a video-store Big Box view, and a recently-added playlist that updates itself.",0,"M","Both",""],
+ [6,"Records that launch things","NFC stickers inside record sleeves. Tap a game-soundtrack LP and the game starts; tap an album and the rig plays its digitized version with the cover art full screen.","Uses the same NFC reader as the tap-to-play cards; game soundtracks on vinyl are common now.",10,"M","Both","https://zaparoo.org/docs/platforms/windows/launchers/"],
+ [6,"House radio","A party background station mixing game soundtracks and vinyl rips, with now-playing art on the TV between games.","Jellyfin music library with a shuffle playlist on the TV; a Big Box tile starts it.",0,"S","Both",""],
+ [6,"Time machine night","Pick a year, say 1991. Big Box shows only games from that year, RetroRig TV plays that year's movies, and the radio plays its music.","A script builds the year filters across Big Box, Jellyfin and the radio from a single pick.",0,"M","Claude",""],
+ [7,"Real coin slot","Drop a real arcade token for a credit, with a jar of tokens on the coffee table.","A USB coin acceptor wired to send the coin key MAME already listens for.",35,"M","Both",""],
+ [7,"Prize tickets","A little printer spits out arcade tickets for a new high score or an unlocked achievement. Cash them in for picking the next movie or skipping snack duty.","A USB thermal receipt printer triggered by the high-score and achievement scripts.",35,"M","Both",""],
+ [7,"Here comes a new challenger!","When a second controller turns on, an arcade announcer calls it out on the TV.","Done Dec 8: the brain shows it when a pad connects during a game.",0,"S","Claude",""],
+ [7,"Rig Hall of Fame","Trading-card profiles for every regular on the public page: best scores, trophies, favourite game, updated after each game night.","Started Dec 8: the phone page shows most-played games and total hours. A TV version comes with the theme.",0,"M","Claude",""],
+ [7,"Phones as controllers","Party games for 8 or more people with phones as the controllers; no extra pads needed.","AirConsole in a browser on the rig, opened from a Big Box tile.",0,"S","Both","https://www.airconsole.com"],
+ [7,"Karaoke night","SingStar-style karaoke, with phones as the microphones, which solves the rig having no mic.","UltraStar with its phone companion app for microphones.",0,"M","Both","https://github.com/UltraStar-Deluxe/Play"],
+ [7,"The RetroRig League","A season-long Mario Kart, Smash or arcade league with weekly standings on the page, a real trophy, and a season-end recap.","Standings script and page; a 3D-printed or cheap trophy.",25,"M","Both",""],
+ [7,"Mystery cartridge","A slot-machine spin through box art lands on tonight's game, with sound effects and no rerolls.","Done Dec 8: Surprise me on the phone page starts a random well-rated game that fits the controllers that are on.",0,"S","Claude",""],
+ [7,"Classic challenge roulette","Bite-size challenges cut from classics, like NES Remix: beat this boss on one heart, grab 10 coins in 30 seconds. Served at random with a timer, players take turns.","A library of save states at key moments, each with a goal and timer overlay.",0,"L","Both",""],
+ [7,"Hot potato","Single-player classics become party games: the controller passes to the next player every 60 seconds, with an announcer calling each swap.","Done Dec 8: pick 3, 5 or 10 minutes on the phone page; the TV counts down and says PASS THE CONTROLLER.",0,"S","Claude",""],
+ [7,"Lobby open","When the rig starts a game on a game-night evening, Discord gets a post saying the rig is live, with what's playing and how to join over Parsec.","A webhook fired from the controller and game-launch scripts.",0,"S","Claude",""],
+ [8,"Long-distance campaign night","A weekly co-op playthrough with your co-owner over Parsec, like Secret of Mana or Gauntlet Legends. Each session's best clips become a recap posted before the next one.","Replay buffer clips plus a Discord recap post.",0,"M","Both",""],
+ [8,"Pokémon across devices","Trade and battle Pokémon between the Steam Deck and the TV, like the old link cable.","Link-cable play through RetroArch's Game Boy link support and netplay.",0,"M","Both",""],
+ [8,"Custom boot-up","The rig powers on with a CRT warm-up effect and a RetroRig jingle and logo made from your favourite games, plus SNES-style menu sounds in Big Box.","A custom Big Box startup video and sound pack.",0,"S","Claude",""],
+ [8,"Console-shaped case","The rig moves into a case shaped like a giant SNES, N64 or Famicom. Your board is Mini-ITX, which these fit.","3D-printed case designs, printed by a service or a friend.",80,"L","You",""],
+ [8,"Phone strategy guide","While you play, your phone shows that game's manual, map, cheats and achievement progress, like Nintendo Power on your lap.","Built Dec 9: the rig's /now page follows the running game with box art, notes, the manual if there is one, and GameFAQs, YouTube and StrategyWiki links.",0,"M","Claude",""],
+ [8,"Monthly RetroRig zine","A printable Nintendo Power-style issue each month: what got played, new high scores, new arrivals, staff picks, a featured game.","Built Dec 9: the rig's /zine page makes a printable monthly issue from play history, high scores and screenshots.",0,"M","Claude",""],
+ [8,"Museum exhibits","Each month a theme like Capcom 1991 or Rare's Golden Era runs on attract mode, the Big Box front shelf and the showcase page, with short curator notes.","A monthly playlist and notes block.",0,"S","Both",""],
+ [8,"Seasons","Big Box changes with the calendar: horror games and spooky music in October, Christmas games in December, sports in summer.","A scheduled task switches playlists, music and the attract-mode list.",0,"S","Claude",""],
+ [8,"Moments wall","Screenshots from a controller combo go to a shared Discord channel and show up in attract mode as a reel of your best moments.","Done Dec 9: the rig's /moments page shows the newest screenshots from every emulator, with Send to TV.",0,"S","Claude",""],
+ [8,"Blow on the cartridge","If a game fails to start, the TV shows a blow-on-the-cartridge joke screen and quietly retries or offers a working version.","Done Dec 8: if a game quits within 8 seconds of starting, the TV tells you to blow on the cartridge and try again.",0,"S","Claude",""],
+ [8,"Living-room night light","Late at night the idle rig turns into ambient pixel art or dimmed attract loops instead of a black screen.","Done Dec 9: from 11 pm to 6 am the screen rests after 3 idle minutes (changeable in phone Settings).",0,"S","Claude",""],
+ [5,"MiSTer FPGA corner","Hardware-accurate retro play and real CRT output.","A MiSTer Pi (about $99) for the classic systems, paired with a CRT if you find one.",99,"L","You","https://timeextension.com/reviews/mister-pi-a-usd99-gateway-to-fpga-retro-gaming"],
+ [9,"Swap rooms with one button","Hold Select+Y to jump from Big Box to Kodi and back. The movie pauses, and the game is where you left it.","Done Dec 8: Select+Y switches between Big Box and Kodi and pauses playback; Select+Start closes Kodi.",0,"M","Claude",""],
+ [9,"Kodi as the movie and music room","Movies and vinyl rips in Kodi, with posters, cast, album art and controller-friendly menus, a tile away from the games.","Started Dec 8: Kodi 21.3 installed with a Movies & Music tile under the RetroRig platform. Library and Jellyfin come once the movie and NAS locations are known.",0,"M","Both","https://jellyfin.org/docs/general/clients/kodi/"],
+ [9,"Search everything at once","Type or say Mario and get the games, the 1993 movie and the soundtrack in one list.","Started Dec 9: the Kodi add-on searches the whole game library. Movies and music join once the movie folder is set up.",0,"L","Claude",""],
+ [9,"Continue row","One row on the home screen: the movie you stopped halfway, the game you played last, and the album you played last.","Built Dec 9: the add-on's Continue playing widget, which skins can show on the Kodi home screen.",0,"M","Claude",""],
+ [9,"Movie pile cleanup","The digitized movies get proper names, posters and folders, with duplicates and bad rips found for you.","A script renames files to the Kodi and Jellyfin naming style, matches them on TMDB, and lists duplicates, low-resolution copies and broken files for you to decide on.",0,"M","Claude",""],
+ [9,"Vinyl rip station","Put on a record, press one button, and it arrives in the library with track names and cover art.","A USB audio interface (about $30) from the turntable. A script records the side, splits tracks at the silences, and tags them from MusicBrainz.",30,"M","Both","https://picard.musicbrainz.org/"],
+ [9,"Liner notes mode","While a record plays, the TV shows the cover, credits, lyrics and an artist slideshow, like reading the sleeve.","Kodi's music visualization screen with the lyrics and artist-slideshow add-ons, styled to match the rig.",0,"S","Both",""],
+ [9,"NAS-smart library","Games and movies stored on your friend's NAS look the same as local ones and still work when his server is off.","The rig connects to the NAS over Tailscale. A script copies what you played recently, and what is next in a series, to the local drive, and badges anything that is NAS-only.",0,"L","Both",""],
+ [10,"Queue from your phone","At game night, guests scan a QR code and add games to an Up next list that Big Box shows on the TV.","Done Dec 8: scan the Phone remote tile (RetroRig platform) or open the phone remote on the home Wi-Fi. Search, queue, Play, and the TV shows who added what.",0,"M","Claude",""],
+ [10,"Talk to the rig","Say play Street Fighter Two or open movies and it does it, with no typing.","Offline speech recognition (Vosk, small enough for this CPU) with a short list of commands mapped to Big Box and Kodi actions. Needs a USB mic or the TV's mic if it passes through.",20,"L","Both",""],
+ [10,"Right player numbers every time","Each controller is always the same player, and the TV says Player 2 ready when one connects.","Done Dec 8 (first step): the brain shows Player N ready on the TV when a pad connects and warns when a battery is low.",0,"M","Claude",""],
+ [10,"Rig doctor screen","A Big Box tile showing controller batteries, drive health, last backup, NAS and internet, with fix-it buttons.","Done Dec 9: rig-doctor.ps1 runs 14 checks (brain, phone access, network, internet, plugin, drives, controllers, Kodi, stuck emulators, save backups, disk health, power) and fixes what it safely can. Big Box tile goes in at test time.",0,"M","Claude",""],
+ [10,"Settings that remember","Turn on the CRT look or a bezel in a game once, and that game keeps it next time.","Done Dec 9: settings live on the rig in settings.json and can be changed from the Settings card on the phone page (pop-ups, screen rest, TV automations, picks, queue name).",0,"M","Claude",""],
+ [10,"One pause menu for every emulator","Press the Guide button in any game, MAME and PC games too, to get the same menu: save, load, swap disc, quit.","Built Dec 9: hold Select+X in any game for a RetroRig pause menu (Save, Load, Reset, Screenshot, Quit) that sends each emulator's own keys. The same buttons are on the phone page. Select+Start already quits in RetroArch, MAME and Dolphin, so it stays that way.",0,"L","Claude",""],
+ [10,"Your controller is your profile","Pick up your controller and Big Box shows your favorites, your saves and your recently played.","Each pad's receiver maps to a person. Big Box switches favorites playlists and RetroArch save folders to match.",0,"L","Both",""],
+ [10,"Now playing for every game","Discord shows the box art and game for everything on the rig, not just RetroArch games.","A small helper reads what Big Box launched and sets Discord Rich Presence for MAME, Dolphin, PCSX2 and Steam too.",0,"S","Claude",""],
+ [10,"Safe emulator updates","Emulators stay current, and an update that breaks a game rolls itself back.","Done Dec 9: every emulator was snapshotted to the backup drive (5 kept each). One command restores, and saves are kept. RetroArch core updates only preview changes until told to apply them, and check every file before swapping it in.",0,"M","Claude",""],
+ [10,"Missing art patrol","No more blank boxes. Every game has a cover, a logo and a video.","Done Dec 9: fetch-art.ps1 pulled the box fronts and logos the LaunchBox Games Database has for games missing them. The rest have no art in the database (mostly Arcade).",0,"S","Claude",""],
+ [10,"RetroRig theme","Big Box looks like the showcase page: cartridge shelves, system colors, the same lettering.","A custom theme built with the free Community Theme Creator, using this page's colors and fonts.",0,"L","Both",""],
+ [10,"Tonight's three picks","Big Box counts the controllers that are on and suggests three games that fit the group and the time you have.","Done Dec 8: the phone page suggests a favorite, a forgotten one and a never-played one for the controllers that are on, each with Play and Queue.",0,"M","Claude",""],
+ [11,"RetroRig Home","Our own TV home screen: games, movies, music, live channels and game night in one controller-first menu, built for this room and these people.","Built after the brain below exists. A lightweight full-screen app (web tech or Godot) that reads the LaunchBox game list and the Jellyfin library. Big Box and Kodi become engines it calls, not the screen people see.",0,"L","Both",""],
+ [11,"The RetroRig brain","One always-on service that knows what is playing, who is here, which pads are on and what is queued. Every other feature asks it.","Done Dec 8 (v1): running on the rig. Knows the pads, what is playing, the queue, health and play stats.",0,"L","Claude",""],
+ [11,"Big Box plugin pack","Our features show up inside Big Box's own menus: queue, rig doctor, profiles, game-night tools.","Started Dec 8: the RetroRig plugin is running. It reports games starting and stopping, MAME coins and starts, adds Add to Up next to the game menu, and launches games the phone asks for.",0,"M","Claude",""],
+ [11,"Kodi add-on pack","The same features inside Kodi: switch rooms, the queue, now playing, the continue row.","Built Dec 9: the RetroRig Games add-on for Kodi has picks, continue playing, search, platforms, the queue, Surprise me and Back to Big Box, plus widgets for the home screen. It is installed and gets turned on at test time.",0,"M","Claude",""],
+ [11,"The rig watches the game","The rig knows when you lose a life, beat a boss or set a record, and the room reacts: a sound, a Discord ping, a saved clip.","Read game memory the same way RetroAchievements does, using its public memory notes, and send events to the brain. Lights, clips and alerts subscribe to them.",0,"L","Claude","https://docs.retroachievements.org/"],
+ [11,"Hint button","Stuck? Hold a button combo and the TV shows a small, spoiler-light hint for exactly where you are.","Takes a screenshot plus the game name, asks an AI model for one nudge (not the answer), and shows it in an overlay. A few cents a month in API use.",2,"M","Claude",""],
+ [11,"Hand it to the Deck","Pause on the TV, pick up the Steam Deck, and keep playing from the same second.","A save state of the exact moment goes to the Deck over the home network; the Deck's emulator opens it on arrival. Works the other way too.",0,"L","Both",""],
+ [11,"Lights that play along","LED strips behind the TV glow with the game's colors, flash red when you get hit, and go gold on a high score.","WLED on a small ESP32 board with an LED strip (about $30), driven by the brain and the rig-watches-the-game events.",30,"M","Both","https://kno.wled.ge/"],
+ [11,"One layout everywhere","Set your button layout once, on your phone, and every emulator and system uses it.","A layout editor page that writes the matching config for RetroArch, MAME, Dolphin and PCSX2, per person.",0,"L","Claude",""],
+ [11,"Even volume everywhere","No more blasting MAME then whispering SNES. After 10 pm the rig turns on a night mode that keeps loud moments quiet.","Measure each system's loudness once and set per-emulator levels; a Windows audio compressor (Equalizer APO) switches on at night.",0,"S","Claude",""],
+ [12,"TV joins the team","The rig and the LG TV talk over Wi-Fi: power, inputs, volume and on-TV messages, from the rig or the phone.","Done Dec 9: paired with the LG B4 over Wi-Fi. The rig finds the TV even after its address changes, wakes it, and shows each pairing step with a fix on the phone. It also works around LG's 2026 \"blacklisted certificate\" pairing block.",0,"M","Claude",""],
+ [12,"Pick up a controller, TV turns on","Turn on a controller and the TV wakes up and jumps to the rig's input. No remote needed.","Built Dec 9 (setting tv.onWithPad). Needs Turn on via Wi-Fi switched on in the TV settings.",0,"S","Both",""],
+ [12,"Back to games button","One phone button switches the TV back to the rig from cable, Netflix or anything else, turning it on first if needed.","Built Dec 9 into the TV card on the phone page.",0,"S","Claude",""],
+ [12,"Volume on every phone","Volume slider and mute on the phone page. Nobody hunts for the remote.","Built Dec 9 into the TV card on the phone page.",0,"S","Claude",""],
+ [12,"Game mode by itself","Game Mode for games, the movie picture mode for Kodi, switched automatically.","Built Dec 9 as best effort (setting tv.gameModeAuto); LG allows this on some models only, so it gets tested at the TV.",0,"S","Claude",""],
+ [12,"OLED burn-in guard","When nobody touches anything in Big Box or Kodi menus, the screen dims (or the TV panel turns off). Never during a game or a movie. Any button brings it back.","Done Dec 9: idle guard in the brain; minutes and mode are in the phone Settings card.",0,"S","Claude",""],
+ [12,"Watch row","Netflix, Tubi, Pluto TV, LG Channels, YouTube and any other app on the TV, one tap away from the phone or a Big Box tile, with Back to the games a tap away.","Built Dec 9 (brain v9): the Watch card on the phone opens any app installed on the TV, and a Watch TV tile is ready for Big Box. Tested at the TV next.",0,"M","Claude",""],
+ [12,"Controller as TV remote","The rig's controller drives the TV's own apps whenever the TV is not showing the rig: D-pad to move, A for OK, B for Back. No TV remote needed.","Built Dec 9 (brain v9): while the TV shows an app, the rig's controller sends TV remote buttons, and a guard screen on the rig keeps button presses out of Big Box. Tested at the TV next.",0,"M","Claude",""],
+ [12,"Type on the TV from the phone","Search Netflix or YouTube by typing on the phone instead of pecking letters with the remote.","Built Dec 9 (brain v9.1): a text box on the phone's Watch card types live into the TV's search box. It sends only the changed characters, Enter submits and an X button clears.",0,"S","Claude",""],
+ [12,"Movie night button","One tap gets the room ready for a film.","Sets the TV's cinema picture mode, opens the app, stops screen dimming, and dims smart lights if there are any.",0,"S","Claude",""],
+ [12,"Sleep timer for TV apps","Fall asleep to a show without leaving the TV on all night.","The phone turns the TV off after 30, 60 or 90 minutes.",0,"S","Claude",""],
+ [12,"Picture modes follow what's on","The right picture for whatever is on screen, without touching the TV menu.","Game mode for games, Cinema or Filmmaker mode for apps, switched by the brain.",0,"S","Claude",""],
+ [12,"Kid-safe Watch","Kids get the Watch row without the grown-up apps.","During set hours, only chosen apps show on the phone and the Watch TV tile.",0,"S","Claude",""],
+ [12,"What's on","Browse free live channels like a TV guide.","A free-channel guide for Pluto TV and LG Channels on the phone; one tap tunes the TV.",0,"M","Claude",""],
+ [12,"Continue watching","Get back to the show you left with one tap.","One tap reopens the last TV app you used.",0,"S","Claude",""],
+ [12,"Messages through the TV","Queue and game-night messages pop up from the TV itself, even when it's showing cable or Netflix.","Built Dec 9 (TV toasts). The TV is paired as of Dec 9; the toast test happens at the TV.",0,"S","Claude",""],
+].sort((a,b)=>a[0]-b[0]).map((r,i)=>({n:i+1,ph:r[0],t:r[1],w:r[2],h:r[3],c:r[4],e:r[5],who:r[6],s:r[7]}));
+
+/* plan progress: an idea is shipped when its status starts with Done or Built plus a date, in progress when it starts with Started */
+const MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+PI.forEach(x=>{
+  const m=/^(Done|Built|Started)\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d+)(?:-(\d+))?/.exec(x.h);
+  x.st=m?(m[1]==='Started'?'In progress':'Shipped'):'To do';
+  x.when=m?`${m[2]} ${m[3]}${m[4]?'-'+m[4]:''}`:'';
+  x.key=m?MON[m[2]]*100+(+(m[4]||m[3])):0;
+  x.slug=slug(x.t);
+});
+const pesc=esc;
+const pmoney=c=>c===0?'Free':c<5?'About $'+c+'/mo':'About $'+c;
+const pf={ph:0,who:'All',cost:'All',st:'All'};
+const PST=['All','Shipped','In progress','To do'],PWHO=['All','Claude','You','Both'],PCOST=['All','Free','Paid'];
+const fWho=(x,v)=>v==='All'||x.who===v,fCost=(x,v)=>v==='All'||(v==='Free'?x.c===0:x.c>0),fSt=(x,v)=>v==='All'||x.st===v;
+const ptotal=PI.reduce((a,b)=>a+(b.c>=5?b.c:0),0);
+const nShip=PI.filter(x=>x.st==='Shipped').length,nProg=PI.filter(x=>x.st==='In progress').length;
+const pct=Math.round(100*nShip/PI.length);
+$('#ptot').textContent=PI.length;
+$('#navpill').textContent=`${nShip}/${PI.length}`;
+$('#bigfg').style.setProperty('--o',100-100*nShip/PI.length);
+$('#bigpg').style.setProperty('--o',100-100*(nShip+nProg)/PI.length);
+$('#planhead').classList.add('ringwatch');
+$('#pstats').innerHTML=[[nShip,'shipped'],[nProg,'in progress'],[PI.length-nShip-nProg,'still to do'],[PI.filter(x=>x.c===0).length,'free'],[PI.filter(x=>x.who==='Claude').length,'Claude can do remotely'],['$'+ptotal.toLocaleString(),'if you bought it all']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+const pmaxN=Math.max(...PPH.map(p=>PI.filter(x=>x.ph===p.id).length));
+$('#pcarts').innerHTML=PPH.map((p,i)=>{const items=PI.filter(x=>x.ph===p.id),cost=items.reduce((a,b)=>a+(b.c>=5?b.c:0),0),d=items.filter(x=>x.st==='Shipped').length,f=items.length?d/items.length:0;return `<button class="pcart" type="button" data-ph="${p.id}" aria-pressed="false" style="--c:${p.col};--h:${Math.round(190+80*items.length/pmaxN)}px"><span class="ph"><em>Phase ${p.id}</em>${pesc(p.name)}<small>${pesc(p.sub)}</small></span><span class="pfoot"><span class="pring" style="--d:${(i*60)}ms"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" r="15.9155" cx="18" cy="18" fill="none" stroke-width="3.6"/><circle class="fg" r="15.9155" cx="18" cy="18" style="--o:${100-100*f}"/></svg><b>${Math.round(f*100)}%</b></span><span class="pt"><b>${d} of ${items.length}</b>shipped · ${cost?'about $'+cost.toLocaleString():'all free'}</span></span></button>`}).join('');
+$('#pcarts').classList.add('ringwatch');
+const recent=PI.filter(x=>x.st==='Shipped').sort((a,b)=>b.key-a.key||a.ph-b.ph);
+$('#strip').innerHTML=recent.map(x=>{const p=PPH[x.ph-1];return `<button class="ship" type="button" data-slug="${x.slug}" style="--c:${p.col}"><span class="when"><span>Shipped ${pesc(x.when)}</span><i title="${pesc(p.name)}"></i></span><strong>${pesc(x.t)}</strong><p>${pesc(x.w)}</p></button>`}).join('');
+$('#strip').addEventListener('click',e=>{const b=e.target.closest('.ship');if(b){setHash('idea-'+b.dataset.slug);showIdea(b.dataset.slug)}});
+const stripBy=d=>{const s=$('#strip');s.scrollBy({left:d*s.clientWidth*.85,behavior:reduce?'auto':'smooth'})};
+$('#sprev').addEventListener('click',()=>stripBy(-1));$('#snext').addEventListener('click',()=>stripBy(1));
+$('#strip').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stripBy(1)}if(e.key==='ArrowLeft'){e.preventDefault();stripBy(-1)}});
+function chipsFor(el,key,vals){
+  el.innerHTML=vals.map(v=>`<button class="chip" type="button" data-g="${key}" data-v="${v}" aria-pressed="false">${v} <em></em></button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pf[key]=b.dataset.v;prender();setHash(planHash())});
+}
+chipsFor($('#pst'),'st',PST);chipsFor($('#pwho'),'who',PWHO);chipsFor($('#pcost'),'cost',PCOST);
+function planHash(){if(pf.ph&&pf.st==='All'&&pf.who==='All'&&pf.cost==='All')return 'phase-'+pf.ph;if(!pf.ph&&pf.who==='All'&&pf.cost==='All'&&pf.st!=='All')return slug(pf.st);return 'next'}
+function pmatch(x,skip){const q=$('#pq').value.toLowerCase().trim();return(!pf.ph||x.ph===pf.ph)&&(skip==='who'||fWho(x,pf.who))&&(skip==='cost'||fCost(x,pf.cost))&&(skip==='st'||fSt(x,pf.st))&&(!q||(x.t+' '+x.w+' '+x.h).toLowerCase().includes(q))}
+function ideaRow(x){
+  const p=PPH[x.ph-1];
+  const badge=x.st==='Shipped'?`<span class="badge b-ship">✓ Shipped ${pesc(x.when)}</span>`:x.st==='In progress'?`<span class="badge b-prog">In progress</span>`:'';
+  return `<article class="idea" id="i-${x.slug}"><div class="pnum" style="--c:${p.col}">${x.n}</div><div><div class="ih"><h3>${pesc(x.t)}</h3>${badge}</div><p>${pesc(x.w)}</p><p class="how">${pesc(x.h)}</p>${x.s?`<p class="src"><a href="${pesc(x.s)}" rel="noopener">Source</a></p>`:''}</div><div class="pmeta"><span class="cost">${pmoney(x.c)}</span><span class="tag">Effort ${x.e}</span><span class="tag${x.who==='Claude'?' me':''}">${x.who==='Both'?'Claude + you':x.who}</span><span class="tag">${pesc(p.name)}</span><button class="lnk" type="button" data-link="${x.slug}">Copy link</button></div></article>`;
+}
+function prender(){
+  const rows=PI.filter(x=>pmatch(x));
+  $('#plist').innerHTML=rows.map(ideaRow).join('')||emptyState('No ideas match','Try another status, person or cost, or clear the search.','<button class="btn go sm" type="button" data-preset>Reset filters</button>');
+  $('#pcount').innerHTML=`<b>${rows.length}</b> of ${PI.length} ideas${pf.ph?' in phase '+pf.ph+', '+pesc(PPH[pf.ph-1].name):''}`;
+  [['st',PST,fSt],['who',PWHO,fWho],['cost',PCOST,fCost]].forEach(([k,vals,test])=>{
+    const base=PI.filter(x=>pmatch(x,k));
+    vals.forEach(v=>{const b=$(`.chip[data-g="${k}"][data-v="${v}"]`);b.setAttribute('aria-pressed',pf[k]===v);b.querySelector('em').textContent=base.filter(x=>test(x,v)).length});
+  });
+  $$('.pcart').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ph===pf.ph));
+}
+function presetAll(){pf.ph=0;pf.who='All';pf.cost='All';pf.st='All';$('#pq').value='';prender()}
+function showIdea(s){
+  const x=PI.find(x=>x.slug===s);if(!x)return;
+  presetAll();go('next',false);
+  const el=document.getElementById('i-'+s);if(!el)return;
+  jump(el,'center');
+  el.classList.add('flashme');setTimeout(()=>el.classList.remove('flashme'),1800);
+}
+$('#pcarts').addEventListener('click',e=>{const b=e.target.closest('.pcart');if(!b)return;pf.ph=pf.ph===+b.dataset.ph?0:+b.dataset.ph;prender();setHash(planHash())});
+$('#pq').addEventListener('input',prender);
+$('#preset').addEventListener('click',()=>{presetAll();setHash('next')});
+$('#plist').addEventListener('click',e=>{const l=e.target.closest('[data-link]');if(l)copyLink('idea-'+l.dataset.link);if(e.target.closest('[data-preset]')){presetAll();setHash('next')}});
+$('#plink').addEventListener('click',()=>copyLink(planHash()));
+prender();
+countUp($('#s-ship'),nShip);
+countUp($('#bigpct'),pct,n=>Math.round(n)+'%');
+
+/* changelog */
+const CL=[{"d":"Dec 9, 2026","tm":"night","v":"Brain v9 and v9.1","t":"Watch","c":"#9a6a00","b":[["<b>TV apps from the phone</b>: the Watch card opens Netflix, Tubi, Pluto TV, YouTube or any other app installed on the TV.",["watch-row"]],["<b>The controller works as the TV remote</b> while an app is showing, with a guard screen on the rig so presses never reach Big Box.",["controller-as-tv-remote"]],["<b>Watch TV tile</b> ready for Big Box, and a <b>Watch section</b> on page 7 of the booklet.",["watch-row"]],["<b>Type on the TV</b> (v9.1): type on the phone and the letters appear in the TV's search box. Enter submits and X clears.",["type-on-the-tv-from-the-phone"]],["<b>Next ideas</b> added: movie night button, sleep timer, picture modes that follow what's on, kid-safe Watch, a free-channel guide and continue watching.",["movie-night-button","sleep-timer-for-tv-apps","picture-modes-follow-what-s-on","kid-safe-watch","what-s-on","continue-watching"]]]},{"d":"Dec 9, 2026","tm":"afternoon","v":"Brain v8","t":"The TV is paired","c":"#c8231b","b":[["<b>TV pairing that explains itself</b>: the rig finds the TV after its address changes, wakes it, and the phone shows each step plus a plain-English fix if one fails. A typed-address box is the backup.",["tv-joins-the-team"]],["<b>Works around LG's 2026 block</b>: new LG firmware rejects the pairing ID most remote apps use (\"blacklisted certificate\"). The rig retries the accepted way and remembers it.",[]],["<b>Wake-up</b> now remembers both the Wi-Fi and the cable address of the TV and sends the wake signal directly as well as to everyone.",["pick-up-a-controller-tv-turns-on"]],["<b>Rig doctor tile</b> added to Big Box under RetroRig, with its own box art.",["rig-doctor-screen"]],["<b>Replay recorder</b> follows the main screen, so clips keep working after the move to the TV.",["instant-replay-button"]],["<b>Started</b>: a Watch row for TV apps, and the controller as the TV remote.",["watch-row","controller-as-tv-remote"]]]},{"d":"Dec 9, 2026","tm":"small hours","v":"Brain v7","t":"The polish pass","c":"#8a2f6b","b":[["<b>Idle CPU use down from about 15% to under 1%</b>, plus fixes for a crash path, error boxes on the TV, and settings files a power cut could damage.",["the-retrorig-brain"]],["<b>Locked down</b>: other websites on a family phone can no longer send commands to the rig.",[]],["<b>One design system</b>: the phone app, game guide, Wrapped, high scores, Moments, Replays and the zine all redesigned to match, in light and dark.",["queue-from-your-phone","retrorig-wrapped"]],["<b>Instruction booklet v2</b>: 14 pages, an animated cover, combos that light up on a controller drawing, and a clean printout.",[]],["<b>This page redesigned</b>: cartridge cards, progress rings, a recently shipped strip and shareable links.",[]],["<b>Select+X</b> no longer flips the bezel in RetroArch; it only opens the pause menu.",["one-pause-menu-for-every-emulator"]]]},{"d":"Dec 9, 2026","tm":"overnight","v":"Brain v2 to v6","t":"The big build","c":"#1d6b5a","b":[["<b>Settings that remember</b>, the <b>OLED burn-in guard</b> and <b>night screen rest</b>, all changeable from the phone.",["settings-that-remember","oled-burn-in-guard","living-room-night-light"]],["<b>LG TV module</b>: power, inputs, volume, messages and game mode, built and waiting for pairing.",["tv-joins-the-team","back-to-games-button","volume-on-every-phone","game-mode-by-itself","messages-through-the-tv"]],["<b>Pause menu</b> on Select+X for every emulator, <b>instant replay</b> on Select+Down, and the <b>phone game guide</b>.",["one-pause-menu-for-every-emulator","instant-replay-button","phone-strategy-guide"]],["<b>High-score wall</b>, <b>Moments wall</b>, <b>RetroRig Wrapped</b> and the <b>monthly zine</b>.",["arcade-high-score-wall","moments-wall","retrorig-wrapped","monthly-retrorig-zine"]],["<b>Rig doctor</b> (14 checks), <b>emulator snapshots</b> with one-command undo, and 185 new box-art images.",["rig-doctor-screen","safe-emulator-updates","missing-art-patrol"]],["<b>Kodi add-on</b> with picks, continue playing and search, and a <b>game health check</b>: all 9,712 console games present and readable.",["kodi-add-on-pack","continue-row","game-health-check"]]]},{"d":"Dec 8, 2026","tm":"","v":"Brain v1","t":"The brain arrives","c":"#c8231b","b":[["<b>The RetroRig brain</b>: a small service on the rig that knows the pads, what is playing and the queue.",["the-retrorig-brain"]],["<b>Phone remote</b> with a QR tile in Big Box: queue games, Tonight's three picks, Mystery cartridge and Hot potato.",["queue-from-your-phone","tonight-s-three-picks","mystery-cartridge","hot-potato"]],["<b>Kodi</b> installed as the movie and music room; <b>Select+Y</b> swaps rooms.",["kodi-as-the-movie-and-music-room","swap-rooms-with-one-button"]],["<b>LaunchBox plugin</b>: game start and stop events, coin events and Add to Up next.",["big-box-plugin-pack"]],["<b>Here comes a new challenger</b>, <b>Blow on the cartridge</b>, and the hourly <b>save-game time machine</b>.",["here-comes-a-new-challenger","blow-on-the-cartridge","save-game-time-machine"]],["<b>Quiet Windows</b>: no notification banners over games, big feature updates held back, and 52 broken arcade games hidden.",["no-pop-ups-over-games","tame-windows-update"]]]},{"d":"Dec 7, 2026","tm":"","v":"","t":"One pad layout everywhere","c":"#0f6e86","b":[["<b>Same buttons on every system</b>: Back+Start quits, Back+Y opens the menu, Back+RB and Back+LB save and load, in RetroArch, MAME and Dolphin.",[]],["<b>MAME controls fixed</b>: the D-pad, Start and coin now work on Xbox-style pads.",[]],["<b>Four-player adapters</b> set per game: SNES Multitap, Genesis Team Player and 4-Way Play, PS1 Multitap.",[]],["<b>Run-ahead</b> for snappier 8- and 16-bit games, more bezels, attract mode and party playlists.",[]],["<b>Controllers</b> on fresh firmware, passing sleep, restart and power-cut tests, with a pad logger watching for drops.",[]]]},{"d":"Dec 6, 2026","tm":"","v":"","t":"Day one: make it run","c":"#2e5e8c","b":[["<b>Controller mystery solved</b>: an old air-mouse receiver was posing as a game controller and taking the first ports.",[]],["<b>LaunchBox 14.1</b>, updated emulators, and the real MAME 0.209 arcade set in place of 11,572 placeholder files.",[]],["<b>CRT shaders and bezels</b> on the classic consoles, with Select+R3 to toggle the shader.",[]],["<b>Four new systems</b> imported (MSX, MSX2, 32X, Neo Geo Pocket Color) and 379 GameCube games converted to RVZ, all verified.",[]],["<b>Drivers, Windows updates and weekly backups</b>, plus 452 GB of clutter cleared.",[]]]},{"d":"Dec 5, 2026","tm":"","v":"","t":"Setup kit","c":"#2a8a3e","b":[["<b>Setup kit</b> built on the main PC, a full inventory of the rig written, and a first backup of LaunchBox taken.",[]]]}];
+(function(){
+  const title=sl=>{const x=PI.find(x=>x.slug===sl);return x?x.t:''};
+  $('#clog').innerHTML=CL.map((e,i)=>`<li class="cle rv${i===0?' latest':''}" style="--c:${e.c};--i:${i}"><div class="card"><div class="clh"><span class="cld">${pesc(e.d)}${e.tm?' · '+pesc(e.tm):''}</span>${e.v?`<span class="tag">${pesc(e.v)}</span>`:''}</div><h3>${pesc(e.t)}</h3><ul>${e.b.map(([h,ls])=>{const links=ls.filter(title).map(l=>`<a class="il" href="#idea-${l}">${pesc(title(l))}</a>`).join('');return `<li>${h}${links?`<span class="ils">${links}</span>`:''}</li>`}).join('')}</ul></div></li>`).join('');
+  $('#clcount').textContent=CL.length+' sessions · '+CL.reduce((a,e)=>a+e.b.length,0)+' changes';
+})();
+/* boot */
+{const w=$('#tv').parentElement.parentElement;w.classList.add('boot');setTimeout(()=>w.classList.remove('boot'),1300)}
+route();watch();
+requestAnimationFrame(moveInd);
+$('#list').innerHTML=Array.from({length:12},()=>'<div class="skel"></div>').join('');
+fetch('games.json').then(async r=>{
+  if(!r.ok)throw new Error(r.status);
+  const total=+r.headers.get('Content-Length')||0;
+  const rd=r.body.getReader();let got=0,parts=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#nowm').textContent=`Loaded ${(got/1048576).toFixed(1)} MB${total?' of '+(total/1048576).toFixed(1)+' MB':''}`}
+  const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+  G=JSON.parse(txt).filter(g=>g&&g.t).map(g=>{const o={...g,r:+g.r||0,pc:+g.pc||0,f:+g.f||0};o._pl=players(o);o._co=coop(o);o._tu=turns(o);o._tg=together(o);o._k=norm(o.t);o._n=norm(o.t+' '+(o.s||'')+' '+(o.d||''));return o});
+  build();
+}).catch(()=>{$('#nowt').textContent='No signal';$('#nowm').textContent='The game list did not load. Reload the page to try again.';$('#list').innerHTML=emptyState('The shelf did not load','The game list could not be read. Reload the page to try again.');$('#count').textContent=''});
+}
+</script>
+<a href="../" style="position:fixed;right:14px;bottom:14px;z-index:50;background:#c8231b;color:#fff;font:700 14px system-ui,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&larr; RetroRig home</a>
+</body>
+</html>

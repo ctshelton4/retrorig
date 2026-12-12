@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RetroRig Instruction Booklet</title>
+<meta name="claude:search" content="The instruction booklet for a living-room retro gaming PC, styled like a classic cartridge game manual with a red cover, a CRT title screen and numbered pages. It covers quick start, a controller diagram with every button combo, the pause menu, rooms, the phone remote, game night, TV control, replays, screen rest, settings, pages, troubleshooting and privacy, and ends with a printable QR sticker sheet and controls card.">
+<style>
+/* VOICE everyday and playful: a family reads it on the couch or tapes the last page to the TV stand
+   IDEA a late-80s cartridge instruction booklet: red cover with a glowing CRT title screen, page tabs, numbered pages, a big controller diagram
+   PICTURE the controller drawn large; its buttons light up as you point at each combo
+   COLOUR cartridge red #c8231b leads on warm paper #f6f0e4, ink #1b1b1f, label blue #2e5e8c and coin orange #e07b17 as accents
+   TYPE condensed system display face (Bahnschrift / Avenir Next Condensed / Roboto Condensed) for titles and buttons, system sans for text
+   LAYOUT cover: CRT title screen left, QR right; each page: tab header, then text beside its picture; phone stacks title, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e4,#141417);--ink:light-dark(#1b1b1f,#f1ede4);--mute:light-dark(#5a5650,#aaa59b);--line:light-dark(#dcd2c0,#34333a);--panel:light-dark(#fffcf5,#1d1d22);--alt:light-dark(#ece3d1,#19191d);--red:#c8231b;--redk:light-dark(#a51b14,#ff6a5f);--blue:light-dark(#2e5e8c,#86b6e6);--org:#e07b17;--grn:#2f8a3e;--disp:"Bahnschrift","DIN Alternate","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--text:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.58 var(--text);overflow-x:clip}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:700}
+h2,h3{line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:21px;margin-bottom:4px}
+p{margin:8px 0 0;max-width:66ch}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--alt)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* page header: tab + title + lede */
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end;margin-bottom:22px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+.ph .no{grid-row:span 2;align-self:stretch;display:grid;place-items:center;min-width:64px;background:var(--red);color:#fff;border-radius:8px 8px 0 0;font:700 13px/1 var(--disp);padding:10px 8px 8px;text-align:center}
+.ph .no b{display:block;font-size:34px;line-height:.9;margin-top:4px}
+.ph p{margin:0;color:var(--mute);font-size:17px}
+/* nav tabs */
+nav{position:sticky;top:0;z-index:20;background:#1b1b1f;padding:0 max(5vw,16px);box-shadow:0 2px 0 var(--red)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-top:6px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#f1ede4;text-decoration:none;font:700 14.5px var(--disp);padding:9px 10px 10px;border-radius:7px 7px 0 0;white-space:nowrap;transition:background .2s,color .2s}
+nav a span{opacity:.55;margin-right:5px;font-size:12px}
+nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--red) 35%,transparent);outline:none}
+nav a.on{background:var(--red);color:#fff}
+nav a.on span{opacity:.85}
+/* cover */
+.cover{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(56px,6vw,84px)}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(#1b1b1f 0 8px,transparent 8px 11px,#e07b17 11px 19px,transparent 19px 22px,#f2c230 22px 30px)}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.ed{display:flex;justify-content:space-between;gap:12px;font:700 14px var(--disp);margin-bottom:16px;opacity:.92}
+.tvset{background:#26262b;border-radius:22px;padding:clamp(12px,2vw,20px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),0 10px 0 rgba(0,0,0,.18)}
+.crt{position:relative;aspect-ratio:16/10;border-radius:18px/24px;background:radial-gradient(120% 100% at 50% 45%,#14261d 0,#08110c 70%,#040806 100%);overflow:hidden;display:grid;place-items:center;padding:6% 7%}
+.crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);pointer-events:none;z-index:2}
+.crt::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 60px rgba(0,0,0,.75);pointer-events:none;z-index:3}
+.crt .scr{position:relative;width:100%;text-align:center;color:#f6f0e4;z-index:1}
+.crt h1{margin:0;font-size:clamp(40px,7vw,76px);line-height:.95;letter-spacing:.04em;color:#ff5b4f;text-shadow:0 0 18px rgba(255,80,70,.45)}
+.crt #logo{display:block;width:100%;height:auto;max-height:42%}
+.crt .t2{font:700 clamp(15px,2.3vw,24px) var(--disp);letter-spacing:.18em;margin-top:clamp(8px,1.6vw,16px);color:#f6f0e4}
+.crt .t3{font:600 clamp(12px,1.5vw,15px) var(--disp);letter-spacing:.12em;margin-top:clamp(10px,2vw,22px);color:#f2c230}
+.crt .flash{position:absolute;inset:0;background:#eaf6ee;opacity:0;z-index:4;pointer-events:none}
+.cover .lede{font-size:19px;color:#fff;max-width:36ch;margin-top:18px}
+.qrbox{background:#f6f0e4;color:#1b1b1f;border-radius:16px;padding:clamp(14px,2.2vw,22px);box-shadow:inset -10px 0 0 rgba(0,0,0,.07),0 10px 0 rgba(0,0,0,.16);max-width:380px;justify-self:end;width:100%}
+.qrbox .qr{background:#f6f0e4;padding:6%;border:3px solid #1b1b1f;border-radius:10px}
+.qrbox svg,.stk svg{display:block;width:100%;height:auto;color:#1b1b1f}
+.qrbox .cap{font:700 26px var(--disp);text-align:center;margin-top:12px}
+.qrbox .url{text-align:center;font-size:15px;color:#5a5650;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{min-height:46px;padding:10px 18px;border-radius:9px;border:2px solid #fff;background:transparent;color:#fff;font:700 16px var(--disp);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:#fff;color:var(--red)}
+.btn:focus-visible{outline:3px solid #1b1b1f;outline-offset:2px}
+.note{font-size:14.5px;color:var(--mute);margin-top:10px}
+/* key chips */
+kbd{display:inline-flex;align-items:center;justify-content:center;font:700 13.5px/1 var(--disp);padding:4px 8px;min-width:26px;min-height:24px;border-radius:6px;border:1px solid var(--line);border-bottom-width:3px;background:var(--panel);color:var(--ink);white-space:nowrap;vertical-align:middle}
+kbd.sel{background:var(--red);color:#fff;border-color:#8a1610;border-radius:12px}
+kbd.st{background:#55555f;color:#fff;border-color:#2c2c33;border-radius:12px}
+kbd.f{border-radius:50%;padding:0;width:26px;color:#fff;border-color:rgba(0,0,0,.35)}
+kbd.fa{background:#2f8a3e}kbd.fb{background:#c8342b}kbd.fx{background:#2e74c0}kbd.fy{background:#d8ae16;color:#1b1b1f}
+kbd.sh{background:#34343b;color:#fff;border-color:#1b1b1f}
+.plus{color:var(--mute);font-weight:700;margin:0 3px}
+.hold{font:700 11.5px var(--disp);color:var(--org);margin-left:6px;white-space:nowrap}
+/* quick start */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;position:relative}
+.step .ic{height:96px;display:grid;place-items:center;background:var(--alt);border-radius:10px;margin-bottom:14px}
+.step .ic svg{height:78px;width:auto}
+.step .n{position:absolute;top:-14px;left:16px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 19px var(--disp)}
+/* controller page */
+.ctl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;position:sticky;top:76px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:14px;color:var(--mute);text-align:center;margin-top:4px}
+#pad text{font:700 13px var(--disp);fill:#d7d1c6}
+#pad .b{cursor:default}
+#pad .ring{fill:none;stroke:#ffd23f;stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center}
+#pad .b.on .ring{opacity:1}
+#pad .b.on .cap2{fill:#ffd23f}
+.combos{display:grid;gap:8px}
+.cb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 14px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;outline:none}
+.cb:hover,.cb:focus-visible,.cb.on{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.cb .k{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.cb b{font:700 17px var(--disp)}
+.cb .d{font-size:15px;color:var(--mute);line-height:1.45}
+.cb .w{font:700 12px var(--disp);color:var(--blue);margin-top:3px}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13.5px var(--disp);color:var(--mute)}
+.mx td:not(:first-child),.mx th:not(:first-child){text-align:center;width:11%}
+.mx td:first-child{font-weight:600}
+.mx td:first-child small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+i.y,i.n{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}
+i.y{background:var(--grn);box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--grn) 40%,#fff)}
+i.n{border:2px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card p{font-size:15.5px}
+.room{border-top:10px solid var(--c,var(--red))}
+.room .tag{font:700 13px var(--disp);color:var(--c)}
+.menu{background:#1b1b1f;color:#f6f0e4;border-radius:14px;padding:18px 18px 14px;font-family:var(--disp)}
+.menu .hd{font-size:22px;font-weight:700}
+.menu .sub{font-size:13px;opacity:.7;margin-bottom:10px}
+.menu ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.menu li{background:#2b2b31;border-radius:8px;padding:9px 12px;font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.menu li.sel{background:#f6f0e4;color:#1b1b1f;box-shadow:inset 6px 0 0 var(--red)}
+.menu .ft{font-size:13px;opacity:.75;margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.menu .ft kbd{min-height:20px}
+/* phone tour */
+.tour{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.phone{position:sticky;top:80px;background:#1b1b1f;border-radius:38px;padding:14px 12px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.phone .sc{background:#f6f0e4;color:#1b1b1f;border-radius:26px;padding:14px 10px 12px;display:grid;gap:6px}
+.phone .bar{height:20px;display:flex;justify-content:center}.phone .bar i{width:72px;height:18px;border-radius:9px;background:#1b1b1f}
+.phone .ttl{font:700 22px var(--disp);color:#c8231b;padding:0 4px}
+.pc{background:#fffcf5;border:1px solid #dcd2c0;border-radius:10px;padding:7px 9px;font:700 13.5px var(--disp);display:flex;align-items:center;gap:8px;transition:background .2s,border-color .2s}
+.pc i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#1b1b1f;color:#fff;display:grid;place-items:center;font-size:11.5px;flex:none}
+.pc.on{background:#fde8e5;border-color:#c8231b}
+.pc .mini{margin-left:auto;display:flex;gap:3px}.pc .mini u{display:block;width:18px;height:8px;border-radius:3px;background:#d9cfbd}
+.tl{display:grid;gap:10px}
+.ti{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 4px 12px 0;border-bottom:1px solid var(--line)}
+.ti .nm{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 15px var(--disp)}
+.ti h3{font-size:19px}
+.ti p{margin-top:3px;font-size:15.5px}
+/* toasts */
+.toasts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.toast{font:700 15px var(--disp);color:#fff;background:var(--c,#2f8a3e);border-radius:8px;padding:8px 14px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+/* tv */
+.remote{background:#26262b;color:#f6f0e4;border-radius:16px;padding:18px;display:grid;gap:10px;font-family:var(--disp)}
+.remote .row{display:flex;gap:8px;flex-wrap:wrap}
+.remote .row span{flex:1;min-width:6em;text-align:center;background:#3a3a42;border-radius:9px;padding:10px 6px;font-weight:700;font-size:15px}
+.remote .row span.r{background:#c8231b}
+.remote .vol{height:10px;border-radius:5px;background:linear-gradient(90deg,#c8231b 0 38%,#55555f 38%)}
+.remote .lb{font-size:13px;opacity:.7}
+/* screen rest */
+.clock{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin-top:14px}
+.clock i{height:44px;border-radius:3px;background:var(--org);opacity:.9}
+.clock i.n{background:#2b3f66;opacity:1}
+.clock+.ax{display:flex;justify-content:space-between;font:700 12.5px var(--disp);color:var(--mute);margin-top:5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--org);margin-right:6px;vertical-align:-1px}
+.legend span.n::before{background:#2b3f66}
+/* settings */
+.stack td{vertical-align:baseline}.stack td:first-child{font-weight:600}
+.stack td.df{white-space:nowrap;font:700 14px var(--disp);color:var(--blue)}
+.grp td{background:var(--alt);font:700 14px var(--disp);color:var(--red);padding-block:6px}
+/* pages directory */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:14px}
+.pgc{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:transform .2s,border-color .2s}
+.pgc:hover,.pgc:focus-visible{transform:translateY(-3px);border-color:var(--red);outline:none}
+.pgc code{font:700 18px var(--disp);color:var(--red)}
+.pgc h3{margin-top:6px;font-size:19px}
+.pgc p{font-size:15px;color:var(--mute);margin-top:4px}
+/* troubleshooting */
+.fix{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 22px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fix b{font:700 18px var(--disp)}
+.fix ol{margin:0;padding-left:20px}
+.fix li{margin-bottom:3px}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.6vw,28px);margin-bottom:26px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:6px 18px;margin:0;padding:0;list-style:none;font-size:15px}
+.chk li{display:flex;gap:8px;align-items:baseline}
+.chk li::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--grn);transform:translateY(-1px)}
+.st3{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.st3 span{font:700 13px var(--disp);border-radius:6px;padding:4px 10px;color:#fff}
+/* privacy */
+.priv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:14px}
+.priv .card{border-left:6px solid var(--blue)}
+/* stickers */
+.sheet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+.stickers{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.stk{background:#fff;color:#1b1b1f;border:1.5px dashed #9b9488;border-radius:12px;padding:9px;text-align:center}
+.stk .t{font:700 12px var(--disp);margin-top:5px;white-space:nowrap}
+.s2{width:2in}.s15{width:1.5in}.s1{width:1.1in}.s1 .t{font-size:9.5px}
+.ccard{background:#fff;color:#1b1b1f;border:1.5px dashed #9b9488;border-radius:12px;padding:14px 16px;width:100%;max-width:5in}
+.ccard .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #c8231b;padding-bottom:4px;margin-bottom:4px}
+.ccard h3{color:#c8231b;font-size:21px;margin:0}
+.ccard .hd span{font:700 11px var(--disp);color:#5a5650}
+.ccard table{font-size:13px}
+.ccard td{padding:4px 3px;border-color:#e8e0d1;color:#1b1b1f}
+.ccard kbd{font-size:11px;min-height:19px;min-width:21px;padding:2px 5px;background:#f6f0e4;border-color:#d9d1c3;color:#1b1b1f}
+.ccard kbd.sel{background:#c8231b;color:#fff;border-color:#8a1610}
+.ccard kbd.f{width:21px;padding:0;color:#fff}.ccard kbd.fy{color:#1b1b1f}
+.ccard kbd.fa{background:#2f8a3e}.ccard kbd.fb{background:#c8342b}.ccard kbd.fx{background:#2e74c0}.ccard kbd.fy{background:#d8ae16}
+.ccard kbd.sh,.ccard kbd.st{background:#34343b;color:#fff}
+.catrow{display:flex;gap:16px;align-items:center;margin-top:16px}
+.catrow .stk{width:1.3in;flex:none}
+footer{font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:14px}
+/* motion */
+@media(prefers-reduced-motion:no-preference){
+ .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+ .js .rv.in{opacity:1;transform:none}
+ #pad .b.on .ring{animation:pulse 1s ease-in-out infinite}
+ #pad .b.on .face{animation:press 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ .selglow{animation:glow 2.6s ease-in-out infinite}
+ .js .crt .scr{animation:on 1.15s cubic-bezier(.2,.8,.2,1) both}
+ .js .crt .flash{animation:flash 1.3s ease-out both}
+ .js .crt .t3{animation:blink 1.2s linear 1.4s infinite}
+ .pc.on{animation:nudge .5s ease}
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.22);opacity:.35}}
+@keyframes press{50%{transform:scale(.9)}}
+@keyframes glow{50%{opacity:.3}}
+@keyframes on{0%{transform:scale(.02,.006);opacity:0}25%{transform:scale(1,.006);opacity:1}55%{transform:scale(1,1.06)}75%{transform:scale(1,.98)}100%{transform:none}}
+@keyframes flash{0%,20%{opacity:0}35%{opacity:.85}100%{opacity:0}}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+@keyframes nudge{40%{transform:translateX(5px)}}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr)}.phone{position:relative;top:0;max-width:300px;justify-self:center;width:100%}}
+@media(max-width:820px){.cover .wrap,.ctl,.two,.sheet,.doc{grid-template-columns:minmax(0,1fr)}.qrbox{justify-self:start;max-width:340px}.fig{position:relative;top:0}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ body{font-size:16px}
+ .ph{grid-template-columns:minmax(0,1fr)}.ph .no{grid-row:auto;justify-self:start;display:flex;gap:8px;align-items:baseline;border-radius:8px;padding:7px 12px}.ph .no b{font-size:20px;margin:0}
+ .fix{grid-template-columns:minmax(0,1fr)}
+ .cb{grid-template-columns:minmax(0,1fr)}
+ table{font-size:14px}th,td{padding:7px 5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 4px}.stack td.df::before{content:"Default: ";color:var(--mute);font-weight:400}
+ .stack tr.grp td{padding:6px 4px}
+ .mx{font-size:13px}.mx th{font-size:11.5px}
+ .crt .t3{letter-spacing:.06em}
+ .ed span:last-child{display:none}
+}
+@media print{
+ @page{size:letter;margin:.5in .5in .6in}
+ @page{@bottom-center{content:"RetroRig Instruction Booklet  \00B7  " counter(page);font:700 9pt "Bahnschrift",sans-serif;color:#777}}
+ :root{color-scheme:light;--bg:#fff;--ink:#1b1b1f;--mute:#555;--line:#cfc8bb;--panel:#fff;--alt:#f6f0e4;--blue:#2e5e8c;--redk:#a51b14}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ nav,.btns,.noprint{display:none!important}
+ body{font-size:11.5pt}
+ .band{padding:0 0 .3in}
+ .rv{opacity:1!important;transform:none!important}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .cover{border-radius:14px;padding:.5in .4in!important;min-height:9.6in;display:grid;align-content:center;break-after:page}
+ .cover .lede{font-size:14pt}
+ footer{display:none}
+ .sheet{grid-template-columns:minmax(0,1fr)!important;gap:.2in}
+ .lower{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.25in;align-items:start}
+ .lower .catrow{margin-top:0}
+ .cover::after{display:none}
+ .fig,.phone{position:relative;top:0}
+ .ph{break-after:avoid}
+ .pbreak{break-before:page}
+ .card,.fix,.cb,.step,.ti,.pgc,.doc,.menu,.remote,tr,.stk,.ccard,.fig{break-inside:avoid}
+ .tour{grid-template-columns:2.6in minmax(0,1fr)}
+ .ctl{grid-template-columns:minmax(0,1fr)}
+ .fig{max-width:5in;margin:0 auto;width:100%}
+ .combos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+ .cb{grid-template-columns:minmax(0,1fr);padding:7px 10px}
+ .cb .d{font-size:10pt}
+ .cover .wrap{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .two,.sheet,.doc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ a{color:inherit;text-decoration:none}
+ .alt{background:none}
+ .mx{font-size:9pt}.mx th,.mx td{padding:5px 2px}.mx th{font-size:8pt}.mx td:first-child small{font-size:8pt}
+ i.y,i.n{width:13px;height:13px}
+ #pause .two{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+}
+</style></head><body>
+
+<nav aria-label="Booklet pages"><div class="wrap" id="tabs">
+<a href="#start"><span>1</span>Start</a><a href="#controls"><span>2</span>Controls</a><a href="#pause"><span>3</span>Pause</a><a href="#rooms"><span>4</span>Rooms</a><a href="#phone"><span>5</span>Phone</a><a href="#night"><span>6</span>Game night</a><a href="#tv"><span>7</span>TV</a><a href="#replays"><span>8</span>Replays</a><a href="#rest"><span>9</span>Screen rest</a><a href="#settings"><span>10</span>Settings</a><a href="#pages"><span>11</span>Pages</a><a href="#help"><span>12</span>Help</a><a href="#privacy"><span>13</span>Privacy</a><a href="#print"><span>14</span>Stickers</a>
+</div></nav>
+
+<header class="band cover" id="top"><div class="wrap">
+ <div>
+  <div class="ed"><span>Instruction booklet</span><span>Edition 12.2026</span></div>
+  <div class="tvset"><div class="crt"><div class="scr">
+   <h1 id="h1">RetroRig</h1>
+   <div class="t2">Every system. One couch.</div>
+   <div class="t3">Press any button to start</div>
+  </div><div class="flash"></div></div></div>
+  <p class="lede">Turn on a controller and pick a game. That's really it. This booklet covers the rest: the buttons, the pause menu, the phone remote, the TV tricks and what to do when something acts up.</p>
+  <div class="btns">
+   <button class="btn solid" id="printb" type="button">Print booklet and stickers</button>
+   <a class="btn" href="../remote/">Try the phone remote</a> <a class="btn" href="../">About the rig</a>
+  </div>
+  <p class="note noprint" style="color:#fff;opacity:.92" id="printnote">Tip: in the print dialog, turn on background graphics for the red details.</p>
+ </div>
+ <div class="qrbox">
+  <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="currentColor" d="M0 0.5h7M8 0.5h1M13 0.5h1M15 0.5h2M21 0.5h1M23 0.5h1M26 0.5h7M0 1.5h1M6 1.5h1M13 1.5h2M16 1.5h1M18 1.5h2M21 1.5h2M26 1.5h1M32 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M9 2.5h2M12 2.5h1M14 2.5h1M17 2.5h2M21 2.5h1M23 2.5h2M26 2.5h1M28 2.5h3M32 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h3M16 3.5h2M19 3.5h1M21 3.5h3M26 3.5h1M28 3.5h3M32 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h4M13 4.5h1M16 4.5h1M19 4.5h1M21 4.5h1M23 4.5h2M26 4.5h1M28 4.5h3M32 4.5h1M0 5.5h1M6 5.5h1M8 5.5h2M11 5.5h2M14 5.5h2M20 5.5h1M22 5.5h1M26 5.5h1M32 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h7M8 7.5h2M11 7.5h2M17 7.5h1M19 7.5h6M0 8.5h1M4 8.5h1M6 8.5h3M15 8.5h1M17 8.5h1M20 8.5h3M24 8.5h6M32 8.5h1M0 9.5h4M7 9.5h1M9 9.5h1M11 9.5h1M14 9.5h2M17 9.5h2M21 9.5h3M25 9.5h1M29 9.5h3M0 10.5h1M3 10.5h1M6 10.5h1M8 10.5h3M12 10.5h4M18 10.5h1M20 10.5h1M23 10.5h1M29 10.5h1M31 10.5h1M3 11.5h2M7 11.5h1M13 11.5h1M19 11.5h2M22 11.5h2M26 11.5h1M32 11.5h1M2 12.5h2M5 12.5h2M13 12.5h1M15 12.5h2M19 12.5h1M22 12.5h3M26 12.5h4M31 12.5h2M0 13.5h2M3 13.5h2M7 13.5h3M11 13.5h1M14 13.5h1M17 13.5h4M23 13.5h1M25 13.5h1M27 13.5h1M29 13.5h1M2 14.5h1M4 14.5h1M6 14.5h2M13 14.5h3M17 14.5h1M20 14.5h2M23 14.5h1M25 14.5h2M30 14.5h2M2 15.5h1M5 15.5h1M7 15.5h2M10 15.5h2M15 15.5h3M21 15.5h6M0 16.5h2M5 16.5h2M8 16.5h1M13 16.5h2M17 16.5h1M19 16.5h4M24 16.5h1M26 16.5h1M28 16.5h2M31 16.5h1M1 17.5h3M9 17.5h1M12 17.5h5M23 17.5h1M25 17.5h1M29 17.5h2M0 18.5h1M4 18.5h5M10 18.5h6M17 18.5h1M21 18.5h5M27 18.5h1M29 18.5h1M31 18.5h1M0 19.5h2M3 19.5h1M7 19.5h1M10 19.5h2M14 19.5h8M25 19.5h1M27 19.5h1M1 20.5h3M5 20.5h2M9 20.5h3M15 20.5h1M18 20.5h1M20 20.5h1M26 20.5h1M28 20.5h2M32 20.5h1M0 21.5h2M3 21.5h2M7 21.5h2M10 21.5h3M16 21.5h1M19 21.5h1M21 21.5h3M25 21.5h1M30 21.5h2M3 22.5h4M8 22.5h1M10 22.5h1M12 22.5h1M16 22.5h4M23 22.5h2M29 22.5h3M3 23.5h2M7 23.5h2M10 23.5h1M13 23.5h1M17 23.5h5M24 23.5h3M28 23.5h1M31 23.5h1M0 24.5h4M6 24.5h2M9 24.5h2M12 24.5h1M15 24.5h1M17 24.5h1M20 24.5h9M8 25.5h3M14 25.5h5M20 25.5h2M23 25.5h2M28 25.5h1M30 25.5h1M0 26.5h7M8 26.5h1M11 26.5h3M15 26.5h2M18 26.5h1M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M0 27.5h1M6 27.5h1M11 27.5h2M20 27.5h1M22 27.5h1M24 27.5h1M28 27.5h1M31 27.5h1M0 28.5h1M2 28.5h3M6 28.5h1M8 28.5h4M13 28.5h4M19 28.5h1M22 28.5h1M24 28.5h6M32 28.5h1M0 29.5h1M2 29.5h3M6 29.5h1M9 29.5h3M18 29.5h4M24 29.5h1M26 29.5h3M31 29.5h1M0 30.5h1M2 30.5h3M6 30.5h1M12 30.5h1M15 30.5h1M20 30.5h1M25 30.5h4M0 31.5h1M6 31.5h1M9 31.5h1M11 31.5h2M15 31.5h3M21 31.5h6M0 32.5h7M8 32.5h1M10 32.5h1M13 32.5h1M17 32.5h3M21 32.5h1M23 32.5h2M26 32.5h1M32 32.5h1"/></svg></div>
+  <div class="cap">Scan me</div>
+  <div class="url">At home this code is on the TV.<br>Here it opens the <b>demo remote</b></div>
+ </div>
+</div></header>
+
+<main>
+<section class="band" id="start"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>1</b></div><h2>Quick start</h2><p>Three steps from the couch to playing.</p></div>
+ <div class="steps">
+  <div class="step rv"><div class="n">1</div><div class="ic"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M30 18h60c16 0 24 14 26 32 2 16-4 26-14 26-9 0-13-12-20-16H38c-7 4-11 16-20 16-10 0-16-10-14-26 2-18 10-32 26-32z" fill="#34343b"/><rect x="24" y="36" width="20" height="6" rx="2" fill="#16161a"/><rect x="31" y="29" width="6" height="20" rx="2" fill="#16161a"/><circle cx="88" cy="32" r="5" fill="#d8ae16"/><circle cx="80" cy="40" r="5" fill="#2e74c0"/><circle cx="96" cy="40" r="5" fill="#c8342b"/><circle cx="88" cy="48" r="5" fill="#2f8a3e"/><circle class="selglow" cx="60" cy="26" r="8" fill="#ffd23f" opacity=".5"/><circle cx="60" cy="26" r="5" fill="#f6f0e4"/></svg></div><h3>Turn on a controller</h3><p>Press the round home button in the middle. The TV wakes up by itself and says <b>Player 1 ready</b>.</p></div>
+  <div class="step rv"><div class="n">2</div><div class="ic"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="10" width="104" height="60" rx="6" fill="#1b1b1f"/><g fill="#c8231b"><rect x="16" y="20" width="22" height="30" rx="3"/></g><rect x="43" y="20" width="22" height="30" rx="3" fill="#2e5e8c"/><rect x="70" y="20" width="22" height="30" rx="3" fill="#e07b17"/><rect x="97" y="20" width="10" height="30" rx="3" fill="#55555f"/><rect x="40" y="17" width="28" height="36" rx="4" fill="none" stroke="#ffd23f" stroke-width="3"/><rect x="16" y="57" width="60" height="5" rx="2.5" fill="#55555f"/></svg></div><h3>Pick a game</h3><p>Move through Big Box with the stick and press <kbd class="f fa">A</kbd> to play. Or pick one on the phone and tap Play.</p></div>
+  <div class="step rv"><div class="n">3</div><div class="ic"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="8" width="76" height="64" rx="8" fill="#1b1b1f"/><rect x="30" y="18" width="60" height="10" rx="3" fill="#f6f0e4"/><rect x="30" y="18" width="4" height="10" fill="#c8231b"/><rect x="30" y="32" width="60" height="9" rx="3" fill="#3a3a42"/><rect x="30" y="45" width="60" height="9" rx="3" fill="#3a3a42"/><rect x="30" y="58" width="60" height="9" rx="3" fill="#3a3a42"/></svg></div><h3>Hold Select + X</h3><p>In any game, hold <kbd class="sel">Select</kbd><span class="plus">+</span><kbd class="f fx">X</kbd> for about a second. The pause menu opens. Pick <b>Quit to Big Box</b> when you're done.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="controls"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>2</b></div><h2>Every combo starts with Select</h2><p>Hold Select, then press the second button.<span class="noprint"> Point at a combo to see it light up.</span></p></div>
+ <div class="ctl">
+  <div class="fig rv">
+   <svg id="pad" viewBox="0 0 520 330" role="img" aria-label="Controller diagram. Select is on the left of the center, Start on the right, X is the left face button.">
+    <defs><linearGradient id="bodyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a54"/><stop offset="1" stop-color="#232329"/></linearGradient><radialGradient id="stk" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4b4b55"/><stop offset="1" stop-color="#26262c"/></radialGradient></defs>
+    <ellipse cx="260" cy="318" rx="200" ry="9" fill="#000" opacity=".12"/>
+    <g class="b" data-b="lt"><rect class="ring" x="96" y="14" width="86" height="36" rx="12"/><rect class="face" x="100" y="18" width="78" height="30" rx="10" fill="#2c2c33"/><text class="cap2" x="139" y="38" text-anchor="middle">LT</text></g>
+    <g class="b" data-b="rt"><rect class="ring" x="338" y="14" width="86" height="36" rx="12"/><rect class="face" x="342" y="18" width="78" height="30" rx="10" fill="#2c2c33"/><text class="cap2" x="381" y="38" text-anchor="middle">RT</text></g>
+    <g class="b" data-b="lb"><rect class="ring" x="84" y="50" width="112" height="30" rx="14"/><rect class="face" x="88" y="54" width="104" height="22" rx="11" fill="#3b3b44"/><text class="cap2" x="140" y="70" text-anchor="middle">LB</text></g>
+    <g class="b" data-b="rb"><rect class="ring" x="324" y="50" width="112" height="30" rx="14"/><rect class="face" x="328" y="54" width="104" height="22" rx="11" fill="#3b3b44"/><text class="cap2" x="380" y="70" text-anchor="middle">RB</text></g>
+    <path d="M150 76C92 76 58 100 44 152C27 226 32 302 86 306C126 309 142 266 172 242L348 242C378 266 394 309 434 306C488 302 493 226 476 152C462 100 428 76 370 76Z" fill="url(#bodyg)"/>
+    <path d="M150 84C100 84 70 106 56 150" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="4" stroke-linecap="round"/>
+    <g class="b" data-b="ls"><circle class="ring" cx="138" cy="136" r="36"/><circle cx="138" cy="136" r="31" fill="#16161a"/><circle class="face" cx="138" cy="136" r="21" fill="url(#stk)"/><text class="cap2" x="138" y="184" text-anchor="middle">L3</text></g>
+    <g class="b" data-b="dpad"><g fill="#16161a"><rect x="187" y="162" width="22" height="64" rx="4"/><rect x="166" y="183" width="64" height="22" rx="4"/></g></g>
+    <g class="b" data-b="down"><rect class="ring" x="185" y="201" width="26" height="29" rx="5"/><rect class="face" x="190" y="206" width="16" height="17" rx="2" fill="#2a2a31"/></g>
+    <text x="198" y="154" text-anchor="middle">D-pad</text>
+    <g class="b" data-b="rs"><circle class="ring" cx="322" cy="194" r="34"/><circle cx="322" cy="194" r="29" fill="#16161a"/><circle class="face" cx="322" cy="194" r="19" fill="url(#stk)"/><text class="cap2" x="360" y="222">R3</text></g>
+    <g class="b" data-b="home"><circle cx="260" cy="104" r="14" fill="#16161a"/><circle cx="260" cy="104" r="9" fill="#f6f0e4" opacity=".9"/></g>
+    <g class="b" data-b="back"><rect class="selglow" x="216" y="128" width="40" height="22" rx="11" fill="#c8231b" opacity=".4"/><rect class="ring" x="216" y="128" width="40" height="22" rx="11"/><rect class="face" x="221" y="133" width="30" height="12" rx="6" fill="#c8231b"/><text x="236" y="166" text-anchor="middle" fill="#ff8b82" style="fill:#ff8b82">Select</text></g>
+    <g class="b" data-b="start"><rect class="ring" x="264" y="128" width="40" height="22" rx="11"/><rect class="face" x="269" y="133" width="30" height="12" rx="6" fill="#8a8a94"/><text class="cap2" x="284" y="166" text-anchor="middle">Start</text></g>
+    <g font-size="15">
+     <g class="b" data-b="y"><circle class="ring" cx="384" cy="102" r="21"/><circle class="face" cx="384" cy="102" r="16" fill="#d8ae16"/><text x="384" y="107" text-anchor="middle" style="fill:#1b1b1f">Y</text></g>
+     <g class="b" data-b="x"><circle class="ring" cx="354" cy="132" r="21"/><circle class="face" cx="354" cy="132" r="16" fill="#2e74c0"/><text x="354" y="137" text-anchor="middle" style="fill:#fff">X</text></g>
+     <g class="b" data-b="b"><circle class="ring" cx="414" cy="132" r="21"/><circle class="face" cx="414" cy="132" r="16" fill="#c8342b"/><text x="414" y="137" text-anchor="middle" style="fill:#fff">B</text></g>
+     <g class="b" data-b="a"><circle class="ring" cx="384" cy="162" r="21"/><circle class="face" cx="384" cy="162" r="16" fill="#2f8a3e"/><text x="384" y="167" text-anchor="middle" style="fill:#fff">A</text></g>
+    </g>
+   </svg>
+   <p class="cap" id="padcap">Select is the small red button left of center. On some controllers it is called Back or View.</p>
+  </div>
+  <div>
+   <div class="combos" id="combos"></div>
+   <p class="note">Where a combo says RetroArch, it works in most console games. Arcade games run in MAME and GameCube and Wii games in Dolphin. If a game ignores a combo, use the pause menu instead.</p>
+   <p class="note">8BitDo controllers: if one acts strange, turn it off, then hold <kbd class="f fx">X</kbd><span class="plus">+</span><kbd class="st">Start</kbd> to turn it on. That keeps it in the right mode for this rig.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="pause"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>3</b></div><h2>The pause menu</h2><p>One menu for every game, from Atari to GameCube.</p></div>
+ <div class="two">
+  <div class="rv">
+   <div class="menu" aria-label="Example of the pause menu on the TV">
+    <div class="hd">Super Mario World</div><div class="sub">RetroRig pause menu</div>
+    <ol><li class="sel">Resume</li><li>Save state</li><li>Load state</li><li>Reset game</li><li>Screenshot</li><li>Quit to Big Box</li></ol>
+    <div class="ft"><span>D-pad or stick: move</span><span><kbd class="f fa">A</kbd> choose</span><span><kbd class="f fb">B</kbd> resume</span></div>
+   </div>
+   <p>Hold <kbd class="sel">Select</kbd><span class="plus">+</span><kbd class="f fx">X</kbd> for about a second while a game is running. The game pauses and the menu covers the screen. The TV confirms what you picked: <b>Saved</b>, <b>Loaded</b>, <b>Game reset</b> or <b>Screenshot taken</b>.</p>
+   <p>The same buttons are on the phone, under <b>Now playing</b>, whenever a game is on.</p>
+  </div>
+  <div class="rv">
+   <h3>What each game system can do</h3>
+   <div class="scroll"><table class="mx"><thead><tr><th>Emulator</th><th>Pause</th><th>Save</th><th>Load</th><th>Reset</th><th>Shot</th><th>Quit</th></tr></thead><tbody id="mx"></tbody></table></div>
+   <p class="note">Save and Load use one quick slot per game: saving again replaces the last one. PlayStation games keep running behind the menu, because ePSXe has no pause key. GameCube and Wii games only get Resume and Quit; use <kbd class="sel">Select</kbd><span class="plus">+</span><kbd class="sh">RB</kbd> and <kbd class="sel">Select</kbd><span class="plus">+</span><kbd class="sh">LB</kbd> there instead.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="rooms"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>4</b></div><h2>Rooms</h2><p>Games, movies and more, all from the couch. Hold <kbd class="sel">Select</kbd><span class="plus">+</span><kbd class="f fy">Y</kbd> to hop between the first two.</p></div>
+ <div class="grid" id="roomgrid"></div>
+</div></section>
+
+<section class="band" id="phone"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>5</b></div><h2>The phone remote</h2><p>Scan the cover code with any phone on the home Wi-Fi. No app to install.</p></div>
+ <div class="tour">
+  <div class="phone rv" aria-hidden="true"><div class="sc"><div class="bar"><i></i></div><div class="ttl">RetroRig</div><div id="pcs" style="display:grid;gap:6px"></div></div></div>
+  <div class="tl" id="tour"></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="night"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>6</b></div><h2>Game night</h2><p>The rig keeps score, keeps time and keeps the party moving.</p></div>
+ <div class="grid" id="nightgrid"></div>
+ <div class="toasts rv" aria-label="Examples of TV messages"><span class="toast" style="--c:#c8231b">Player 1 ready</span><span class="toast" style="--c:#2e5e8c">Here comes a new challenger!  Player 2</span><span class="toast" style="--c:#6d5fa8">Up next: Bomberman</span><span class="toast" style="--c:#e07b17">NEW HIGH SCORE! Galaga: 48,200</span></div>
+</div></section>
+
+<section class="band" id="tv"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>7</b></div><h2>TV powers</h2><p>The rig can work the LG TV for you, after a one-time hello.</p></div>
+ <div class="two">
+  <div class="rv">
+   <h3>Pair once</h3>
+   <p>On the phone, open the <b>TV</b> card and tap <b>Pair TV</b>. The TV asks to allow RetroRig: press OK on the TV remote. You only do this once. Then, with the TV showing the rig, tap <b>This input is the rig</b> so it knows which HDMI is ours.</p>
+   <h3 style="margin-top:22px">Then it just happens</h3>
+   <div class="grid" style="margin-top:10px" id="tvauto"></div>
+  </div>
+  <div class="rv">
+   <div class="remote" aria-label="The TV card on the phone">
+    <div class="lb">TV card on the phone</div>
+    <div class="row"><span>Turn on</span><span>Turn off</span></div>
+    <div class="row"><span class="r">Back to games</span></div>
+    <div class="lb">Volume</div>
+    <div class="row" style="align-items:center"><span style="flex:0 0 44px;min-width:0">&minus;</span><div class="vol" style="flex:1"></div><span style="flex:0 0 44px;min-width:0">+</span><span style="flex:0 0 auto">Mute</span></div>
+    <div class="lb">Inputs</div>
+    <div class="row"><span>HDMI 1</span><span>HDMI 2</span><span>Live TV</span></div>
+   </div>
+   <p class="note"><b>Back to games</b> switches the TV to the rig from anything, like a streaming app. If <b>Turn on</b> doesn't work the first time, turn the TV on once with its own remote so the rig can learn it.</p>
+  </div>
+ </div>
+ <div class="two" id="watch" style="margin-top:34px">
+  <div class="rv">
+   <h3>Watch: Netflix, YouTube and free TV</h3>
+   <p>The <b>Watch</b> card on the phone's TV tab shows the TV's own apps, streaming ones first: Netflix, YouTube, Prime Video, Disney+, Max, and free ones like Tubi, Pluto TV and LG Channels. Tap one and it opens on the TV. In Big Box, the <b>Watch TV</b> tile under RetroRig opens the TV's home row instead.</p>
+   <p>While the TV shows one of its apps, <b>the controller is the TV remote</b>. No hunting for the clicker. The rig puts a "Watching on the TV" card on its own screen so Big Box ignores those presses.</p>
+   <p class="note">The phone card also has a full remote: arrows, OK, back, home, play/pause and volume. Turn controller-as-remote off in Settings (<b>Controller works TV apps</b>).</p>
+  </div>
+  <div class="rv">
+   <div class="scroll"><table class="stack"><thead><tr><th>Press</th><th>On the TV</th></tr></thead><tbody>
+    <tr><td>D-pad or left stick</td><td>Move</td></tr>
+    <tr><td><kbd class="f fa">A</kbd></td><td>OK</td></tr>
+    <tr><td><kbd class="f fb">B</kbd></td><td>Back</td></tr>
+    <tr><td><kbd class="f fy">Y</kbd></td><td>TV home (all apps)</td></tr>
+    <tr><td><kbd class="f fx">X</kbd></td><td>Play / pause</td></tr>
+    <tr><td>LB / RB</td><td>Rewind / fast-forward</td></tr>
+    <tr><td>LT / RT</td><td>Volume down / up</td></tr>
+    <tr><td>Right stick click</td><td>Mute</td></tr>
+    <tr><td><kbd class="sel">Select</kbd><span class="plus">+</span><kbd class="st">Start</kbd></td><td><b>Back to the games</b></td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="replays"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>8</b></div><h2>Replays and screenshots</h2><p>Did that really just happen? Keep it.</p></div>
+ <div class="grid">
+  <div class="card rv"><h3>Save the last 30 seconds</h3><p>Hold <kbd class="sel">Select</kbd><span class="plus">+</span><kbd>&#9660; Down</kbd> on the D-pad for a moment. The TV says <b>Replay saved</b>. Or tap <b>Save replay</b> on the Replays page.</p></div>
+  <div class="card rv"><h3>Watch and share clips</h3><p>The <b>Replays</b> page on the phone lists every clip. Play it, download it to the phone, or delete it. The rig keeps the newest 50.</p></div>
+  <div class="card rv"><h3>Take a screenshot</h3><p>Pause menu, then <b>Screenshot</b>. It also works from the phone under Now playing.</p></div>
+  <div class="card rv"><h3>Moments wall</h3><p>The <b>Moments</b> page shows the newest screenshots from every game. Tap one to see it big, then <b>Send to TV</b> to show the room.</p></div>
+ </div>
+ <p class="note rv">How it works: while a game is on, the rig keeps a rolling 30-second loop in memory. Nothing is saved to disk unless someone asks. See Privacy on page 13.</p>
+</div></section>
+
+<section class="band" id="rest"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>9</b></div><h2>Screen rest and night mode</h2><p>OLED screens love a break. The rig gives it one.</p></div>
+ <div class="two">
+  <div class="rv">
+   <p>When nobody touches anything in the Big Box or Kodi menus for <b>10 minutes</b>, the screen rests: it dims down. Late at night, from <b>11 pm to 6 am</b>, it rests after only <b>3 minutes</b>.</p>
+   <p><b>Any button wakes it.</b> So does a key or a mouse move.</p>
+   <p>It never rests during a game or while a movie plays in Kodi.</p>
+   <p>In Settings you can pick the style: <b>Dim</b> (the menu stays faintly visible), <b>Black</b>, or <b>TV screen off</b> (the panel turns off, needs the TV paired). You can also change the times, or set them to 0 to turn screen rest off.</p>
+  </div>
+  <div class="rv">
+   <h3>Minutes before the screen rests</h3>
+   <div class="clock" id="clock" aria-label="Screen rests after 10 minutes from 6 am to 11 pm and after 3 minutes from 11 pm to 6 am"></div>
+   <div class="ax"><span>Midnight</span><span>6 am</span><span>Noon</span><span>6 pm</span><span>11 pm</span></div>
+   <div class="legend"><span>Day: 10 min</span><span class="n">Night: 3 min</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="settings"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>10</b></div><h2>Settings</h2><p>Open the Settings card at the bottom of the phone remote. Changes save at once.</p></div>
+ <div class="scroll rv"><table class="stack"><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody id="setrows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="pages"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>11</b></div><h2>Pages on the phone</h2><p>Links sit at the bottom of the phone remote. Each one also works as its own address.</p></div>
+ <div class="pg" id="pagegrid"></div>
+</div></section>
+
+<section class="band alt" id="help"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>12</b></div><h2>If something's off</h2><p>Start with the rig doctor. It checks everything in about a minute.</p></div>
+ <div class="doc rv">
+  <div>
+   <h3>Run the rig doctor</h3>
+   <p>On the phone, tap <b>Run rig doctor</b> in the Rig health card. Or open the <b>Rig doctor</b> tile in the RetroRig section of Big Box. Each check comes back as one of three:</p>
+   <div class="st3"><span style="background:#2f8a3e">OK</span><span style="background:#2e5e8c">FIXED: it fixed it for you</span><span style="background:#e07b17">WARN: needs a look</span></div>
+   <p class="note">The phone shows only what needs a look. If it says <b>All good</b>, the rig itself is fine: check the TV, cables and controllers below.</p>
+  </div>
+  <div><h3>What it checks</h3><ul class="chk" id="chk"></ul></div>
+ </div>
+ <div id="fixes"></div>
+</div></section>
+
+<section class="band" id="privacy"><div class="wrap">
+ <div class="ph rv"><div class="no">Page<b>13</b></div><h2>Privacy, in plain words</h2><p>What the rig keeps, and where it stays.</p></div>
+ <div class="priv" id="priv"></div>
+</div></section>
+
+<section class="band alt pbreak" id="print"><div class="wrap">
+ <div class="ph"><div class="no">Page<b>14</b></div><h2>Stickers and controls card</h2><p class="noprint">Print on sticker paper, or plain paper and tape. Cut along the dashed lines.</p></div>
+ <p class="noprint" style="margin-bottom:16px">Big one by the TV. Small ones on the rig, a controller or the coffee table. The controls card lives next to the controllers.</p>
+ <div class="sheet">
+  <div class="stickers">
+   <div class="stk s2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="currentColor" d="M0 0.5h7M8 0.5h1M13 0.5h1M15 0.5h2M21 0.5h1M23 0.5h1M26 0.5h7M0 1.5h1M6 1.5h1M13 1.5h2M16 1.5h1M18 1.5h2M21 1.5h2M26 1.5h1M32 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M9 2.5h2M12 2.5h1M14 2.5h1M17 2.5h2M21 2.5h1M23 2.5h2M26 2.5h1M28 2.5h3M32 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h3M16 3.5h2M19 3.5h1M21 3.5h3M26 3.5h1M28 3.5h3M32 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h4M13 4.5h1M16 4.5h1M19 4.5h1M21 4.5h1M23 4.5h2M26 4.5h1M28 4.5h3M32 4.5h1M0 5.5h1M6 5.5h1M8 5.5h2M11 5.5h2M14 5.5h2M20 5.5h1M22 5.5h1M26 5.5h1M32 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h7M8 7.5h2M11 7.5h2M17 7.5h1M19 7.5h6M0 8.5h1M4 8.5h1M6 8.5h3M15 8.5h1M17 8.5h1M20 8.5h3M24 8.5h6M32 8.5h1M0 9.5h4M7 9.5h1M9 9.5h1M11 9.5h1M14 9.5h2M17 9.5h2M21 9.5h3M25 9.5h1M29 9.5h3M0 10.5h1M3 10.5h1M6 10.5h1M8 10.5h3M12 10.5h4M18 10.5h1M20 10.5h1M23 10.5h1M29 10.5h1M31 10.5h1M3 11.5h2M7 11.5h1M13 11.5h1M19 11.5h2M22 11.5h2M26 11.5h1M32 11.5h1M2 12.5h2M5 12.5h2M13 12.5h1M15 12.5h2M19 12.5h1M22 12.5h3M26 12.5h4M31 12.5h2M0 13.5h2M3 13.5h2M7 13.5h3M11 13.5h1M14 13.5h1M17 13.5h4M23 13.5h1M25 13.5h1M27 13.5h1M29 13.5h1M2 14.5h1M4 14.5h1M6 14.5h2M13 14.5h3M17 14.5h1M20 14.5h2M23 14.5h1M25 14.5h2M30 14.5h2M2 15.5h1M5 15.5h1M7 15.5h2M10 15.5h2M15 15.5h3M21 15.5h6M0 16.5h2M5 16.5h2M8 16.5h1M13 16.5h2M17 16.5h1M19 16.5h4M24 16.5h1M26 16.5h1M28 16.5h2M31 16.5h1M1 17.5h3M9 17.5h1M12 17.5h5M23 17.5h1M25 17.5h1M29 17.5h2M0 18.5h1M4 18.5h5M10 18.5h6M17 18.5h1M21 18.5h5M27 18.5h1M29 18.5h1M31 18.5h1M0 19.5h2M3 19.5h1M7 19.5h1M10 19.5h2M14 19.5h8M25 19.5h1M27 19.5h1M1 20.5h3M5 20.5h2M9 20.5h3M15 20.5h1M18 20.5h1M20 20.5h1M26 20.5h1M28 20.5h2M32 20.5h1M0 21.5h2M3 21.5h2M7 21.5h2M10 21.5h3M16 21.5h1M19 21.5h1M21 21.5h3M25 21.5h1M30 21.5h2M3 22.5h4M8 22.5h1M10 22.5h1M12 22.5h1M16 22.5h4M23 22.5h2M29 22.5h3M3 23.5h2M7 23.5h2M10 23.5h1M13 23.5h1M17 23.5h5M24 23.5h3M28 23.5h1M31 23.5h1M0 24.5h4M6 24.5h2M9 24.5h2M12 24.5h1M15 24.5h1M17 24.5h1M20 24.5h9M8 25.5h3M14 25.5h5M20 25.5h2M23 25.5h2M28 25.5h1M30 25.5h1M0 26.5h7M8 26.5h1M11 26.5h3M15 26.5h2M18 26.5h1M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M0 27.5h1M6 27.5h1M11 27.5h2M20 27.5h1M22 27.5h1M24 27.5h1M28 27.5h1M31 27.5h1M0 28.5h1M2 28.5h3M6 28.5h1M8 28.5h4M13 28.5h4M19 28.5h1M22 28.5h1M24 28.5h6M32 28.5h1M0 29.5h1M2 29.5h3M6 29.5h1M9 29.5h3M18 29.5h4M24 29.5h1M26 29.5h3M31 29.5h1M0 30.5h1M2 30.5h3M6 30.5h1M12 30.5h1M15 30.5h1M20 30.5h1M25 30.5h4M0 31.5h1M6 31.5h1M9 31.5h1M11 31.5h2M15 31.5h3M21 31.5h6M0 32.5h7M8 32.5h1M10 32.5h1M13 32.5h1M17 32.5h3M21 32.5h1M23 32.5h2M26 32.5h1M32 32.5h1"/></svg><div class="t">RetroRig remote: scan me</div></div>
+   <div class="stk s15"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="currentColor" d="M0 0.5h7M8 0.5h1M13 0.5h1M15 0.5h2M21 0.5h1M23 0.5h1M26 0.5h7M0 1.5h1M6 1.5h1M13 1.5h2M16 1.5h1M18 1.5h2M21 1.5h2M26 1.5h1M32 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M9 2.5h2M12 2.5h1M14 2.5h1M17 2.5h2M21 2.5h1M23 2.5h2M26 2.5h1M28 2.5h3M32 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h3M16 3.5h2M19 3.5h1M21 3.5h3M26 3.5h1M28 3.5h3M32 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h4M13 4.5h1M16 4.5h1M19 4.5h1M21 4.5h1M23 4.5h2M26 4.5h1M28 4.5h3M32 4.5h1M0 5.5h1M6 5.5h1M8 5.5h2M11 5.5h2M14 5.5h2M20 5.5h1M22 5.5h1M26 5.5h1M32 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h7M8 7.5h2M11 7.5h2M17 7.5h1M19 7.5h6M0 8.5h1M4 8.5h1M6 8.5h3M15 8.5h1M17 8.5h1M20 8.5h3M24 8.5h6M32 8.5h1M0 9.5h4M7 9.5h1M9 9.5h1M11 9.5h1M14 9.5h2M17 9.5h2M21 9.5h3M25 9.5h1M29 9.5h3M0 10.5h1M3 10.5h1M6 10.5h1M8 10.5h3M12 10.5h4M18 10.5h1M20 10.5h1M23 10.5h1M29 10.5h1M31 10.5h1M3 11.5h2M7 11.5h1M13 11.5h1M19 11.5h2M22 11.5h2M26 11.5h1M32 11.5h1M2 12.5h2M5 12.5h2M13 12.5h1M15 12.5h2M19 12.5h1M22 12.5h3M26 12.5h4M31 12.5h2M0 13.5h2M3 13.5h2M7 13.5h3M11 13.5h1M14 13.5h1M17 13.5h4M23 13.5h1M25 13.5h1M27 13.5h1M29 13.5h1M2 14.5h1M4 14.5h1M6 14.5h2M13 14.5h3M17 14.5h1M20 14.5h2M23 14.5h1M25 14.5h2M30 14.5h2M2 15.5h1M5 15.5h1M7 15.5h2M10 15.5h2M15 15.5h3M21 15.5h6M0 16.5h2M5 16.5h2M8 16.5h1M13 16.5h2M17 16.5h1M19 16.5h4M24 16.5h1M26 16.5h1M28 16.5h2M31 16.5h1M1 17.5h3M9 17.5h1M12 17.5h5M23 17.5h1M25 17.5h1M29 17.5h2M0 18.5h1M4 18.5h5M10 18.5h6M17 18.5h1M21 18.5h5M27 18.5h1M29 18.5h1M31 18.5h1M0 19.5h2M3 19.5h1M7 19.5h1M10 19.5h2M14 19.5h8M25 19.5h1M27 19.5h1M1 20.5h3M5 20.5h2M9 20.5h3M15 20.5h1M18 20.5h1M20 20.5h1M26 20.5h1M28 20.5h2M32 20.5h1M0 21.5h2M3 21.5h2M7 21.5h2M10 21.5h3M16 21.5h1M19 21.5h1M21 21.5h3M25 21.5h1M30 21.5h2M3 22.5h4M8 22.5h1M10 22.5h1M12 22.5h1M16 22.5h4M23 22.5h2M29 22.5h3M3 23.5h2M7 23.5h2M10 23.5h1M13 23.5h1M17 23.5h5M24 23.5h3M28 23.5h1M31 23.5h1M0 24.5h4M6 24.5h2M9 24.5h2M12 24.5h1M15 24.5h1M17 24.5h1M20 24.5h9M8 25.5h3M14 25.5h5M20 25.5h2M23 25.5h2M28 25.5h1M30 25.5h1M0 26.5h7M8 26.5h1M11 26.5h3M15 26.5h2M18 26.5h1M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M0 27.5h1M6 27.5h1M11 27.5h2M20 27.5h1M22 27.5h1M24 27.5h1M28 27.5h1M31 27.5h1M0 28.5h1M2 28.5h3M6 28.5h1M8 28.5h4M13 28.5h4M19 28.5h1M22 28.5h1M24 28.5h6M32 28.5h1M0 29.5h1M2 29.5h3M6 29.5h1M9 29.5h3M18 29.5h4M24 29.5h1M26 29.5h3M31 29.5h1M0 30.5h1M2 30.5h3M6 30.5h1M12 30.5h1M15 30.5h1M20 30.5h1M25 30.5h4M0 31.5h1M6 31.5h1M9 31.5h1M11 31.5h2M15 31.5h3M21 31.5h6M0 32.5h7M8 32.5h1M10 32.5h1M13 32.5h1M17 32.5h3M21 32.5h1M23 32.5h2M26 32.5h1M32 32.5h1"/></svg><div class="t">RetroRig remote</div></div>
+   <div class="stk s15"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="currentColor" d="M0 0.5h7M8 0.5h1M13 0.5h1M15 0.5h2M21 0.5h1M23 0.5h1M26 0.5h7M0 1.5h1M6 1.5h1M13 1.5h2M16 1.5h1M18 1.5h2M21 1.5h2M26 1.5h1M32 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M9 2.5h2M12 2.5h1M14 2.5h1M17 2.5h2M21 2.5h1M23 2.5h2M26 2.5h1M28 2.5h3M32 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h3M16 3.5h2M19 3.5h1M21 3.5h3M26 3.5h1M28 3.5h3M32 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h4M13 4.5h1M16 4.5h1M19 4.5h1M21 4.5h1M23 4.5h2M26 4.5h1M28 4.5h3M32 4.5h1M0 5.5h1M6 5.5h1M8 5.5h2M11 5.5h2M14 5.5h2M20 5.5h1M22 5.5h1M26 5.5h1M32 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h7M8 7.5h2M11 7.5h2M17 7.5h1M19 7.5h6M0 8.5h1M4 8.5h1M6 8.5h3M15 8.5h1M17 8.5h1M20 8.5h3M24 8.5h6M32 8.5h1M0 9.5h4M7 9.5h1M9 9.5h1M11 9.5h1M14 9.5h2M17 9.5h2M21 9.5h3M25 9.5h1M29 9.5h3M0 10.5h1M3 10.5h1M6 10.5h1M8 10.5h3M12 10.5h4M18 10.5h1M20 10.5h1M23 10.5h1M29 10.5h1M31 10.5h1M3 11.5h2M7 11.5h1M13 11.5h1M19 11.5h2M22 11.5h2M26 11.5h1M32 11.5h1M2 12.5h2M5 12.5h2M13 12.5h1M15 12.5h2M19 12.5h1M22 12.5h3M26 12.5h4M31 12.5h2M0 13.5h2M3 13.5h2M7 13.5h3M11 13.5h1M14 13.5h1M17 13.5h4M23 13.5h1M25 13.5h1M27 13.5h1M29 13.5h1M2 14.5h1M4 14.5h1M6 14.5h2M13 14.5h3M17 14.5h1M20 14.5h2M23 14.5h1M25 14.5h2M30 14.5h2M2 15.5h1M5 15.5h1M7 15.5h2M10 15.5h2M15 15.5h3M21 15.5h6M0 16.5h2M5 16.5h2M8 16.5h1M13 16.5h2M17 16.5h1M19 16.5h4M24 16.5h1M26 16.5h1M28 16.5h2M31 16.5h1M1 17.5h3M9 17.5h1M12 17.5h5M23 17.5h1M25 17.5h1M29 17.5h2M0 18.5h1M4 18.5h5M10 18.5h6M17 18.5h1M21 18.5h5M27 18.5h1M29 18.5h1M31 18.5h1M0 19.5h2M3 19.5h1M7 19.5h1M10 19.5h2M14 19.5h8M25 19.5h1M27 19.5h1M1 20.5h3M5 20.5h2M9 20.5h3M15 20.5h1M18 20.5h1M20 20.5h1M26 20.5h1M28 20.5h2M32 20.5h1M0 21.5h2M3 21.5h2M7 21.5h2M10 21.5h3M16 21.5h1M19 21.5h1M21 21.5h3M25 21.5h1M30 21.5h2M3 22.5h4M8 22.5h1M10 22.5h1M12 22.5h1M16 22.5h4M23 22.5h2M29 22.5h3M3 23.5h2M7 23.5h2M10 23.5h1M13 23.5h1M17 23.5h5M24 23.5h3M28 23.5h1M31 23.5h1M0 24.5h4M6 24.5h2M9 24.5h2M12 24.5h1M15 24.5h1M17 24.5h1M20 24.5h9M8 25.5h3M14 25.5h5M20 25.5h2M23 25.5h2M28 25.5h1M30 25.5h1M0 26.5h7M8 26.5h1M11 26.5h3M15 26.5h2M18 26.5h1M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M0 27.5h1M6 27.5h1M11 27.5h2M20 27.5h1M22 27.5h1M24 27.5h1M28 27.5h1M31 27.5h1M0 28.5h1M2 28.5h3M6 28.5h1M8 28.5h4M13 28.5h4M19 28.5h1M22 28.5h1M24 28.5h6M32 28.5h1M0 29.5h1M2 29.5h3M6 29.5h1M9 29.5h3M18 29.5h4M24 29.5h1M26 29.5h3M31 29.5h1M0 30.5h1M2 30.5h3M6 30.5h1M12 30.5h1M15 30.5h1M20 30.5h1M25 30.5h4M0 31.5h1M6 31.5h1M9 31.5h1M11 31.5h2M15 31.5h3M21 31.5h6M0 32.5h7M8 32.5h1M10 32.5h1M13 32.5h1M17 32.5h3M21 32.5h1M23 32.5h2M26 32.5h1M32 32.5h1"/></svg><div class="t">RetroRig remote</div></div>
+   <div class="stk s1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="currentColor" d="M0 0.5h7M8 0.5h1M13 0.5h1M15 0.5h2M21 0.5h1M23 0.5h1M26 0.5h7M0 1.5h1M6 1.5h1M13 1.5h2M16 1.5h1M18 1.5h2M21 1.5h2M26 1.5h1M32 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M9 2.5h2M12 2.5h1M14 2.5h1M17 2.5h2M21 2.5h1M23 2.5h2M26 2.5h1M28 2.5h3M32 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h3M16 3.5h2M19 3.5h1M21 3.5h3M26 3.5h1M28 3.5h3M32 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h4M13 4.5h1M16 4.5h1M19 4.5h1M21 4.5h1M23 4.5h2M26 4.5h1M28 4.5h3M32 4.5h1M0 5.5h1M6 5.5h1M8 5.5h2M11 5.5h2M14 5.5h2M20 5.5h1M22 5.5h1M26 5.5h1M32 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h7M8 7.5h2M11 7.5h2M17 7.5h1M19 7.5h6M0 8.5h1M4 8.5h1M6 8.5h3M15 8.5h1M17 8.5h1M20 8.5h3M24 8.5h6M32 8.5h1M0 9.5h4M7 9.5h1M9 9.5h1M11 9.5h1M14 9.5h2M17 9.5h2M21 9.5h3M25 9.5h1M29 9.5h3M0 10.5h1M3 10.5h1M6 10.5h1M8 10.5h3M12 10.5h4M18 10.5h1M20 10.5h1M23 10.5h1M29 10.5h1M31 10.5h1M3 11.5h2M7 11.5h1M13 11.5h1M19 11.5h2M22 11.5h2M26 11.5h1M32 11.5h1M2 12.5h2M5 12.5h2M13 12.5h1M15 12.5h2M19 12.5h1M22 12.5h3M26 12.5h4M31 12.5h2M0 13.5h2M3 13.5h2M7 13.5h3M11 13.5h1M14 13.5h1M17 13.5h4M23 13.5h1M25 13.5h1M27 13.5h1M29 13.5h1M2 14.5h1M4 14.5h1M6 14.5h2M13 14.5h3M17 14.5h1M20 14.5h2M23 14.5h1M25 14.5h2M30 14.5h2M2 15.5h1M5 15.5h1M7 15.5h2M10 15.5h2M15 15.5h3M21 15.5h6M0 16.5h2M5 16.5h2M8 16.5h1M13 16.5h2M17 16.5h1M19 16.5h4M24 16.5h1M26 16.5h1M28 16.5h2M31 16.5h1M1 17.5h3M9 17.5h1M12 17.5h5M23 17.5h1M25 17.5h1M29 17.5h2M0 18.5h1M4 18.5h5M10 18.5h6M17 18.5h1M21 18.5h5M27 18.5h1M29 18.5h1M31 18.5h1M0 19.5h2M3 19.5h1M7 19.5h1M10 19.5h2M14 19.5h8M25 19.5h1M27 19.5h1M1 20.5h3M5 20.5h2M9 20.5h3M15 20.5h1M18 20.5h1M20 20.5h1M26 20.5h1M28 20.5h2M32 20.5h1M0 21.5h2M3 21.5h2M7 21.5h2M10 21.5h3M16 21.5h1M19 21.5h1M21 21.5h3M25 21.5h1M30 21.5h2M3 22.5h4M8 22.5h1M10 22.5h1M12 22.5h1M16 22.5h4M23 22.5h2M29 22.5h3M3 23.5h2M7 23.5h2M10 23.5h1M13 23.5h1M17 23.5h5M24 23.5h3M28 23.5h1M31 23.5h1M0 24.5h4M6 24.5h2M9 24.5h2M12 24.5h1M15 24.5h1M17 24.5h1M20 24.5h9M8 25.5h3M14 25.5h5M20 25.5h2M23 25.5h2M28 25.5h1M30 25.5h1M0 26.5h7M8 26.5h1M11 26.5h3M15 26.5h2M18 26.5h1M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M0 27.5h1M6 27.5h1M11 27.5h2M20 27.5h1M22 27.5h1M24 27.5h1M28 27.5h1M31 27.5h1M0 28.5h1M2 28.5h3M6 28.5h1M8 28.5h4M13 28.5h4M19 28.5h1M22 28.5h1M24 28.5h6M32 28.5h1M0 29.5h1M2 29.5h3M6 29.5h1M9 29.5h3M18 29.5h4M24 29.5h1M26 29.5h3M31 29.5h1M0 30.5h1M2 30.5h3M6 30.5h1M12 30.5h1M15 30.5h1M20 30.5h1M25 30.5h4M0 31.5h1M6 31.5h1M9 31.5h1M11 31.5h2M15 31.5h3M21 31.5h6M0 32.5h7M8 32.5h1M10 32.5h1M13 32.5h1M17 32.5h3M21 32.5h1M23 32.5h2M26 32.5h1M32 32.5h1"/></svg><div class="t">Scan: RetroRig</div></div>
+   <div class="stk s1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="currentColor" d="M0 0.5h7M8 0.5h1M13 0.5h1M15 0.5h2M21 0.5h1M23 0.5h1M26 0.5h7M0 1.5h1M6 1.5h1M13 1.5h2M16 1.5h1M18 1.5h2M21 1.5h2M26 1.5h1M32 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M9 2.5h2M12 2.5h1M14 2.5h1M17 2.5h2M21 2.5h1M23 2.5h2M26 2.5h1M28 2.5h3M32 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h3M16 3.5h2M19 3.5h1M21 3.5h3M26 3.5h1M28 3.5h3M32 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h4M13 4.5h1M16 4.5h1M19 4.5h1M21 4.5h1M23 4.5h2M26 4.5h1M28 4.5h3M32 4.5h1M0 5.5h1M6 5.5h1M8 5.5h2M11 5.5h2M14 5.5h2M20 5.5h1M22 5.5h1M26 5.5h1M32 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h7M8 7.5h2M11 7.5h2M17 7.5h1M19 7.5h6M0 8.5h1M4 8.5h1M6 8.5h3M15 8.5h1M17 8.5h1M20 8.5h3M24 8.5h6M32 8.5h1M0 9.5h4M7 9.5h1M9 9.5h1M11 9.5h1M14 9.5h2M17 9.5h2M21 9.5h3M25 9.5h1M29 9.5h3M0 10.5h1M3 10.5h1M6 10.5h1M8 10.5h3M12 10.5h4M18 10.5h1M20 10.5h1M23 10.5h1M29 10.5h1M31 10.5h1M3 11.5h2M7 11.5h1M13 11.5h1M19 11.5h2M22 11.5h2M26 11.5h1M32 11.5h1M2 12.5h2M5 12.5h2M13 12.5h1M15 12.5h2M19 12.5h1M22 12.5h3M26 12.5h4M31 12.5h2M0 13.5h2M3 13.5h2M7 13.5h3M11 13.5h1M14 13.5h1M17 13.5h4M23 13.5h1M25 13.5h1M27 13.5h1M29 13.5h1M2 14.5h1M4 14.5h1M6 14.5h2M13 14.5h3M17 14.5h1M20 14.5h2M23 14.5h1M25 14.5h2M30 14.5h2M2 15.5h1M5 15.5h1M7 15.5h2M10 15.5h2M15 15.5h3M21 15.5h6M0 16.5h2M5 16.5h2M8 16.5h1M13 16.5h2M17 16.5h1M19 16.5h4M24 16.5h1M26 16.5h1M28 16.5h2M31 16.5h1M1 17.5h3M9 17.5h1M12 17.5h5M23 17.5h1M25 17.5h1M29 17.5h2M0 18.5h1M4 18.5h5M10 18.5h6M17 18.5h1M21 18.5h5M27 18.5h1M29 18.5h1M31 18.5h1M0 19.5h2M3 19.5h1M7 19.5h1M10 19.5h2M14 19.5h8M25 19.5h1M27 19.5h1M1 20.5h3M5 20.5h2M9 20.5h3M15 20.5h1M18 20.5h1M20 20.5h1M26 20.5h1M28 20.5h2M32 20.5h1M0 21.5h2M3 21.5h2M7 21.5h2M10 21.5h3M16 21.5h1M19 21.5h1M21 21.5h3M25 21.5h1M30 21.5h2M3 22.5h4M8 22.5h1M10 22.5h1M12 22.5h1M16 22.5h4M23 22.5h2M29 22.5h3M3 23.5h2M7 23.5h2M10 23.5h1M13 23.5h1M17 23.5h5M24 23.5h3M28 23.5h1M31 23.5h1M0 24.5h4M6 24.5h2M9 24.5h2M12 24.5h1M15 24.5h1M17 24.5h1M20 24.5h9M8 25.5h3M14 25.5h5M20 25.5h2M23 25.5h2M28 25.5h1M30 25.5h1M0 26.5h7M8 26.5h1M11 26.5h3M15 26.5h2M18 26.5h1M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M0 27.5h1M6 27.5h1M11 27.5h2M20 27.5h1M22 27.5h1M24 27.5h1M28 27.5h1M31 27.5h1M0 28.5h1M2 28.5h3M6 28.5h1M8 28.5h4M13 28.5h4M19 28.5h1M22 28.5h1M24 28.5h6M32 28.5h1M0 29.5h1M2 29.5h3M6 29.5h1M9 29.5h3M18 29.5h4M24 29.5h1M26 29.5h3M31 29.5h1M0 30.5h1M2 30.5h3M6 30.5h1M12 30.5h1M15 30.5h1M20 30.5h1M25 30.5h4M0 31.5h1M6 31.5h1M9 31.5h1M11 31.5h2M15 31.5h3M21 31.5h6M0 32.5h7M8 32.5h1M10 32.5h1M13 32.5h1M17 32.5h3M21 32.5h1M23 32.5h2M26 32.5h1M32 32.5h1"/></svg><div class="t">Scan: RetroRig</div></div>
+   <div class="stk s1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="currentColor" d="M0 0.5h7M8 0.5h1M13 0.5h1M15 0.5h2M21 0.5h1M23 0.5h1M26 0.5h7M0 1.5h1M6 1.5h1M13 1.5h2M16 1.5h1M18 1.5h2M21 1.5h2M26 1.5h1M32 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M9 2.5h2M12 2.5h1M14 2.5h1M17 2.5h2M21 2.5h1M23 2.5h2M26 2.5h1M28 2.5h3M32 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h3M16 3.5h2M19 3.5h1M21 3.5h3M26 3.5h1M28 3.5h3M32 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h4M13 4.5h1M16 4.5h1M19 4.5h1M21 4.5h1M23 4.5h2M26 4.5h1M28 4.5h3M32 4.5h1M0 5.5h1M6 5.5h1M8 5.5h2M11 5.5h2M14 5.5h2M20 5.5h1M22 5.5h1M26 5.5h1M32 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h7M8 7.5h2M11 7.5h2M17 7.5h1M19 7.5h6M0 8.5h1M4 8.5h1M6 8.5h3M15 8.5h1M17 8.5h1M20 8.5h3M24 8.5h6M32 8.5h1M0 9.5h4M7 9.5h1M9 9.5h1M11 9.5h1M14 9.5h2M17 9.5h2M21 9.5h3M25 9.5h1M29 9.5h3M0 10.5h1M3 10.5h1M6 10.5h1M8 10.5h3M12 10.5h4M18 10.5h1M20 10.5h1M23 10.5h1M29 10.5h1M31 10.5h1M3 11.5h2M7 11.5h1M13 11.5h1M19 11.5h2M22 11.5h2M26 11.5h1M32 11.5h1M2 12.5h2M5 12.5h2M13 12.5h1M15 12.5h2M19 12.5h1M22 12.5h3M26 12.5h4M31 12.5h2M0 13.5h2M3 13.5h2M7 13.5h3M11 13.5h1M14 13.5h1M17 13.5h4M23 13.5h1M25 13.5h1M27 13.5h1M29 13.5h1M2 14.5h1M4 14.5h1M6 14.5h2M13 14.5h3M17 14.5h1M20 14.5h2M23 14.5h1M25 14.5h2M30 14.5h2M2 15.5h1M5 15.5h1M7 15.5h2M10 15.5h2M15 15.5h3M21 15.5h6M0 16.5h2M5 16.5h2M8 16.5h1M13 16.5h2M17 16.5h1M19 16.5h4M24 16.5h1M26 16.5h1M28 16.5h2M31 16.5h1M1 17.5h3M9 17.5h1M12 17.5h5M23 17.5h1M25 17.5h1M29 17.5h2M0 18.5h1M4 18.5h5M10 18.5h6M17 18.5h1M21 18.5h5M27 18.5h1M29 18.5h1M31 18.5h1M0 19.5h2M3 19.5h1M7 19.5h1M10 19.5h2M14 19.5h8M25 19.5h1M27 19.5h1M1 20.5h3M5 20.5h2M9 20.5h3M15 20.5h1M18 20.5h1M20 20.5h1M26 20.5h1M28 20.5h2M32 20.5h1M0 21.5h2M3 21.5h2M7 21.5h2M10 21.5h3M16 21.5h1M19 21.5h1M21 21.5h3M25 21.5h1M30 21.5h2M3 22.5h4M8 22.5h1M10 22.5h1M12 22.5h1M16 22.5h4M23 22.5h2M29 22.5h3M3 23.5h2M7 23.5h2M10 23.5h1M13 23.5h1M17 23.5h5M24 23.5h3M28 23.5h1M31 23.5h1M0 24.5h4M6 24.5h2M9 24.5h2M12 24.5h1M15 24.5h1M17 24.5h1M20 24.5h9M8 25.5h3M14 25.5h5M20 25.5h2M23 25.5h2M28 25.5h1M30 25.5h1M0 26.5h7M8 26.5h1M11 26.5h3M15 26.5h2M18 26.5h1M24 26.5h1M26 26.5h1M28 26.5h2M31 26.5h1M0 27.5h1M6 27.5h1M11 27.5h2M20 27.5h1M22 27.5h1M24 27.5h1M28 27.5h1M31 27.5h1M0 28.5h1M2 28.5h3M6 28.5h1M8 28.5h4M13 28.5h4M19 28.5h1M22 28.5h1M24 28.5h6M32 28.5h1M0 29.5h1M2 29.5h3M6 29.5h1M9 29.5h3M18 29.5h4M24 29.5h1M26 29.5h3M31 29.5h1M0 30.5h1M2 30.5h3M6 30.5h1M12 30.5h1M15 30.5h1M20 30.5h1M25 30.5h4M0 31.5h1M6 31.5h1M9 31.5h1M11 31.5h2M15 31.5h3M21 31.5h6M0 32.5h7M8 32.5h1M10 32.5h1M13 32.5h1M17 32.5h3M21 32.5h1M23 32.5h2M26 32.5h1M32 32.5h1"/></svg><div class="t">Scan: RetroRig</div></div>
+  </div>
+  <div class="lower">
+  <div class="ccard">
+   <div class="hd"><h3>RetroRig controls</h3><span>Hold Select, then press</span></div>
+   <table><tbody id="cardrows"></tbody></table>
+   <p style="font-size:12px;margin-top:8px;color:#1b1b1f">Phone remote: scan the QR code on the TV</p>
+  </div>
+   <div class="catrow">
+    <div class="stk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="currentColor" d="M0 0.5h7m2 0h1m1 0h2m2 0h2m1 0h3m2 0h1m2 0h7M0 1.5h1m5 0h1m2 0h2m4 0h2m1 0h1m5 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h1m3 0h3m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h5m1 0h4m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h4m2 0h1m3 0h2m1 0h2m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h2m4 0h1m2 0h6M0 8.5h1m1 0h5m2 0h1m2 0h3m1 0h2m1 0h2m2 0h2m1 0h5M0 9.5h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h5m2 0h1m2 0h2m1 0h2m1 0h1M0 10.5h1m3 0h4m4 0h4m1 0h1m4 0h1m5 0h1m1 0h2M0 11.5h2m6 0h2m1 0h1m1 0h1m3 0h3m1 0h1m4 0h1m1 0h5M0 12.5h2m1 0h2m1 0h3m2 0h2m1 0h1m1 0h1m3 0h3m1 0h2m2 0h2m1 0h1M1 13.5h2m2 0h1m1 0h1m5 0h1m1 0h1m2 0h1m6 0h1m3 0h4M0 14.5h3m1 0h3m2 0h3m1 0h1m1 0h3m2 0h1m1 0h1m2 0h2m2 0h1m1 0h1M0 15.5h1m1 0h4m1 0h2m1 0h3m1 0h2m2 0h1m2 0h1m1 0h1m1 0h6M0 16.5h2m1 0h1m1 0h2m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m2 0h1M1 17.5h1m3 0h1m3 0h1m1 0h2m1 0h3m1 0h3m2 0h1m2 0h2m1 0h2M0 18.5h1m2 0h1m1 0h3m2 0h2m3 0h2m1 0h1m1 0h1m5 0h3m1 0h2M0 19.5h1m1 0h2m3 0h5m2 0h1m1 0h1m4 0h1m2 0h2m1 0h6M0 20.5h1m1 0h1m1 0h5m1 0h2m6 0h1m2 0h2m2 0h1m2 0h2m1 0h1M0 21.5h1m1 0h1m1 0h2m2 0h2m5 0h2m3 0h4m2 0h2m2 0h1m1 0h1M0 22.5h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m2 0h1m3 0h1M0 23.5h1m3 0h2m1 0h3m1 0h3m2 0h1m2 0h9m1 0h3M0 24.5h1m1 0h5m2 0h3m1 0h2m2 0h1m1 0h1m2 0h1m1 0h6M8 25.5h3m1 0h2m3 0h5m2 0h1m3 0h1m1 0h1m1 0h1M0 26.5h7m4 0h2m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h2m3 0h9m1 0h2m3 0h5M0 28.5h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m1 0h2m1 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m5 0h2m2 0h5M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h4m2 0h1m1 0h1m2 0h2m2 0h1M0 31.5h1m5 0h1m3 0h2m3 0h1m3 0h1m1 0h3m1 0h1m2 0h3M0 32.5h7m1 0h4m3 0h3m6 0h2m1 0h1m1 0h3"/></svg><div class="t">Full game catalog</div></div>
+    <p style="margin:0">The second code opens the online game catalog: every game, what you both own, and the plan. That one works anywhere, not just at home.</p>
+   </div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-top:0"><div class="wrap"><span>RetroRig: LaunchBox and Big Box, RetroArch, MAME, Dolphin, Kodi and Steam on one living-room PC.</span><span>The phone remote, TV messages and pause menu come from the RetroRig brain on the rig.</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const keyCls={Select:'sel',Start:'st',A:'f fa',B:'f fb',X:'f fx',Y:'f fy',LB:'sh',RB:'sh',LT:'sh',RT:'sh',R3:'sh',L3:'sh'};
+const keyTxt={Down:'&#9660; Down'};
+const keyB={Select:'back',Start:'start',A:'a',B:'b',X:'x',Y:'y',LB:'lb',RB:'rb',LT:'lt',RT:'rt',R3:'rs',L3:'ls',Down:'down'};
+const K=s=>s.split('+').map(k=>`<kbd class="${keyCls[k]||''}">${keyTxt[k]||k}</kbd>`).join('<span class="plus">+</span>');
+const combos=[
+ ['Select+X','Pause menu','Resume, save, load, reset, screenshot or quit.','Every game',1],
+ ['Select+Start','Quit the game','Straight back to Big Box. In Movies & Music it closes Kodi.','RetroArch, arcade, GameCube and Wii, Kodi'],
+ ['Select+Y','Switch rooms','In Big Box or Kodi: hop between games and Movies & Music. In a RetroArch game it opens the RetroArch menu.','Menus, RetroArch'],
+ ['Select+RB','Save state','A snapshot of this exact moment.','RetroArch, GameCube and Wii'],
+ ['Select+LB','Load state','Jump back to that snapshot.','RetroArch, GameCube and Wii'],
+ ['Select+Down','Save a replay','Keeps the last 30 seconds as a video clip.','Every game',1],
+ ['Select+R3','CRT look','Old-TV scanlines on or off. Press the right stick down.','RetroArch'],
+ ['Select+RT','Fast forward','Skip the slow parts.','RetroArch'],
+ ['Select+LT','Slow motion','For the tricky jumps.','RetroArch'],
+ ['Select','Insert coin','Each player on their own controller.','Arcade'],
+ ['Start','Start the game','Turn every controller on before the game starts.','Arcade']];
+$('#combos').innerHTML=combos.map(c=>`<div class="cb rv" tabindex="0" data-k="${c[0]}"><div class="k">${K(c[0])}${c[4]?'<span class="hold">HOLD</span>':''}</div><div><b>${c[1]}</b><div class="d">${c[2]}</div><div class="w">${c[3]}</div></div></div>`).join('');
+const card=[['Select+X','Pause menu (hold)'],['Select+Start','Quit the game'],['Select+Y','Games &#8644; Movies & Music'],['Select+RB','Save state'],['Select+LB','Load state'],['Select+Down','Save last 30 s (hold)'],['Select+R3','CRT look on or off'],['Select+RT','Fast forward'],['Select','Arcade: insert coin'],['Start','Arcade: start']];
+$('#cardrows').innerHTML=card.map(c=>`<tr><td style="white-space:nowrap">${K(c[0])}</td><td>${c[1]}</td></tr>`).join('');
+/* controller highlight */
+const pad=$('#pad'),btn={};pad.querySelectorAll('.b').forEach(g=>btn[g.dataset.b]=g);
+const light=k=>{Object.values(btn).forEach(g=>g.classList.remove('on'));document.querySelectorAll('.cb').forEach(r=>r.classList.toggle('on',r.dataset.k===k));if(k)k.split('+').forEach(n=>{const g=btn[keyB[n]];if(g)g.classList.add('on')})};
+document.querySelectorAll('.cb').forEach(r=>{r.addEventListener('mouseenter',()=>light(r.dataset.k));r.addEventListener('focus',()=>light(r.dataset.k));r.addEventListener('click',()=>light(r.dataset.k));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();light(r.dataset.k)}})});
+$('#combos').addEventListener('mouseleave',()=>light(''));
+/* pause support matrix: pause save load reset shot quit */
+const mx=[['RetroArch','Most consoles','111111'],['MAME','Arcade','111111'],['Snes9x','Super Nintendo','111111'],['Project64','Nintendo 64','111111'],['Mupen64','Nintendo 64','111011'],['VisualBoyAdvance-M','Game Boy family','111111'],['ePSXe','PlayStation','011011'],['Dolphin','GameCube and Wii','000001']];
+const cols=['Pause','Save','Load','Reset','Screenshot','Quit'];
+$('#mx').innerHTML=mx.map(r=>`<tr><td>${r[0]}<small>${r[1]}</small></td>${[...r[2]].map((v,i)=>`<td>${v==='1'?'<i class="y"></i>':'<i class="n"></i>'}<span class="sr">${cols[i]}: ${v==='1'?'yes':'no'}</span></td>`).join('')}</tr>`).join('');
+/* rooms */
+const rooms=[
+ ['#c8231b','Big Box','All the games','Every system on one shelf. Favorites, party playlists like Four players, and achievements on each game\'s page. Leave it alone and it shows off games by itself.'],
+ ['#5b6b10','Kodi','Movies & Music','Films and records. Hold Select + Y in Big Box to go there. Hold it again to come back: Kodi pauses what\'s playing. Hold Select + Start in Kodi to close it.'],
+ ['#2e5e8c','Kodi add-on','RetroRig Games','Pick games without leaving Kodi: Tonight\'s picks, Continue playing, Most played, Search, Browse by platform, Up next, Surprise me and Back to Big Box. Starting a game pauses the movie and switches to Big Box.'],
+ ['#6d5fa8','Steam','Steam Big Picture','The whole Steam library, family-shared games too, on the Steam tile at the top of Big Box. Select + Start comes back to Big Box.']];
+$('#roomgrid').innerHTML=rooms.map(r=>`<div class="card room rv" style="--c:${r[0]}"><div class="tag">${r[1]}</div><h3>${r[2]}</h3><p>${r[3]}</p></div>`).join('');
+/* phone tour */
+const tour=[
+ ['Now playing','What\'s on the TV and for how long. While a game runs, pause menu buttons appear here: Save state, Load state, Reset game, Screenshot, Quit to Big Box.',2],
+ ['Controllers','Which players are on, with battery level. The TV warns when a battery gets low.',4],
+ ['Tonight\'s picks','Three ideas sized for the controllers that are on: a favorite, one you haven\'t played in a while, and a well-rated one you\'ve never tried. Tap New picks for more. Surprise me starts a mystery cartridge.',3],
+ ['Hot potato','Pick 3, 5 or 10 minutes. The TV counts down and shouts PASS THE CONTROLLER!',3],
+ ['Up next','The game-night queue. When a game ends the TV says what\'s next. Tap Play to start it.',2],
+ ['Add a game','Type part of a name, pick how many players, add your name, then Play now or Queue it.',2],
+ ['Hall of fame','Most-played games and total hours.',0],
+ ['Rig health','Drive space, internet, uptime and the last backup, plus Run rig doctor.',1],
+ ['TV','Power, Back to games, volume, mute and inputs. See page 7.',3],
+ ['Settings','Everything you can change. See page 10.',0],
+ ['Page links','Game guide, Wrapped, High scores, Moments, Replays, Zine and this booklet. See page 11.',0]];
+$('#pcs').innerHTML=tour.map((t,i)=>`<div class="pc" data-i="${i}"><i>${i+1}</i>${t[0]}<span class="mini">${'<u></u>'.repeat(t[2])}</span></div>`).join('');
+$('#tour').innerHTML=tour.map((t,i)=>`<div class="ti rv" data-i="${i}" tabindex="0"><div class="nm">${i+1}</div><div><h3>${t[0]}</h3><p>${t[1]}</p></div></div>`).join('');
+const pcs=[...document.querySelectorAll('.pc')];
+document.querySelectorAll('.ti').forEach(el=>{const on=()=>pcs.forEach(p=>p.classList.toggle('on',p.dataset.i===el.dataset.i));el.addEventListener('mouseenter',on);el.addEventListener('focus',on)});
+/* game night */
+const night=[
+ ['Here comes a new challenger!','Turn a controller on mid-game and the TV announces the new player. Each controller gets a Player number as it connects.'],
+ ['Up next','Anyone can queue games from their phone. The TV says who added what, and announces the next game when one ends.'],
+ ['Surprise me','The mystery cartridge: a random, well-rated game that fits everyone holding a controller. On the phone or in Kodi.'],
+ ['Hot potato','Swap the controller every few minutes. The TV warns at 10 seconds, then yells pass.'],
+ ['High score wall','Arcade high scores are kept between nights. Beat a record and the TV shouts NEW HIGH SCORE!'],
+ ['Blow on the cartridge','If a game quits right away, the TV tells you to blow on the cartridge and try again. Just like the old days.'],
+ ['Four-player games','Four-player adapters switch on by themselves per game. Look in the Four players playlist.'],
+ ['Online friends','Friends far away join with Parsec and play on the rig with their own controller.']];
+$('#nightgrid').innerHTML=night.map(p=>`<div class="card rv"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+/* tv automations */
+const tva=[['Controller on, TV on','Turn on a controller and the TV wakes up on the rig.'],['Game mode','The TV switches to Game mode while a game runs, for snappy controls.'],['Pop-ups anywhere','Watching something else? The TV still pops up who queued what, and new high scores.'],['TV off with the rig','Optional: the TV turns off when the rig sleeps. Off unless you turn it on.']];
+$('#tvauto').innerHTML=tva.map(t=>`<div class="card"><h3 style="font-size:18px">${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+/* clock */
+$('#clock').innerHTML=Array.from({length:24},(_,h)=>`<i class="${h>=23||h<6?'n':''}" style="height:${h>=23||h<6?13:44}px;align-self:end"></i>`).join('');
+$('#clock').style.alignItems='end';
+/* settings */
+const S=[
+ ['Games'],
+ ['Pause menu','On','Hold Select + X in a game to open the RetroRig pause menu.'],
+ ['Pause menu buttons','back+x','Buttons to hold. Back is Select.'],
+ ['Instant replay','On','Hold Select + Down to save the last 30 seconds.'],
+ ['Replay loop runs','Games only','When the 30-second memory loop runs: Games only, Always, or Off.'],
+ ['Replay buttons','back+down','Buttons to hold. Back is Select.'],
+ ['Hot potato default','5 min','Minutes per turn when hot potato starts without a time.'],
+ ['Default name in the queue','TV','Name used when a game is queued without a name.'],
+ ['Tonight\'s picks minimum stars','3.8 stars','Only suggest games rated at least this high.'],
+ ['TV messages'],
+ ['TV pop-up messages','On','Show short messages on the TV.'],
+ ['Controller join and leave messages','On','Say "Player 2 ready" when a controller turns on.'],
+ ['Screen rest'],
+ ['Rest screen after','10 min','Idle minutes in the menus before the screen rests. 0 = off.'],
+ ['Rest screen style','Dim','Dim, Black, or TV screen off (needs the TV paired).'],
+ ['Dim amount','70%','How dark the dim style gets.'],
+ ['Night rest after','3 min','From 11 pm to 6 am. 0 = same as daytime.'],
+ ['TV'],
+ ['Game mode for games','On','Switch the TV picture to Game mode while a game runs.'],
+ ['TV off with the rig','Off','Turn the TV off when the rig goes to sleep.'],
+ ['TV on with a controller','On','Turn the TV on when a controller connects.'],
+ ['Queue pop-ups on the TV','On','When the TV shows something else, it pops up who queued what.']];
+$('#setrows').innerHTML=S.map(r=>r.length===1?`<tr class="grp"><td colspan="3">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td class="df">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+/* pages */
+const P=[
+ ['/','The phone remote','Search, queue, picks, TV and settings. The home page.'],
+ ['/now','Game guide','What\'s playing right now: about the game, the manual, when you last played and a controller reminder.'],
+ ['/scores','High scores','Arcade leaderboards for every game, plus the newest records.'],
+ ['/moments','Moments','The newest screenshots from every game. Tap one, then Send to TV.'],
+ ['/replays','Replays','Save the last 30 seconds, then play, download or delete clips.'],
+ ['/zine','RetroRig Monthly','A little magazine each month: top 5, platform of the month, comeback kid, new high scores, hours by week and a reader\'s challenge. Printable.'],
+ ['/wrapped','RetroRig Wrapped','The year in games: hours, favorites and platforms. Flip back through past years.'],
+ ['/guide','This booklet','Always the newest edition. Print it from a computer.']];
+$('#pagegrid').innerHTML=P.map(p=>`<a class="pgc rv" href="${p[0]}"><code>${p[0]}</code><h3>${p[1]}</h3><p>${p[2]}</p></a>`).join('');
+/* doctor checks */
+const C=['The RetroRig brain is running (it restarts it if not)','Firewall and phone page access','Home network, Wi-Fi and internet','The Big Box plugin','Free space on every drive','Controllers','Kodi','Stuck or frozen emulators','Save backups','Disk health log','Power and sleep plan'];
+$('#chk').innerHTML=C.map(c=>`<li>${c}</li>`).join('');
+/* fixes */
+const F=[
+ ['A controller does nothing',['Turn it off and on. Wait for the TV to say Player N ready.','Still nothing: hold X + Start to turn it on (the right mode for this rig).','Check its USB receiver light is solid, not blinking. Unplug the receiver and plug it back in.']],
+ ['Two people are both Player 1',['Each 8BitDo receiver lights Player 1 on its own controller. Go by the Player number the TV shows when it connects.']],
+ ['The pause menu won\'t open',['It only opens while a game is running. Hold Select + X for a full second.','Check Pause menu is On in Settings.','GameCube and Wii games only offer Resume and Quit.']],
+ ['Stuck in a game or menu',['Hold Select + X and pick Quit to Big Box.','Or hold Select + Start.','Still stuck: run the rig doctor, or press Alt + F4 on a keyboard.']],
+ ['The screen went dark in a menu',['That is screen rest. Press any button.','Too soon? Change Rest screen after in Settings.']],
+ ['The TV shows nothing',['The rig may be asleep. Press any button on a controller or the power button on the rig.','Tap Back to games on the phone, or check the TV input is the rig\'s HDMI.']],
+ ['The TV won\'t turn on from the phone',['Pair it once: TV card, Pair TV, then OK on the TV.','Turn the TV on once with its own remote so the rig can learn it.']],
+ ['A replay didn\'t save',['The TV says why. Open the Replays page: the line at the top shows if the recorder is ready.','Check Instant replay is On and Replay loop runs is not Off.']],
+ ['The phone page won\'t open',['Make sure the phone is on the home Wi-Fi, not mobile data.','Wake the rig first; the page is off while it sleeps.']],
+ ['Didn\'t load? Blow on the cartridge',['Try the game once more.','A few arcade games need extra files and are hidden on purpose.']],
+ ['A stick keeps scrolling by itself',['Turn that controller off and on. If it keeps happening, recalibrate it in the 8BitDo app on the rig.']],
+ ['No sound',['Check the TV volume and mute on the phone TV card, then the volume on the rig (the speaker icon on the taskbar).']]];
+$('#fixes').innerHTML=F.map(f=>`<div class="fix rv"><b>${f[0]}</b><ol>${f[1].map(s=>`<li>${s}</li>`).join('')}</ol></div>`).join('');
+/* privacy */
+const V=[
+ ['Replays live in memory','The 30-second replay loop is kept in memory only, and only while a game is playing. It is thrown away as it goes. A clip is saved only when someone holds Select + Down or taps Save replay.'],
+ ['Home Wi-Fi only','The phone remote and every page in this booklet open only on the home Wi-Fi. Nobody outside the house can reach them.'],
+ ['Nothing leaves the house','Clips, screenshots, play time and scores stay on the rig. RetroRig does not upload them anywhere. Delete a clip any time on the Replays page.'],
+ ['You choose','Turn replays off, or the loop off, in Settings. The online game catalog sticker is the only page that lives outside the house.']];
+$('#priv').innerHTML=V.map(v=>`<div class="card rv"><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');
+/* pixel logo on the CRT */
+const G={R:'11110100011000111110101001001010001',E:'11111100001000011110100001000011111',T:'11111001000010000100001000010000100',O:'01110100011000110001100011000101110',I:'11111001000010000100001000010011111',G:'01111100001000010011100011000101111'};
+const word='RETRORIG';let r='';word.split('').forEach((ch,ci)=>{[...G[ch]].forEach((v,i)=>{if(v==='1')r+=`<rect x="${ci*6+i%5}" y="${Math.floor(i/5)}" width=".92" height=".92"/>`})});
+$('#h1').innerHTML=`<span class="sr">RetroRig</span><svg id="logo" viewBox="-.5 -.5 48 8" aria-hidden="true"><g fill="#ff5b4f">${r}</g></svg>`;
+/* nav scroll spy */
+const tabs=[...document.querySelectorAll('#tabs a')],nav=$('#tabs');
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const a=tabs.find(t=>t.getAttribute('href')==='#'+e.target.id);if(!a)return;tabs.forEach(t=>t.classList.toggle('on',t===a));nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})},{rootMargin:'-30% 0px -60% 0px'});
+tabs.forEach(t=>{const s=$(t.getAttribute('href'));if(s)spy.observe(s)});
+/* reveal */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm&&'IntersectionObserver' in window){
+ document.documentElement.classList.add('js');
+ const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';rvo.observe(el)});
+ const all=()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+ addEventListener('beforeprint',all);matchMedia('print').addEventListener?.('change',m=>{if(m.matches)all()});
+}
+const pb=$('#printb');
+pb.addEventListener('click',()=>{try{document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));window.print()}catch(e){$('#printnote').textContent='Printing is blocked in this view. Open this page in a normal browser tab and print from there.'}});
+}
+</script>
+</body></html>
