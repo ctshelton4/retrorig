@@ -53,7 +53,10 @@
           return reply(n);
         case '/api/games':
           var t = (q.get('q') || '').toLowerCase(), lim = +(q.get('limit') || 40);
-          var list = games().filter(function (x) { return !t || x.title.toLowerCase().indexOf(t) >= 0 || (x.platform || '').toLowerCase().indexOf(t) >= 0; });
+          var PC = ['Banjo-Kazooie', "Legend of Zelda, The: Majora's Mask", 'Legend of Zelda, The: Ocarina of Time', 'Mario Kart 64', 'Paper Mario', 'Star Fox 64', 'Super Mario 64'];
+          var pcOnly = q.get('pc') === '1';
+          var list = games().map(function (x) { x.pc = x.platform === 'Nintendo 64' && PC.indexOf(x.title) >= 0; return x; })
+            .filter(function (x) { return (!t || x.title.toLowerCase().indexOf(t) >= 0 || (x.platform || '').toLowerCase().indexOf(t) >= 0) && (!pcOnly || x.pc); });
           return reply(list.slice(0, lim));
         case '/api/platforms': return reply(D.platforms);
       }
@@ -96,6 +99,7 @@
         Object.keys(b).forEach(function (k) { settings.values[k] = b[k]; }); return reply(settings);
       case '/api/doctor': return reply({ running: false });
       case '/api/snap': return err('Snap grabs whatever is on the TV. In the demo there is no TV, so try it on the real rig.', 409);
+      case '/api/report': return reply({ ok: true, id: 'demo' });
       case '/api/music':
         if (b.cmd === 'play') music.playing = !music.playing;
         else if (b.cmd === 'next') { song = (song + 1) % songs.length; music.playing = true; }

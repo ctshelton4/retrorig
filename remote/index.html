@@ -128,7 +128,7 @@
  <div class="stack">
   <div><label class="label" for="who">Your name</label><div class="field"><i data-i="user"></i><input class="input" id="who" maxlength="20" autocomplete="nickname" placeholder="So everyone knows who picked"></div></div>
   <div class="field"><i data-i="search"></i><input class="input" id="q" type="search" placeholder="Search games" autocomplete="off" enterkeyhint="search" aria-label="Search games"><button class="icon-btn field-x" type="button" id="qx" aria-label="Clear search" hidden><i data-i="x"></i></button></div>
-  <div class="seg" id="pl" role="group" aria-label="Players"><button type="button" data-v="0">Any</button><button type="button" data-v="2">2+ players</button><button type="button" data-v="3">3+</button><button type="button" data-v="4">4+</button></div>
+  <div class="seg" id="pl" role="group" aria-label="Players"><button type="button" data-v="0">Any</button><button type="button" data-v="2">2+ players</button><button type="button" data-v="3">3+</button><button type="button" data-v="4">4+</button><button type="button" data-v="pc">PC ports</button></div>
   <div class="chips scroll" id="recent" aria-label="Recent searches"></div>
  </div>
  <div class="card" style="margin-top:14px"><div class="list" role="list" id="results" aria-live="polite"></div><div id="moreres"></div></div>
@@ -150,6 +150,8 @@
  </div>
  <div class="sec"><h2>Snap the TV</h2><span class="sec-s">Menus, Steam, games</span></div>
  <div class="card"><div class="doc"><div class="grow"><b>Screenshot whatever is on</b><div class="small muted">It pops up here to save or share, and lands in Moments.</div></div><button class="btn btn-primary" type="button" data-snap><i data-i="camera"></i>Snap</button></div></div>
+ <div class="sec"><h2>Something wrong?</h2><span class="sec-s">Save it for fixing later</span></div>
+ <div class="card"><div class="doc"><div class="grow"><b>Report a problem</b><div class="small muted">Saves a picture of the TV and what the rig was doing just before.</div></div><button class="btn" type="button" data-report><i data-i="alert"></i>Report</button></div></div>
  <div class="sec"><h2>Screen rest</h2><span class="tag" id="restnow"></span></div>
  <div class="card"><p class="small muted" id="restinfo">Checking...</p>
   <div class="card-f"><button class="btn" type="button" id="restgo"><i data-i="moon"></i>Rest the screen</button><button class="btn" type="button" id="restwake"><i data-i="power"></i>Wake it</button></div></div>
@@ -603,6 +605,17 @@
   }).join('');
  }
  $$('[data-snap]').forEach(function (b) { b.addEventListener('click', function () { RR.snap(b); }); });
+ $$('[data-report]').forEach(function (b) { b.addEventListener('click', function () {
+  var note = '', sh = RR.sheet({ title: 'Something wrong?', focus: '#rptnote',
+   html: '<p class="small muted" style="margin:0 2px 10px">Saves a picture of the TV plus the rig\'s log from the last 15 minutes, so the problem can be tracked down later.</p><textarea class="input ta" id="rptnote" maxlength="500" rows="3" placeholder="What happened? (optional)"></textarea>',
+   actions: [{ label: 'Cancel', kind: 'secondary', value: false }, { label: 'Save report', kind: 'primary', value: true }] });
+  sh.el.querySelector('#rptnote').addEventListener('input', function (e) { note = e.target.value; });
+  sh.result.then(function (v) {
+   if (!v) return; b.disabled = true; RR.haptic('tap');
+   return RR.post('/api/report', { note: note }).then(function () { RR.haptic('ok'); RR.toast('Report saved on the rig'); },
+    function (e) { RR.toast(e.message || 'Could not save the report', { kind: 'err' }); }).then(function () { b.disabled = false; });
+  });
+ }); });
  $$('#padctx button').forEach(function (b) { b.addEventListener('click', function () { RR.haptic('tap'); padSheet(b.dataset.v); }); });
 
  /* ---------- state ---------- */
@@ -846,10 +859,10 @@
   $('#qx').hidden = !q; showRecent(!q);
   if (!q && plv === '0') { el.innerHTML = RR.empty({ icon: 'search', title: 'The whole shelf, one search away', text: 'Type part of a name. Try mario, street or zelda.' }); $('#moreres').innerHTML = ''; return Promise.resolve(); }
   if (!el.querySelector('.thumb')) el.innerHTML = RR.skel(4);
-  return RR.api('/api/games?q=' + encodeURIComponent(q) + '&players=' + plv + '&limit=' + lim).then(function (g) {
+  return RR.api('/api/games?q=' + encodeURIComponent(q) + (plv === 'pc' ? '&pc=1&players=0' : '&players=' + plv) + '&limit=' + lim).then(function (g) {
    if (mine !== seq) return;
    el.innerHTML = g.length ? g.map(function (x) {
-    var sub = esc(RR.plat(x.platform)) + (x.players > 1 ? ' · ' + x.players + 'P' : '') + (x.stars ? ' · <span class="rate">' + (Math.round(x.stars * 10) / 10) + '★</span>' : '') + (x.plays ? ' · played ' + RR.plural(x.plays, 'time') : '');
+    var sub = (x.pc ? '<span class="tag tag-warn">PC port</span> ' : '') + esc(RR.plat(x.platform)) + (x.players > 1 ? ' · ' + x.players + 'P' : '') + (x.stars ? ' · <span class="rate">' + (Math.round(x.stars * 10) / 10) + '★</span>' : '') + (x.plays ? ' · played ' + RR.plural(x.plays, 'time') : '');
     return row(x, sub, mark(x.title, q));
    }).join('') : RR.empty({ icon: 'search', title: 'Nothing on the shelf by that name', text: 'Check the spelling, or try fewer letters.' });
    $('#moreres').innerHTML = g.length >= lim ? '<button class="btn btn-ghost btn-block" type="button" id="more">Show more</button>' : (g.length > 8 ? '<p class="xs muted" style="text-align:center;padding:8px">' + RR.plural(g.length, 'game') + '</p>' : '');
